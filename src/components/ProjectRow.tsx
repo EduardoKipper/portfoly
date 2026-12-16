@@ -4,6 +4,7 @@ import type { Project } from '../content/schema'
 import { iconProps } from '../lib/iconProps'
 import { useContent, useLocale } from '../i18n/LocaleContext'
 import { projectPath } from '../i18n/locales'
+import { ProjectCover } from './ProjectCover'
 import './ProjectRow.css'
 
 interface ProjectRowProps {
@@ -21,6 +22,11 @@ export function ProjectRow({ project, headingLevel = 'h3', compact = false }: Pr
 
   return (
     <article className="project-row" data-compact={compact}>
+      {!compact && (
+        <div className="project-row__cover">
+          <ProjectCover project={project} variant="thumb" />
+        </div>
+      )}
       <p className="project-row__category">{project.category}</p>
       <div className="project-row__main">
         <Heading className="project-row__title">

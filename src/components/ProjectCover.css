@@ -11,3 +11,105 @@
     repeating-linear-gradient(to bottom, rgb(255 138 31 / 14%) 0 1px, transparent 1px 6px),
     linear-gradient(135deg, var(--surface) 0%, var(--bg) 100%);
 }
+
+/* Diagramas gerados: traço de 1 px nos tons do site, sem preenchimentos chamativos. */
+.project-cover svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cv-node rect {
+  fill: var(--bg);
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+}
+
+.cv-node[data-tone='accent'] rect {
+  stroke: var(--accent);
+}
+
+.cv-node[data-tone='success'] rect {
+  stroke: var(--success);
+}
+
+.cv-node[data-tone='rose'] rect {
+  stroke: var(--rose);
+}
+
+.cv-node rect.cv-fill,
+.cv-fill {
+  fill: var(--accent);
+  stroke: none;
+}
+
+.cv-node rect.cv-field,
+.cv-field {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+}
+
+.cv-node text {
+  fill: var(--text);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.cv-caption {
+  fill: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.cv-arrow line {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.cv-arrow polygon {
+  fill: var(--accent);
+}
+
+.cv-arrow[data-tone='success'] line {
+  stroke: var(--success);
+}
+
+.cv-arrow[data-tone='success'] polygon {
+  fill: var(--success);
+}
+
+.cv-arrow[data-tone='rose'] line {
+  stroke: var(--rose);
+}
+
+.cv-arrow[data-tone='rose'] polygon {
+  fill: var(--rose);
+}
+
+.cv-axis {
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+}
+
+.cv-bar {
+  fill: var(--accent);
+}
+
+.cv-bar[data-tone='success'] {
+  fill: var(--success);
+}
+
+.cv-trend {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+/* Miniatura: só as formas; os textos ficariam pequenos demais para ler. */
+.project-cover[data-variant='thumb'] text {
+  display: none;
+}
