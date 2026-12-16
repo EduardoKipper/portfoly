@@ -27,11 +27,16 @@ export function About() {
           )}
           <div className="stack-2">
             <h3>{about.approachTitle}</h3>
-            <ul className="marker-list">
-              {about.workingApproach.map((item) => (
-                <li key={item}>{item}</li>
+            <ol className="steps">
+              {about.workingApproach.map((item, index) => (
+                <li key={item} className="steps__item">
+                  <span className="steps__number" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  {item}
+                </li>
               ))}
-            </ul>
+            </ol>
           </div>
           <div className="stack-2">
             <h3>{about.languagesTitle}</h3>

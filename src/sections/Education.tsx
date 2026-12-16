@@ -9,6 +9,7 @@ export function Education() {
   const [showAll, setShowAll] = useState(false)
   const listId = useId()
   const hasMore = education.courses.length > education.initialCourses
+  const maxHours = Math.max(...education.courses.map((course) => course.hours))
   const courses = showAll ? education.courses : education.courses.slice(0, education.initialCourses)
 
   return (
@@ -16,13 +17,17 @@ export function Education() {
       <div className="container split">
         <div className="stack-3">
           <h2 id="formacao-titulo">{education.title}</h2>
-          {education.degrees.map((degree) => (
-            <div key={degree.degree} className="card degree">
-              <h3>{degree.degree}</h3>
-              <p className="muted">{degree.institution}</p>
-              <p className="meta">{degree.period}</p>
-            </div>
-          ))}
+          <ol className="timeline">
+            {education.degrees.map((degree) => (
+              <li key={degree.degree} className="timeline__item">
+                <div className="degree">
+                  <p className="timeline__period">{degree.period}</p>
+                  <h3>{degree.degree}</h3>
+                  <p className="muted">{degree.institution}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
         <div className="stack-3">
           <h3>{education.coursesTitle}</h3>
@@ -40,6 +45,12 @@ export function Education() {
                   {course.provider} · {format(education.hoursLabel, { hours: course.hours })} ·{' '}
                   {course.year}
                 </p>
+                {/* Carga horária relativa ao curso mais longo; o valor exato está no texto. */}
+                <span
+                  className="course__bar"
+                  aria-hidden="true"
+                  style={{ ['--w' as string]: `${(course.hours / maxHours) * 100}%` }}
+                />
               </li>
             ))}
           </ul>

@@ -2,6 +2,7 @@
   position: relative;
   display: grid;
   grid-template-areas:
+    'cover'
     'category'
     'main'
     'side'
@@ -19,6 +20,11 @@
 .project-row:focus-within {
   background: var(--surface);
   box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.project-row__cover {
+  grid-area: cover;
+  margin-bottom: var(--space-1);
 }
 
 .project-row__category {
@@ -73,9 +79,16 @@
   gap: var(--space-1);
 }
 
+.project-row[data-compact='true'] .project-row__result {
+  font-size: 1.0625rem;
+}
+
 .project-row__result {
   color: var(--success);
-  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-h3);
+  font-stretch: var(--width-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
 }
 
 .project-row__cta {
@@ -88,14 +101,34 @@
   white-space: nowrap;
 }
 
-/* Tablet: categoria e "Ver detalhes" na primeira linha; título e tecnologias lado a lado. */
+/* Linhas compactas não têm capa. */
+.project-row[data-compact='true'] {
+  grid-template-areas:
+    'category'
+    'main'
+    'side'
+    'cta';
+}
+
+/* Tablet: capa à esquerda; categoria e "Ver detalhes" na primeira linha; título e tecnologias. */
 @media (min-width: 48rem) {
   .project-row {
+    grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 16rem);
+    grid-template-areas:
+      'cover category cta'
+      'cover main side';
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .project-row[data-compact='true'] {
     grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
     grid-template-areas:
       'category cta'
       'main side';
-    gap: var(--space-2) var(--space-4);
+  }
+
+  .project-row__cover {
+    margin-bottom: 0;
   }
 
   .project-row__cta {
@@ -103,9 +136,17 @@
   }
 }
 
-/* Desktop largo: uma linha só, com a categoria como coluna própria. */
+/* Desktop largo: capa, texto, resultado e tecnologias numa linha só. */
 @media (min-width: 75rem) {
   .project-row {
+    grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 17rem) 8rem;
+    grid-template-areas:
+      'cover category side cta'
+      'cover main side cta';
+    align-items: start;
+  }
+
+  .project-row[data-compact='true'] {
     grid-template-columns: 9.5rem minmax(0, 1fr) minmax(0, 19rem) 9rem;
     grid-template-areas: 'category main side cta';
     align-items: baseline;

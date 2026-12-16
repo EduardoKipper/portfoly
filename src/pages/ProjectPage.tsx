@@ -44,7 +44,7 @@ export function ProjectPage() {
           <p className="lead">{project.summary}</p>
         </header>
 
-        {project.cover && <ProjectCover project={project} />}
+        <ProjectCover project={project} />
 
         <div className="split project-detail__body">
           <div className="stack-6">

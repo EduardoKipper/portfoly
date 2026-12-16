@@ -35,9 +35,17 @@ function headTags(head, path) {
     `<meta property="og:title" content="${escapeHtml(head.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(head.description)}" />`,
     `<meta property="og:locale" content="${head.locale === 'pt' ? 'pt_BR' : 'en_US'}" />`,
-    `<meta name="twitter:card" content="summary" />`,
+    `<meta name="twitter:card" content="${siteUrl ? 'summary_large_image' : 'summary'}" />`,
   )
   if (siteUrl) {
+    // Imagem de compartilhamento 1200 × 630 (public/og-image.png); precisa de endereço absoluto.
+    const image = `${siteUrl}${base}og-image.png`
+    tags.push(
+      `<meta property="og:image" content="${image}" />`,
+      `<meta property="og:image:width" content="1200" />`,
+      `<meta property="og:image:height" content="630" />`,
+      `<meta name="twitter:image" content="${image}" />`,
+    )
     tags.push(
       `<link rel="canonical" href="${absoluteUrl(path)}" />`,
       `<meta property="og:url" content="${absoluteUrl(path)}" />`,
