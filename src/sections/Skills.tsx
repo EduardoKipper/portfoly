@@ -1,5 +1,6 @@
 import type { HomeContent } from '../content/schema'
 import { useContent } from '../i18n/LocaleContext'
+import { techIcon } from '../lib/techIcons'
 
 type SkillLevel = NonNullable<HomeContent['skills']['groups'][number]['level']>
 
@@ -34,11 +35,15 @@ export function Skills() {
                   </p>
                 )}
                 <ul className="tag-list">
-                  {group.items.map((item) => (
-                    <li key={item} className="tag" translate="no">
-                      {item}
-                    </li>
-                  ))}
+                  {group.items.map((item) => {
+                    const Icon = techIcon(item)
+                    return (
+                      <li key={item} className="tag tag--icon" translate="no">
+                        {Icon && <Icon size="1rem" aria-hidden focusable={false} />}
+                        {item}
+                      </li>
+                    )
+                  })}
                 </ul>
               </div>
             </li>

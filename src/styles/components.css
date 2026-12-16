@@ -183,6 +183,16 @@ main .container {
   list-style: none;
 }
 
+.tag--icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.tag--icon svg {
+  color: var(--accent);
+}
+
 .tag {
   padding: 0.125rem 0.5rem;
   border: var(--rule-strong);

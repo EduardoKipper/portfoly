@@ -470,14 +470,118 @@
   line-height: var(--leading-tight);
 }
 
+/* Linha do tempo: trilho vertical com um marcador Âmbar quadrado em cada entrada. */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline__item {
+  position: relative;
+  padding-bottom: var(--space-6);
+  padding-left: var(--space-5);
+}
+
+.timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline__item::before {
+  position: absolute;
+  top: 0.5rem;
+  bottom: -0.5rem;
+  left: 0.3125rem;
+  width: 1px;
+  background: var(--border-strong);
+  content: '';
+}
+
+.timeline__item:last-child::before {
+  display: none;
+}
+
+.timeline__item::after {
+  position: absolute;
+  top: 0.4375rem;
+  left: 0;
+  width: 0.6875rem;
+  height: 0.6875rem;
+  background: var(--accent);
+  content: '';
+}
+
+.timeline__period {
+  color: var(--accent);
+  font-size: var(--text-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Como trabalho: passos numerados ligados por uma linha. */
+.steps {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  list-style: none;
+}
+
+.steps__item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+}
+
+.steps__item:last-child {
+  padding-bottom: 0;
+}
+
+.steps__item:not(:last-child)::before {
+  position: absolute;
+  top: 2.25rem;
+  bottom: 0.25rem;
+  left: 1.1875rem;
+  width: 1px;
+  background: var(--accent);
+  content: '';
+}
+
+.steps__number {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: var(--text-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.steps__item {
+  align-items: center;
+}
+
+/* Barra da carga horária de cada curso */
+.course__bar {
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin-top: var(--space-1);
+  background: linear-gradient(var(--accent), var(--accent)) left / var(--w) 100% no-repeat,
+    var(--border-subtle);
+}
+
 /* Experiência: entrada de registro com uma regra Âmbar à esquerda */
 .experience {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding: var(--space-1) 0 var(--space-1) var(--space-3);
+  padding: 0;
   border: 0;
-  border-left: 2px solid var(--accent);
 }
 
 .experience__header {
@@ -516,12 +620,12 @@
 /* Nível em três células: preenchidas em Âmbar, vazias só com a borda. */
 .skill-meter {
   display: inline-flex;
-  gap: 3px;
+  gap: 4px;
 }
 
 .skill-meter__cell {
-  width: 0.75rem;
-  height: 0.75rem;
+  width: 1rem;
+  height: 1rem;
   border: var(--rule-strong);
 }
 
@@ -535,9 +639,6 @@
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  padding: var(--space-2) 0;
-  border: 0;
-  border-top: var(--rule);
 }
 
 .course-list {
