@@ -167,7 +167,8 @@
   }
 }
 
-@media (max-width: 767px) {
+/* O menu completo só cabe a partir de 1024 px; abaixo disso ele vira o menu recolhido. */
+@media (max-width: 1023px) {
   .site-header__search {
     margin-left: auto;
   }
@@ -210,5 +211,15 @@
 @media (max-width: 400px) {
   .site-header__cursor {
     display: none;
+  }
+
+  /* Em telas muito estreitas fica só o monograma; o nome continua para leitores de tela. */
+  .site-header__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 }

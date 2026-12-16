@@ -59,7 +59,9 @@ Regras:
 - Foco visível em todo elemento interativo: contorno Âmbar de 2 px com afastamento de 3 px. A especificação sugeria Rosa seco; o usuário pediu Âmbar em 02/10/2026. O teste de contraste garante pelo menos 3:1 sobre os fundos.
 - Transições de 150 a 220 ms. Com `prefers-reduced-motion: reduce`, as durações vão a zero e a rolagem suave é desligada.
 - Abertura da página (`sections.css`, `Hero.tsx`): a linha de comando aparece digitada, o retrato desce com uma linha de varredura, o nome é digitado com um erro proposital no sobrenome, apagado e corrigido (`typingScript.ts`); ao fim, o resto entra em sequência. Roda uma vez por visita, só depois da hidratação e só com movimento permitido. O HTML pré-renderizado e os leitores de tela recebem o nome completo.
-- Movimentos com Motion, sempre em resposta ao visitante: bloco do menu que desliza até a seção em leitura, fundo que acompanha o ponteiro ou o foco na lista de projetos e destaque da busca rápida.
+- Movimentos com Motion, sempre em resposta ao visitante: bloco do menu que desliza até a seção em leitura e destaque da busca rápida.
+- Na lista de projetos, a linha sob o ponteiro ou com foco ganha fundo de superfície e uma barra Âmbar à esquerda, com transição curta de cor.
+- O menu completo aparece a partir de 1024 px; abaixo disso vira o menu recolhido. O retrato fica ao lado do texto também só a partir de 1024 px.
 - Barra de progresso de leitura sob o cabeçalho, feita com animação ligada à rolagem do CSS. Decorativa; navegadores sem suporte não a mostram.
 
 ## Retrato
