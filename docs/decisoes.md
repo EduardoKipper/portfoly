@@ -43,3 +43,15 @@ Pedido do usuário, que registrou o domínio `edukipper.dev` no Cloudflare. Subs
 - O Cloudflare Workers Builds gera e publica o site a cada push no `main`; o `wrangler.jsonc` serve `dist/` como assets estáticos.
 - O GitHub Pages foi desligado para não haver uma cópia do site em outro endereço competindo na indexação.
 - O GitHub Actions continua rodando as checagens em pushes e pull requests, mas não publica mais.
+
+## 009 · Visual de terminal com Martian Mono e Motion (16/12/2026)
+
+Pedido do usuário, que achou o visual anterior genérico e quis uma página com mais movimento. Escolheu a direção "terminal / brutalista", a troca de fonte e a biblioteca Motion. Detalhes em [identidade visual](identidade-visual.md).
+
+- Mantém a paleta Noite Âmbar com valores mais contrastados: fundo preto, Âmbar `#FF8A1F`, Marfim e Névoa mais quentes. Sálvia continua marcando resultados.
+- **Martian Mono** (`@fontsource-variable/martian-mono`) substitui a Inter. É monoespaçada, combina com a linguagem de terminal e tem eixo de largura (75–112,5 %): o texto corrido usa a largura estreita, os títulos a normal e o nome no topo a larga. Empacotada com o site, como a Inter era.
+- **Motion** (`motion`) entra para três movimentos que respondem ao visitante: o bloco que desliza até a seção em leitura no menu, o fundo que acompanha o ponteiro na lista de projetos e o destaque da busca rápida. Todos usam `layoutId`, que exigiria medir e animar posições à mão. Os recursos são carregados sob demanda com `LazyMotion` (cerca de 11 kB a mais no pacote inicial, comprimido) e respeitam `prefers-reduced-motion` via `MotionConfig`.
+- O topo segue o desenho do redesign original: uma linha de comando (`eduardo@floripa:~$ whoami`), o nome digitado com um erro corrigido, a saída do comando em linhas (função, local, resumo e tecnologias) e o retrato em duotom Âmbar. Os resultados em destaque e a frase de destaque saíram do topo; os resultados continuam em cada projeto.
+- A abertura e a barra de progresso de leitura são CSS puro, para não depender do JavaScript: o HTML pré-renderizado mostra tudo pronto e a animação só começa depois da hidratação.
+- Busca rápida com Ctrl K / ⌘K: leva a seções, projetos, links de contato e à troca de idioma. Os textos dela ficam em `site.palette`, editáveis no painel.
+- O switch de idioma com as bandeiras continua no cabeçalho, com o mesmo comportamento.

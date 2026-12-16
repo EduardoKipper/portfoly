@@ -10,17 +10,25 @@ interface SectionLinkProps {
   anchor: Anchor
   className?: string
   onClick?: () => void
+  ariaCurrent?: 'location'
   children: ReactNode
 }
 
 /** Link para uma seção da página principal, funcionando a partir de qualquer página. */
-export function SectionLink({ anchor, className, onClick, children }: SectionLinkProps) {
+export function SectionLink({
+  anchor,
+  className,
+  onClick,
+  ariaCurrent,
+  children,
+}: SectionLinkProps) {
   const locale = useLocale()
   return (
     <Link
       to={{ pathname: homePath(locale), hash: `#${anchor}` }}
       className={className}
       onClick={onClick}
+      aria-current={ariaCurrent}
     >
       {children}
     </Link>

@@ -33,6 +33,7 @@ const textPairs: [foreground: string, background: string][] = [
   ['accent', 'surface'],
   ['sage', 'surface'],
   ['rose', 'surface'],
+  ['text', 'surface-raised'],
   ['bg', 'accent'],
   ['bg', 'accent-hover'],
   ['bg', 'sage'],

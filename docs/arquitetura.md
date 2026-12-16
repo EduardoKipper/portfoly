@@ -14,7 +14,7 @@ src/
   app/          Rotas e layouts (LocaleLayout define o idioma da árvore)
   pages/        Uma página por rota: HomePage, ProjectPage, NotFoundPage
   sections/     Seções da página principal (Hero, Projects, About...) e seus estilos
-  components/   Peças reutilizáveis: Header, Footer, ProjectCard, SectionLink
+  components/   Peças reutilizáveis: Header, Footer, ProjectRow, CommandPalette, SectionLink
   lib/          Utilitários sem React (assetUrl)
   i18n/         Idiomas, caminhos por idioma e acesso ao conteúdo
   content/      Textos do site, um diretório por idioma (pt/, en/)

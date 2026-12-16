@@ -14,12 +14,17 @@ const paths = [
 ]
 
 describe('acessibilidade (axe)', () => {
-  it.each(paths)('não tem violações em %s', async (path) => {
-    const { container } = renderRoute(path)
-    const results = await axe.run(container, options)
-    const summary = results.violations.map(
-      (violation) => `${violation.id}: ${violation.nodes.map((node) => node.target).join(', ')}`,
-    )
-    expect(summary).toEqual([])
-  })
+  it.each(paths)(
+    'não tem violações em %s',
+    async (path) => {
+      const { container } = renderRoute(path)
+      const results = await axe.run(container, options)
+      const summary = results.violations.map(
+        (violation) => `${violation.id}: ${violation.nodes.map((node) => node.target).join(', ')}`,
+      )
+      expect(summary).toEqual([])
+      // A primeira página inclui o carregamento do axe e passa dos 5 s padrão em máquinas lentas.
+    },
+    20_000,
+  )
 })

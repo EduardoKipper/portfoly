@@ -1,38 +1,46 @@
 /*
- * Tokens da identidade Noite Âmbar (portfolio-spec.md, seção 2).
+ * Tokens da identidade Noite Âmbar, versão terminal (decisão 009).
  * Os pares de cor aprovados para texto estão em src/styles/contrast.test.ts.
  */
 :root {
   /* Cores */
-  --bg: #10141d; /* Noite */
-  --surface: #1c2431; /* Ardósia */
-  --text-muted: #a9b3c2; /* Névoa */
-  --text: #f5f1e8; /* Marfim */
-  --accent: #f28a2e; /* Âmbar */
-  --accent-hover: #f59e52; /* Âmbar claro, hover do botão principal */
-  --sage: #9db28c; /* Sálvia */
+  --bg: #000000; /* Noite: preto de terminal */
+  --surface: #150e07; /* Ardósia: superfície com leve calor de fósforo */
+  --surface-raised: #21160b; /* Superfície elevada: paleta de comandos e hover de linhas */
+  --text-muted: #a8957f; /* Névoa */
+  --text: #f4e9da; /* Marfim */
+  --accent: #ff8a1f; /* Âmbar */
+  --accent-hover: #ffa552; /* Âmbar claro, hover do botão principal */
+  --sage: #9db28c; /* Sálvia: resultados, como a saída de um comando bem-sucedido */
   --rose: #d18b9f; /* Rosa seco */
 
-  --border-subtle: rgb(245 241 232 / 12%);
-  --border-strong: var(--text);
+  --border-subtle: #33261a;
+  --border-strong: #5a4430;
   --on-accent: var(--bg);
 
-  /* Tipografia */
-  --font-sans: 'Inter Variable', Inter, 'Segoe UI', system-ui, sans-serif;
+  /* Tipografia: uma família monoespaçada com eixo de largura */
+  --font-mono: 'Martian Mono Variable', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --font-sans: var(--font-mono);
   --font-weight-regular: 400;
-  --font-weight-semibold: 600;
+  --font-weight-semibold: 560;
   --font-weight-bold: 700;
+  --font-weight-display: 780;
+
+  /* Larguras do eixo wdth: texto corrido mais estreito, títulos no normal, nome no largo */
+  --width-body: 87.5%;
+  --width-heading: 100%;
+  --width-display: 112.5%;
 
   --text-meta: 0.875rem; /* 14 px, mínimo para metadados */
-  --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem); /* 16–18 px */
-  --text-lead: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
-  --text-h3: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
-  --text-h2: clamp(1.75rem, 1.6rem + 0.75vw, 2.5rem); /* 28–40 px */
+  --text-body: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem); /* 15–17 px: a mono ocupa mais */
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-h3: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --text-h2: clamp(1.625rem, 1.4rem + 1vw, 2.5rem); /* 26–40 px */
   --text-h1: clamp(2.25rem, 1.75rem + 2.5vw, 4rem); /* 36–64 px */
 
-  --leading-tight: 1.15;
-  --leading-body: 1.6;
-  --measure: 68ch;
+  --leading-tight: 1.1;
+  --leading-body: 1.65;
+  --measure: 64ch;
 
   /* Espaço: múltiplos de 8 px */
   --space-1: 0.5rem;
@@ -45,15 +53,17 @@
   --space-10: 5rem;
   --space-14: 7rem;
 
-  --section-padding: clamp(var(--space-6), 3rem + 4vw, var(--space-14)); /* 48–112 px */
+  --section-padding: clamp(var(--space-6), 2.5rem + 3vw, var(--space-10)); /* 48–80 px */
   --gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem); /* 20–48 px */
   --container-max: 75rem; /* 1200 px */
   --header-height: 4rem;
 
-  /* Forma */
-  --radius-card: 12px;
-  --radius-button: 8px;
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 18%);
+  /* Forma: cantos retos e linhas de 1 px no lugar de cards com sombra */
+  --radius-card: 0;
+  --radius-button: 0;
+  --shadow-card: none;
+  --rule: 1px solid var(--border-subtle);
+  --rule-strong: 1px solid var(--border-strong);
   --target-min: 44px;
 
   /* Foco */
@@ -65,6 +75,7 @@
   --duration-fast: 150ms;
   --duration-base: 220ms;
   --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {

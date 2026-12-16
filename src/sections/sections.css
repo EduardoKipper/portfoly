@@ -55,15 +55,26 @@
   }
 }
 
-.card-grid {
-  display: grid;
-  gap: var(--space-3);
+/* Listas em linhas separadas por regras de 1 px; a última linha fecha com outra regra. */
+.row-list {
   padding: 0;
   list-style: none;
+  border-bottom: var(--rule);
+}
+
+/* Grade sem espaço entre células: as bordas se encostam e desenham a grade. */
+.card-grid {
+  display: grid;
+  padding: 0;
+  list-style: none;
+  border-top: var(--rule);
+  border-left: var(--rule);
 }
 
 .card-grid > li {
   display: flex;
+  border-right: var(--rule);
+  border-bottom: var(--rule);
 }
 
 .card-grid > li > * {
@@ -97,47 +108,107 @@
 
 .marker-list li::before {
   position: absolute;
-  top: 0.65em;
+  top: 0;
   left: 0;
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  background: var(--sage);
-  content: '';
+  color: var(--accent);
+  content: '›';
 }
 
-/* Apresentação */
-.hero__grid {
+/* Apresentação: prompt, nome digitado e a saída do comando ao lado do retrato */
+.hero {
+  padding-block: var(--space-4) var(--section-padding);
+}
+
+.hero__inner {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.hero__prompt {
+  justify-self: start;
+  color: var(--text-muted);
+  font-size: var(--text-meta);
+  white-space: nowrap;
+}
+
+.hero__name {
+  margin-left: -0.04em;
+  font-size: min(15vw, 5rem);
+  font-stretch: var(--width-display);
+  font-weight: var(--font-weight-display);
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+/* As duas camadas ocupam a mesma célula: a invisível define o tamanho final. */
+.hero__name-stack {
+  display: grid;
+}
+
+.hero__name-ghost,
+.hero__name-typed {
+  grid-area: 1 / 1;
+}
+
+.hero__name-ghost {
+  visibility: hidden;
+}
+
+.hero__word {
+  display: block;
+}
+
+.hero__caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.78em;
+  margin-left: 0.06em;
+  background: var(--accent);
+  vertical-align: -0.02em;
+}
+
+.hero:not([data-phase='typing']) .hero__caret {
+  opacity: 0;
+}
+
+.hero__body {
   display: grid;
   gap: var(--space-6);
-  align-items: center;
+  padding-top: var(--space-5);
+  border-top: var(--rule-strong);
 }
 
-@media (min-width: 1024px) {
-  .hero__grid {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  }
+.hero__details {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
 }
 
-.hero__text {
-  display: flex;
-  flex-direction: column;
+.hero__output {
+  display: grid;
   gap: var(--space-3);
 }
 
-.hero__title {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+.hero__row {
+  display: grid;
+  grid-template-columns: 9ch minmax(0, 1fr);
+  gap: var(--space-3);
 }
 
-.hero__role {
-  font-size: var(--text-meta);
+.hero__row dt {
+  color: var(--accent);
 }
 
-.hero__headline {
-  font-size: var(--text-lead);
-  font-weight: var(--font-weight-semibold);
+.hero__row dd {
+  max-width: 56ch;
+}
+
+/* Em telas estreitas o rótulo fica acima do valor, para o texto não espremer. */
+@media (max-width: 29.99rem) {
+  .hero__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.125rem;
+  }
 }
 
 .hero__actions {
@@ -147,66 +218,230 @@
   align-items: center;
 }
 
-.hero__aside {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+/* Retrato em fósforo Âmbar: monocromático sobre o acento, com linhas de varredura. */
+.hero__portrait {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: var(--rule-strong);
+  background: var(--accent);
 }
 
-.hero__photo,
+.hero__portrait::after {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    rgb(0 0 0 / 28%) 2px 3px
+  );
+  content: '';
+  pointer-events: none;
+  transition: opacity var(--duration-base) linear;
+}
+
+.hero__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 71% 30%;
+  filter: grayscale(1) contrast(1.25) brightness(0.95);
+  mix-blend-mode: multiply;
+  transition: filter 600ms var(--ease-out);
+}
+
+/* No hover a foto recupera as cores. */
+.hero__portrait:hover .hero__photo {
+  filter: none;
+  mix-blend-mode: normal;
+}
+
+.hero__portrait:hover::after {
+  opacity: 0;
+}
+
+.hero__scanline {
+  display: none;
+}
+
+@media (min-width: 30rem) {
+  .hero__portrait {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (min-width: 48rem) {
+  .hero__name {
+    font-size: min(8.4vw, 7rem);
+    white-space: nowrap;
+  }
+
+  .hero__word {
+    display: inline;
+  }
+
+  .hero__word + .hero__word::before {
+    content: ' ';
+  }
+
+  .hero__body {
+    grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+    gap: var(--space-8);
+  }
+
+  .hero__portrait {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    padding-top: var(--space-6);
+  }
+
+  .hero__row dd {
+    font-size: var(--text-lead);
+  }
+}
+
+/*
+ * Sequência de abertura, só com JavaScript e movimento permitidos: o prompt é digitado,
+ * o retrato desce com a linha de varredura, o nome é digitado (com o erro corrigido) e,
+ * ao fim, as linhas de saída entram em ordem. Sem JavaScript o HTML já mostra tudo.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .hero[data-phase='pending'] .hero__prompt,
+  .hero[data-phase='pending'] .hero__name-typed,
+  .hero[data-phase='pending'] .hero__portrait,
+  .hero:not([data-phase='done']) .hero__reveal {
+    opacity: 0;
+  }
+
+  .hero[data-phase='typing'] .hero__prompt {
+    animation: hero-type 550ms steps(25, end) both;
+  }
+
+  .hero[data-phase='typing'] .hero__portrait {
+    animation: hero-portrait 1.1s var(--ease-out) 600ms both;
+  }
+
+  .hero[data-phase='typing'] .hero__scanline {
+    position: absolute;
+    right: 0;
+    left: 0;
+    display: block;
+    height: 2px;
+    background: var(--accent-hover);
+    box-shadow: 0 0 1.5rem 0.25rem var(--accent);
+    animation: hero-scanline 1.1s var(--ease-out) 600ms both;
+  }
+
+  .hero[data-phase='done'] .hero__caret {
+    animation: hero-caret 1s steps(1) 3 both;
+  }
+
+  .hero[data-phase='done'] .hero__reveal {
+    animation: hero-reveal 400ms var(--ease-out) both;
+  }
+
+  .hero[data-phase='done'] .hero__row:nth-child(2) {
+    animation-delay: 90ms;
+  }
+
+  .hero[data-phase='done'] .hero__row:nth-child(3) {
+    animation-delay: 180ms;
+  }
+
+  .hero[data-phase='done'] .hero__row:nth-child(4) {
+    animation-delay: 270ms;
+  }
+
+  .hero[data-phase='done'] .hero__actions {
+    animation-delay: 450ms;
+  }
+}
+
+@keyframes hero-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes hero-portrait {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes hero-scanline {
+  from {
+    top: 0;
+    opacity: 1;
+  }
+
+  to {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes hero-caret {
+  0% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+
 .about__photo {
   width: 100%;
   aspect-ratio: 3 / 4;
-  border-radius: var(--radius-card);
   object-fit: cover;
 }
 
-/* Resultados em destaque */
-.highlights__list {
-  display: grid;
-  gap: var(--space-2);
-  padding: 0;
-  list-style: none;
-}
-
+/* Resultados no detalhe do projeto: linhas de um registro, valor em Sálvia */
 .highlight {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-3);
-  border-left: 3px solid var(--sage);
-  background: var(--bg);
+  gap: 0.25rem;
+  padding: var(--space-2) 0;
+  border-top: var(--rule);
 }
 
 .highlight__value {
   color: var(--sage);
   font-size: var(--text-h3);
+  font-stretch: var(--width-heading);
   font-weight: var(--font-weight-bold);
   line-height: var(--leading-tight);
 }
 
-/* Link para o projeto: Âmbar com seta, já que os links não usam sublinhado. */
-a.highlight__context {
-  align-self: flex-start;
-  color: var(--accent);
-}
-
-a.highlight__context::after {
-  margin-left: 0.35em;
-  content: '→';
-}
-
-a.highlight__context:hover {
-  color: var(--text);
-}
-
-/* Experiência */
+/* Experiência: entrada de registro com uma regra Âmbar à esquerda */
 .experience {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding: var(--space-4);
-  background: var(--bg);
+  padding: var(--space-1) 0 var(--space-1) var(--space-3);
+  border: 0;
+  border-left: 2px solid var(--accent);
 }
 
 .experience__header {
@@ -227,10 +462,11 @@ a.highlight__context:hover {
   flex-direction: column;
   gap: var(--space-2);
   padding: var(--space-3);
+  border: 0;
 }
 
 .skill-group__title {
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
 }
 
 .skill-group__level {
@@ -243,9 +479,10 @@ a.highlight__context:hover {
 .degree {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-3);
-  background: var(--bg);
+  gap: 0.25rem;
+  padding: var(--space-2) 0;
+  border: 0;
+  border-top: var(--rule);
 }
 
 .course-list {
@@ -253,11 +490,12 @@ a.highlight__context:hover {
   flex-direction: column;
   padding: 0;
   list-style: none;
+  border-top: var(--rule);
 }
 
 .course {
   padding-block: var(--space-2);
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: var(--rule);
 }
 
 .course__title {
@@ -269,6 +507,13 @@ a.highlight__context:hover {
 }
 
 /* Contato */
+.contact h2 {
+  font-size: clamp(2rem, 1.4rem + 3vw, 4rem);
+  font-stretch: var(--width-display);
+  font-weight: var(--font-weight-display);
+  letter-spacing: -0.04em;
+}
+
 .contact__actions {
   display: flex;
   flex-wrap: wrap;
@@ -294,20 +539,23 @@ a.highlight__context:hover {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--rule);
 }
 
 .project-detail__back {
   align-self: flex-start;
   display: inline-flex;
   align-items: center;
+  gap: var(--space-1);
   min-height: var(--target-min);
 }
 
 .project-detail__results {
   display: grid;
-  gap: var(--space-2);
   padding: 0;
   list-style: none;
+  border-bottom: var(--rule);
 }
 
 .project-detail__next {
@@ -315,7 +563,7 @@ a.highlight__context:hover {
   flex-direction: column;
   gap: var(--space-1);
   padding-top: var(--space-4);
-  border-top: 1px solid var(--border-subtle);
+  border-top: var(--rule);
 }
 
 .project-detail__next a {
@@ -323,20 +571,24 @@ a.highlight__context:hover {
   font-weight: var(--font-weight-semibold);
 }
 
+.project-detail h2 {
+  font-size: var(--text-h3);
+}
+
 /* Página não encontrada */
 .not-found {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: center;
   gap: var(--space-4);
   min-height: 50vh;
-  justify-content: center;
 }
 
-.project-detail__back {
-  gap: var(--space-1);
-}
-
-.project-detail h2 {
-  font-size: var(--text-h3);
+.not-found h1::before {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--accent);
+  font-size: var(--text-meta);
+  content: '404';
 }

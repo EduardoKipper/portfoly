@@ -36,6 +36,18 @@
     "languageLabel": "Language",
     "englishVersion": "English version"
   },
+  "palette": {
+    "button": "Search",
+    "title": "Go to",
+    "searchLabel": "Search for a section, project or link",
+    "placeholder": "Where do you want to go?",
+    "noResults": "Nothing found. Try “projects”, “contact” or a path like /en.",
+    "instructions": "↑ ↓ to choose, Enter to open, Esc to close",
+    "sectionsGroup": "Sections",
+    "projectsGroup": "Projects",
+    "actionsGroup": "Actions",
+    "switchLanguage": "View in Portuguese"
+  },
   "resume": {
     "label": "Download résumé"
   },

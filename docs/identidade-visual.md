@@ -1,6 +1,6 @@
 # Identidade visual: Noite Âmbar
 
-A fonte de verdade da identidade é a seção 2 de `portfolio-spec.md`. No código, ela vira tokens CSS.
+A base da identidade é a seção 2 de `portfolio-spec.md`. Desde a decisão 009 ela tem uma leitura de terminal: fundo preto, uma família monoespaçada, cantos retos, linhas de 1 px no lugar de cards e uma grade visível. No código, tudo vira tokens CSS.
 
 ## Arquivos
 
@@ -9,7 +9,7 @@ src/styles/
   index.css           Ponto de entrada: fonte, tokens, base e componentes
   tokens.css          Variáveis CSS: cores, tipografia, espaço, forma, foco e movimento
   base.css            Estilos dos elementos HTML (body, títulos, links, foco)
-  components.css      Padrões compartilhados: .container, .section, .button, .card, .tag
+  components.css      Padrões compartilhados: .container, .section, .button, .card, .tag, .cursor
   contrast.test.ts    Verifica o contraste dos pares de cor usados em texto
 ```
 
@@ -17,15 +17,16 @@ Estilos específicos de um componente ficam em um arquivo `.css` ao lado dele e 
 
 ## Cores
 
-| Token          | Cor       | HEX       | Uso                                  |
-| -------------- | --------- | --------- | ------------------------------------ |
-| `--bg`         | Noite     | `#10141D` | Fundo principal e texto sobre acento |
-| `--surface`    | Ardósia   | `#1C2431` | Cards, navegação e superfícies       |
-| `--text-muted` | Névoa     | `#A9B3C2` | Legendas, datas e texto secundário   |
-| `--text`       | Marfim    | `#F5F1E8` | Títulos e texto principal            |
-| `--accent`     | Âmbar     | `#F28A2E` | CTA principal, links e assinatura    |
-| `--sage`       | Sálvia    | `#9DB28C` | Destaques de resultados              |
-| `--rose`       | Rosa seco | `#D18B9F` | Detalhes editoriais                  |
+| Token              | Cor             | HEX       | Uso                                  |
+| ------------------ | --------------- | --------- | ------------------------------------ |
+| `--bg`             | Noite           | `#000000` | Fundo principal e texto sobre acento |
+| `--surface`        | Ardósia         | `#150E07` | Rodapé e linha em destaque           |
+| `--surface-raised` | Ardósia elevada | `#21160B` | Item ativo do menu                   |
+| `--text-muted`     | Névoa           | `#A8957F` | Legendas, datas e texto secundário   |
+| `--text`           | Marfim          | `#F4E9DA` | Títulos e texto principal            |
+| `--accent`         | Âmbar           | `#FF8A1F` | CTA principal, links e assinatura    |
+| `--sage`           | Sálvia          | `#9DB28C` | Destaques de resultados              |
+| `--rose`           | Rosa seco       | `#D18B9F` | Detalhes editoriais                  |
 
 Regras:
 
@@ -37,21 +38,37 @@ Regras:
 
 ## Tipografia
 
-- Fonte Inter variável, empacotada com o site (`@fontsource-variable/inter`), sem requisição a serviços externos. Segoe UI e a fonte do sistema são o fallback.
-- Tamanhos fluidos com `clamp()`: H1 de 36 a 64 px, H2 de 28 a 40 px, corpo de 16 a 18 px, metadados com no mínimo 14 px.
-- Parágrafos limitados a 68 caracteres (`--measure`).
+- Fonte Martian Mono variável, empacotada com o site (`@fontsource-variable/martian-mono`), sem requisição a serviços externos. Fallback: as monoespaçadas do sistema.
+- O eixo de largura dá a hierarquia: texto corrido estreito (`--width-body`, 87,5 %), títulos no normal (`--width-heading`) e o nome no topo largo (`--width-display`, 112,5 %, peso 780).
+- Números tabulares em todo o site, para datas e resultados alinharem.
+- Tamanhos fluidos com `clamp()`: H1 de 36 a 64 px, H2 de 26 a 40 px, corpo de 15 a 17 px (a mono ocupa mais espaço por letra), metadados com no mínimo 14 px.
+- Parágrafos limitados a 64 caracteres (`--measure`).
 
 ## Espaço e layout
 
 - Escala em múltiplos de 8 px (`--space-1` = 8 px até `--space-14` = 112 px).
 - Conteúdo com largura máxima de 1200 px dentro de `.container`, com margens laterais de 20 a 48 px (`--gutter`).
 - Seções com 48 a 112 px de espaço vertical (`.section`).
-- Cards com raio de 12 px; botões com raio de 8 px e área de toque mínima de 44 px.
+- Cantos retos em tudo (`--radius-card` e `--radius-button` valem 0). Blocos se separam por linhas de 1 px (`--rule`), não por sombras.
+- Em telas a partir de 1024 px, o conteúdo corre entre duas linhas verticais (a borda do `main`), deixando a grade visível.
+- Projetos, cursos, formação e resultados são listas em linhas; competências formam uma grade de células encostadas.
+- Área de toque mínima de 44 px.
 
 ## Foco e movimento
 
 - Foco visível em todo elemento interativo: contorno Âmbar de 2 px com afastamento de 3 px. A especificação sugeria Rosa seco; o usuário pediu Âmbar em 02/10/2026. O teste de contraste garante pelo menos 3:1 sobre os fundos.
 - Transições de 150 a 220 ms. Com `prefers-reduced-motion: reduce`, as durações vão a zero e a rolagem suave é desligada.
+- Abertura da página (`sections.css`, `Hero.tsx`): a linha de comando aparece digitada, o retrato desce com uma linha de varredura, o nome é digitado com um erro proposital no sobrenome, apagado e corrigido (`typingScript.ts`); ao fim, o resto entra em sequência. Roda uma vez por visita, só depois da hidratação e só com movimento permitido. O HTML pré-renderizado e os leitores de tela recebem o nome completo.
+- Movimentos com Motion, sempre em resposta ao visitante: bloco do menu que desliza até a seção em leitura, fundo que acompanha o ponteiro ou o foco na lista de projetos e destaque da busca rápida.
+- Barra de progresso de leitura sob o cabeçalho, feita com animação ligada à rolagem do CSS. Decorativa; navegadores sem suporte não a mostram.
+
+## Retrato
+
+A foto do topo (`home.hero.photo`) aparece em fósforo Âmbar: monocromática sobre o acento, com linhas de varredura, e recupera as cores no hover. O arquivo é uma cópia otimizada em WebP (`public/images/hero-eduardo-kipper.webp`, cerca de 40 kB).
+
+## Busca rápida
+
+`src/components/CommandPalette.tsx`: abre com Ctrl K (⌘K no Mac) ou pelo botão "Buscar" do cabeçalho. Lista seções, projetos, troca de idioma, e-mail e links de contato, e filtra por nome, grupo e destino (digitar `/en` ou `/projetos` funciona). Usa o `<dialog>` nativo com combobox e listbox acessíveis. Os textos ficam em `site.palette`.
 
 ## Seletor de idioma
 

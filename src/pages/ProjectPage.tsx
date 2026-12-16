@@ -73,7 +73,7 @@ export function ProjectPage() {
               {project.results.length > 0 && (
                 <ul className="project-detail__results">
                   {project.results.map((result) => (
-                    <li key={result.value} className="card highlight">
+                    <li key={result.value} className="highlight">
                       <p className="highlight__value">{result.value}</p>
                       <p className="highlight__label">{result.label}</p>
                     </li>

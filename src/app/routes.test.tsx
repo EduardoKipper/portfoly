@@ -153,3 +153,41 @@ describe('página principal', () => {
     expect(screen.queryByRole('link', { name: 'Baixar currículo' })).not.toBeInTheDocument()
   })
 })
+
+describe('busca rápida', () => {
+  it('abre com Ctrl+K e leva a um projeto', async () => {
+    const user = userEvent.setup()
+    const { router } = renderRoute('/')
+    await user.keyboard('{Control>}k{/Control}')
+
+    const input = screen.getByRole('combobox', { name: 'Buscar seção, projeto ou link' })
+    await user.type(input, 'hotelbeds')
+    expect(screen.getAllByRole('option')).toHaveLength(1)
+
+    await user.keyboard('{Enter}')
+    expect(router.state.location.pathname).toBe('/projetos/automacao-hotelbeds')
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
+  })
+
+  it('encontra destinos pelo caminho e troca de idioma', async () => {
+    const user = userEvent.setup()
+    const { router } = renderRoute('/projetos/automacao-caixa')
+    await user.click(screen.getByRole('button', { name: /Buscar/ }))
+
+    await user.type(screen.getByRole('combobox'), '/en')
+    const option = screen.getByRole('option', { name: /Ver em inglês/ })
+    expect(option).toHaveAttribute('aria-selected', 'true')
+
+    await user.keyboard('{Enter}')
+    expect(router.state.location.pathname).toBe('/en/projects/automacao-caixa')
+  })
+
+  it('avisa quando nada é encontrado', async () => {
+    const user = userEvent.setup()
+    renderRoute('/en')
+    await user.keyboard('{Control>}k{/Control}')
+    await user.type(screen.getByRole('combobox'), 'zzz')
+    expect(screen.queryAllByRole('option')).toHaveLength(0)
+    expect(screen.getByText(/Nothing found/)).toBeInTheDocument()
+  })
+})
