@@ -71,6 +71,9 @@
 }
 
 .project-row__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
   color: var(--accent);
   font-size: var(--text-meta);
   white-space: nowrap;

@@ -136,18 +136,25 @@ main .container {
   color: var(--text);
 }
 
-.button--ghost::after {
+.button--ghost .icon {
   color: var(--accent);
-  content: '→';
-  transition: transform var(--duration-fast) var(--ease);
 }
 
 .button--ghost:hover {
   color: var(--accent);
 }
 
-.button--ghost:hover::after {
-  transform: translateX(3px);
+/* Ícones do Phosphor: alinhados ao texto, sem encolher em linhas apertadas. */
+.icon {
+  flex-shrink: 0;
+}
+
+/* Em texto pequeno (14 px) o ícone desce para 16 px, ainda em pixels inteiros. */
+.site-header__search .icon,
+.site-footer .icon,
+.palette__option .icon {
+  width: 1rem;
+  height: 1rem;
 }
 
 /* Blocos: linha de 1 px, sem sombra nem cantos arredondados */

@@ -1,4 +1,6 @@
+import { ChatCircleText, FolderOpen } from '@phosphor-icons/react/ssr'
 import { useEffect, useState } from 'react'
+import { iconProps } from '../lib/iconProps'
 import { SectionLink } from '../components/SectionLink'
 import { useContent } from '../i18n/LocaleContext'
 import { assetUrl } from '../lib/assetUrl'
@@ -109,9 +111,11 @@ export function Hero() {
             </dl>
             <div className="hero__actions hero__reveal">
               <SectionLink anchor={hero.primaryAction.anchor} className="button button--primary">
+                <FolderOpen {...iconProps} />
                 {hero.primaryAction.label}
               </SectionLink>
               <SectionLink anchor={hero.secondaryAction.anchor} className="button button--ghost">
+                <ChatCircleText {...iconProps} />
                 {hero.secondaryAction.label}
               </SectionLink>
             </div>

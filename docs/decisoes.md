@@ -55,3 +55,13 @@ Pedido do usuário, que achou o visual anterior genérico e quis uma página com
 - A abertura e a barra de progresso de leitura são CSS puro, para não depender do JavaScript: o HTML pré-renderizado mostra tudo pronto e a animação só começa depois da hidratação.
 - Busca rápida com Ctrl K / ⌘K: leva a seções, projetos, links de contato e à troca de idioma. Os textos dela ficam em `site.palette`, editáveis no painel.
 - O switch de idioma com as bandeiras continua no cabeçalho, com o mesmo comportamento.
+
+## 010 · Ícones do Phosphor (16/12/2026)
+
+Pedido do usuário. O pacote `@phosphor-icons/react` entra para os ícones de botões, links de contato, rodapé, detalhe de projeto e busca rápida.
+
+- Importados de `@phosphor-icons/react/ssr`, a versão sem contexto do React, que funciona na pré-renderização.
+- Sempre decorativos (`aria-hidden`); o texto ao lado dá o nome acessível. Props comuns em `src/lib/iconProps.ts`.
+- Peso bold e tamanhos em pixels inteiros (20 px, ou 16 px em texto pequeno): com o peso regular e tamanho em `em` o traço ficava borrado.
+- Custo: cada ícone carrega os desenhos dos seis pesos, cerca de 0,6 kB comprimido por ícone (uns 11 kB no total hoje).
+- O logo de um link de contato vem do endereço (`LinkIcon`): LinkedIn, GitHub, WhatsApp ou um ícone de link genérico.

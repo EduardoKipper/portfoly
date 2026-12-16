@@ -1,5 +1,7 @@
+import { ArrowRight } from '@phosphor-icons/react/ssr'
 import { Link } from 'react-router'
 import type { Project } from '../content/schema'
+import { iconProps } from '../lib/iconProps'
 import { useContent, useLocale } from '../i18n/LocaleContext'
 import { projectPath } from '../i18n/locales'
 import './ProjectRow.css'
@@ -39,7 +41,8 @@ export function ProjectRow({ project, headingLevel = 'h3', compact = false }: Pr
         </ul>
       </div>
       <span className="project-row__cta" aria-hidden="true">
-        {site.project.viewDetails} →
+        {site.project.viewDetails}
+        <ArrowRight {...iconProps} />
       </span>
     </article>
   )

@@ -1,3 +1,4 @@
+import { DownloadSimple, MagnifyingGlass } from '@phosphor-icons/react/ssr'
 import * as m from 'motion/react-m'
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
@@ -6,6 +7,7 @@ import { homePath } from '../i18n/locales'
 import { assetUrl } from '../lib/assetUrl'
 import { useShortcutLabel } from '../lib/shortcut'
 import { useActiveSection } from '../lib/useActiveSection'
+import { iconProps } from '../lib/iconProps'
 import { LanguageSwitch } from './LanguageSwitch'
 import { ScrollProgress } from './ScrollProgress'
 import { SectionLink } from './SectionLink'
@@ -63,6 +65,7 @@ export function Header({ onOpenPalette }: HeaderProps) {
             onOpenPalette()
           }}
         >
+          <MagnifyingGlass {...iconProps} />
           <span>{site.palette.button}</span>
           <kbd className="site-header__kbd" aria-hidden="true">
             {shortcut}
@@ -112,6 +115,7 @@ export function Header({ onOpenPalette }: HeaderProps) {
             <LanguageSwitch onChange={closeMenu} />
             {site.resume.file && (
               <a href={assetUrl(site.resume.file)} className="button button--secondary" download>
+                <DownloadSimple {...iconProps} />
                 {site.resume.label}
               </a>
             )}

@@ -1,4 +1,6 @@
+import { ArrowLeft, ArrowRight, ArrowSquareOut, GithubLogo } from '@phosphor-icons/react/ssr'
 import { Link, useParams } from 'react-router'
+import { iconProps } from '../lib/iconProps'
 import { ProjectCover } from '../components/ProjectCover'
 import { SectionLink } from '../components/SectionLink'
 import { findProject, format } from '../i18n/content'
@@ -25,7 +27,8 @@ export function ProjectPage() {
     <article className="section">
       <div className="container project-detail">
         <SectionLink anchor="projetos" className="project-detail__back">
-          <span aria-hidden="true">←</span> {labels.backToProjects}
+          <ArrowLeft {...iconProps} />
+          {labels.backToProjects}
         </SectionLink>
 
         <header className="project-detail__header">
@@ -88,11 +91,13 @@ export function ProjectPage() {
                 <div className="contact__actions">
                   {project.repositoryUrl && (
                     <a href={project.repositoryUrl} className="button button--secondary">
+                      <GithubLogo {...iconProps} />
                       {labels.repository}
                     </a>
                   )}
                   {project.demoUrl && (
                     <a href={project.demoUrl} className="button button--primary">
+                      <ArrowSquareOut {...iconProps} />
                       {labels.demo}
                     </a>
                   )}
@@ -106,7 +111,8 @@ export function ProjectPage() {
           <nav className="project-detail__next" aria-label={labels.nextProject}>
             <p className="meta">{labels.nextProject}</p>
             <Link to={projectPath(locale, next.slug)}>
-              {next.title} <span aria-hidden="true">→</span>
+              {next.title}
+              <ArrowRight {...iconProps} />
             </Link>
           </nav>
         )}

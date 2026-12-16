@@ -9,8 +9,12 @@ export type CommandAction =
   | { type: 'navigate'; to: { pathname: string; hash?: string } }
   | { type: 'open'; href: string; download?: boolean }
 
+/** Tipo do destino, usado para escolher o ícone. */
+export type CommandKind = 'section' | 'project' | 'language' | 'email' | 'link' | 'resume'
+
 export interface Command {
   id: string
+  kind: CommandKind
   label: string
   group: string
   /** Destino mostrado à direita, como um caminho de terminal. Também entra na busca. */
@@ -60,6 +64,7 @@ export function buildCommands(locale: Locale, content: LocaleContent, pathname: 
 
   const sections: Command[] = sectionOrder.map((anchor) => ({
     id: `secao-${anchor}`,
+    kind: 'section',
     label: navLabels.get(anchor) ?? (titles[anchor] ?? anchor).replace(/[.?]$/, ''),
     group: palette.sectionsGroup,
     hint: `${home_ === '/' ? '' : home_}/#${anchor}`,
@@ -71,6 +76,7 @@ export function buildCommands(locale: Locale, content: LocaleContent, pathname: 
     const path = projectPath(locale, project.slug)
     return {
       id: `projeto-${project.slug}`,
+      kind: 'project',
       label: project.title,
       group: palette.projectsGroup,
       hint: path,
@@ -84,6 +90,7 @@ export function buildCommands(locale: Locale, content: LocaleContent, pathname: 
   const actions: Command[] = [
     {
       id: 'idioma',
+      kind: 'language',
       label: palette.switchLanguage,
       group: palette.actionsGroup,
       hint: alternate,
@@ -92,6 +99,7 @@ export function buildCommands(locale: Locale, content: LocaleContent, pathname: 
     },
     {
       id: 'email',
+      kind: 'email',
       label: home.contact.emailLabel,
       group: palette.actionsGroup,
       hint: home.contact.email,
@@ -100,6 +108,7 @@ export function buildCommands(locale: Locale, content: LocaleContent, pathname: 
     },
     ...home.contact.links.map<Command>((link) => ({
       id: `link-${link.label}`,
+      kind: 'link',
       label: link.label,
       group: palette.actionsGroup,
       hint: hostOf(link.url),
@@ -110,6 +119,7 @@ export function buildCommands(locale: Locale, content: LocaleContent, pathname: 
   if (site.resume.file) {
     actions.push({
       id: 'curriculo',
+      kind: 'resume',
       label: site.resume.label,
       group: palette.actionsGroup,
       hint: site.resume.file,

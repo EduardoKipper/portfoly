@@ -45,5 +45,6 @@
 .site-footer__links a {
   display: inline-flex;
   align-items: center;
+  gap: 0.4em;
   min-height: var(--target-min);
 }

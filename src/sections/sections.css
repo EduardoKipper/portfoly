@@ -526,6 +526,14 @@
   align-self: flex-start;
 }
 
+.course-list__caret {
+  transition: transform var(--duration-fast) var(--ease);
+}
+
+.course-list__toggle[aria-expanded='true'] .course-list__caret {
+  transform: rotate(180deg);
+}
+
 /* Contato */
 .contact h2 {
   font-size: clamp(2rem, 1.4rem + 3vw, 4rem);
@@ -587,6 +595,10 @@
 }
 
 .project-detail__next a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  align-self: flex-start;
   font-size: var(--text-h3);
   font-weight: var(--font-weight-semibold);
 }

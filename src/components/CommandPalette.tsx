@@ -1,3 +1,12 @@
+import {
+  DownloadSimple,
+  EnvelopeSimple,
+  Folder,
+  Hash,
+  KeyReturn,
+  MagnifyingGlass,
+  Translate,
+} from '@phosphor-icons/react/ssr'
 import * as m from 'motion/react-m'
 import {
   useEffect,
@@ -11,6 +20,8 @@ import {
 import { useLocation, useNavigate } from 'react-router'
 import { useContent, useLocale } from '../i18n/LocaleContext'
 import { buildCommands, filterCommands, type Command } from './commands'
+import { LinkIcon } from './icons'
+import { iconProps } from '../lib/iconProps'
 import './CommandPalette.css'
 
 interface CommandPaletteProps {
@@ -123,9 +134,7 @@ function PaletteContent({ onClose }: { onClose: () => void }) {
       transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
     >
       <div className="palette__search">
-        <span className="palette__prompt" aria-hidden="true">
-          &gt;
-        </span>
+        <MagnifyingGlass {...iconProps} className="icon palette__prompt" />
         <input
           className="palette__input"
           type="text"
@@ -174,10 +183,12 @@ function PaletteContent({ onClose }: { onClose: () => void }) {
                       transition={{ type: 'spring', stiffness: 700, damping: 45 }}
                     />
                   )}
+                  <CommandIcon command={command} />
                   <span className="palette__label">{command.label}</span>
                   <span className="palette__hint" translate="no">
                     {command.hint}
                   </span>
+                  {isActive && <KeyReturn {...iconProps} className="icon palette__enter" />}
                 </div>
               )
             })}
@@ -189,4 +200,23 @@ function PaletteContent({ onClose }: { onClose: () => void }) {
       <p className="palette__footer">{palette.instructions}</p>
     </m.div>
   )
+}
+
+/** Ícone de cada tipo de destino da busca. */
+function CommandIcon({ command }: { command: Command }) {
+  const { action } = command
+  switch (command.kind) {
+    case 'section':
+      return <Hash {...iconProps} />
+    case 'project':
+      return <Folder {...iconProps} />
+    case 'language':
+      return <Translate {...iconProps} />
+    case 'email':
+      return <EnvelopeSimple {...iconProps} />
+    case 'resume':
+      return <DownloadSimple {...iconProps} />
+    case 'link':
+      return <LinkIcon url={action.type === 'open' ? action.href : ''} />
+  }
 }

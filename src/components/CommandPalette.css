@@ -41,8 +41,12 @@
 }
 
 .palette__prompt {
+  flex-shrink: 0;
   color: var(--accent);
-  font-weight: var(--font-weight-bold);
+}
+
+.palette__enter {
+  flex-shrink: 0;
 }
 
 .palette__input {
