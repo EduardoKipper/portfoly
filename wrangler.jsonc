@@ -1,0 +1,12 @@
+// Deploy no Cloudflare Workers como site estático: publica o dist/ gerado por `npm run build`.
+// Com este arquivo, o `wrangler deploy` não roda a configuração automática, que instalava o
+// @cloudflare/vite-plugin e quebrava o build SSR usado na pré-renderização.
+{
+  "name": "portfoly",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./dist",
+    // O build já gera um HTML por página e um 404.html; rotas desconhecidas respondem 404.
+    "not_found_handling": "404-page",
+  },
+}
