@@ -807,3 +807,33 @@
   font-size: var(--text-meta);
   content: '404';
 }
+
+/* Títulos de seção em escala maior, para dar ritmo entre blocos densos e blocos de respiro. */
+#projetos-titulo,
+#sobre-titulo,
+#experiencia-titulo,
+#competencias-titulo,
+#formacao-titulo {
+  font-size: clamp(1.875rem, 1.4rem + 2.2vw, 3.25rem);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.03em;
+}
+
+/* Entrada das seções ao rolar: sobem e aparecem. Só com suporte a animação ligada à rolagem e
+   movimento permitido; sem isso (e no HTML pré-renderizado) o conteúdo já aparece completo. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section:not(.hero) > .container {
+      animation: section-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 240px;
+    }
+  }
+}
+
+@keyframes section-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}

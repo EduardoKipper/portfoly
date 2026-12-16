@@ -64,6 +64,15 @@ Regras:
 - O menu completo aparece a partir de 1024 px; abaixo disso vira o menu recolhido. O retrato fica ao lado do texto também só a partir de 1024 px.
 - Barra de progresso de leitura sob o cabeçalho, feita com animação ligada à rolagem do CSS. Decorativa; navegadores sem suporte não a mostram.
 
+## Elementos visuais
+
+- **Resultados** (`Highlights.tsx`): números grandes em Verde fósforo com contador ao entrar na tela e um medidor de células (uma por hora economizada ou por pessoa). O tipo do medidor vem do texto do valor ("h", "pessoas", "people").
+- **Capas de projeto** (`projectCovers.tsx`): diagramas SVG por `slug`, só caixas, setas e linhas. Uma imagem em `project.cover` tem prioridade; projeto sem diagrama usa o fundo de linhas de varredura. Na lista, a miniatura esconde os textos.
+- **Ícones de tecnologia** (`lib/techIcons.ts`): nome da tecnologia → ícone; sem entrada, a tag fica só com texto.
+- **Linhas do tempo** (`.timeline`) em Experiência e Formação, passos numerados (`.steps`) em "Como trabalho" e barra de carga horária nos cursos.
+- **Entrada ao rolar**: seções sobem e aparecem com animação ligada à rolagem do CSS (`view()`), sem JavaScript; some com movimento reduzido ou sem suporte.
+- **Imagem de compartilhamento**: `public/og-image.png` (1200 × 630), referenciada em `og:image` e `twitter:image` pelo pré-render quando `SITE_URL` está definido.
+
 ## Retrato
 
 A foto do topo (`home.hero.photo`) aparece em fósforo Âmbar: monocromática sobre o acento, com linhas de varredura, e recupera as cores no hover. O arquivo é uma cópia otimizada em WebP (`public/images/hero-eduardo-kipper.webp`, cerca de 40 kB).

@@ -94,7 +94,11 @@ export function Highlights() {
                   <span aria-hidden="true">
                     {parts ? (
                       <>
-                        {parts.prefix && <span className="highlights__aux">{parts.prefix} </span>}
+                        {parts.prefix && (
+                          <span className="highlights__aux highlights__aux--prefix">
+                            {parts.prefix}
+                          </span>
+                        )}
                         <span className="highlights__number">
                           <CountUp to={parts.amount} />
                         </span>

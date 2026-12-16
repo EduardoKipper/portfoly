@@ -79,6 +79,10 @@
   gap: var(--space-1);
 }
 
+.project-row[data-compact='true'] .project-row__result {
+  font-size: 1.0625rem;
+}
+
 .project-row__result {
   color: var(--success);
   font-size: var(--text-h3);

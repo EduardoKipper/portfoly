@@ -2,6 +2,8 @@
 .highlights__list {
   display: grid;
   gap: 0;
+  padding: 0;
+  list-style: none;
   border-top: var(--rule);
 }
 
@@ -32,6 +34,12 @@
 .highlights__aux {
   font-size: var(--text-h3);
   font-weight: var(--font-weight-semibold);
+}
+
+/* Prefixo ("Cerca de") numa linha própria, acima do número, em corpo pequeno. */
+.highlights__aux--prefix {
+  flex-basis: 100%;
+  font-size: var(--text-meta);
 }
 
 /* Medidor: uma célula por unidade (hora economizada ou pessoa), acendendo em sequência. */
@@ -87,10 +95,22 @@
     border-bottom: var(--rule);
   }
 
+  /* Cada resultado ocupa as mesmas quatro linhas da grade, para alinhar valor, medidor e textos. */
   .highlights__item {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
     padding: var(--space-4) var(--space-3);
     border-bottom: 0;
     border-left: var(--rule);
+  }
+
+  .highlights__value {
+    align-self: end;
+  }
+
+  .highlights__meter {
+    align-self: start;
   }
 
   .highlights__item:first-child {
