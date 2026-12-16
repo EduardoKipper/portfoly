@@ -3,9 +3,13 @@ import {
   homePath,
   localePrefix,
   locales,
+  pagePath,
+  pages,
+  pageSegments,
   projectPath,
   projectsSegment,
   type Locale,
+  type Page,
 } from '../i18n/locales'
 
 export interface RouteHead {
@@ -26,6 +30,13 @@ function splitLocale(pathname: string): { locale: Locale; rest: string } {
   return { locale: 'pt', rest: pathname || '/' }
 }
 
+function pageDescription(locale: Locale, page: Page): string {
+  const { site, home } = getContent(locale)
+  if (page === 'projetos') return home.projects.intro
+  if (page === 'contato') return home.contact.text
+  return site.meta.description
+}
+
 /** Título, descrição e alternativas de idioma de um caminho (sem o base do site). */
 export function getRouteHead(pathname: string): RouteHead {
   const { locale, rest } = splitLocale(pathname.replace(/(.)\/$/, '$1'))
@@ -38,6 +49,19 @@ export function getRouteHead(pathname: string): RouteHead {
       description: site.meta.description,
       found: true,
       alternates: Object.fromEntries(locales.map((l) => [l, homePath(l)])),
+    }
+  }
+
+  const page = pages.find((candidate) => rest === `/${pageSegments[locale][candidate]}`)
+  if (page) {
+    const label = site.navigation.items.find((item) => item.anchor === page)?.label ?? page
+    return {
+      locale,
+      // O modelo "{title} — Eduardo Kipper" serve para qualquer página interna.
+      title: format(site.meta.projectPageTitle, { title: label }),
+      description: pageDescription(locale, page),
+      found: true,
+      alternates: Object.fromEntries(locales.map((l) => [l, pagePath(l, page)])),
     }
   }
 
@@ -66,6 +90,7 @@ export function getRouteHead(pathname: string): RouteHead {
 export function sitePaths(): string[] {
   return locales.flatMap((locale) => [
     homePath(locale),
+    ...pages.map((page) => pagePath(locale, page)),
     ...getContent(locale).projects.items.map((project) => projectPath(locale, project.slug)),
   ])
 }

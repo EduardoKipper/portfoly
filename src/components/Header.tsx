@@ -3,14 +3,13 @@ import * as m from 'motion/react-m'
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { useContent, useLocale } from '../i18n/LocaleContext'
-import { homePath } from '../i18n/locales'
+import { anchorTarget, homePath } from '../i18n/locales'
 import { useShortcutLabel } from '../lib/shortcut'
-import { useActiveSection } from '../lib/useActiveSection'
 import { iconProps } from '../lib/iconProps'
 import { WhatsappIcon } from './icons'
 import { LanguageSwitch } from './LanguageSwitch'
 import { ScrollProgress } from './ScrollProgress'
-import { SectionLink } from './SectionLink'
+import { PageLink } from './PageLink'
 import './Header.css'
 
 interface HeaderProps {
@@ -26,9 +25,12 @@ export function Header({ onOpenPalette }: HeaderProps) {
   const toggleRef = useRef<HTMLButtonElement>(null)
   const shortcut = useShortcutLabel()
 
-  const isHome = pathname.replace(/(.)\/$/, '$1') === homePath(locale)
-  const anchors = site.navigation.items.map((item) => item.anchor)
-  const activeSection = useActiveSection(anchors, isHome)
+  // O item ativo é a página aberta; o detalhe de um projeto também marca "Projetos".
+  const current = pathname.replace(/(.)\/$/, '$1')
+  const isActivePage = (anchor: (typeof site.navigation.items)[number]['anchor']) => {
+    const { pathname: itemPath } = anchorTarget(locale, anchor)
+    return current === itemPath || current.startsWith(`${itemPath}/`)
+  }
 
   useEffect(() => {
     if (!menuOpen) return
@@ -89,13 +91,13 @@ export function Header({ onOpenPalette }: HeaderProps) {
           <nav aria-label={site.navigation.label}>
             <ul className="site-header__nav">
               {site.navigation.items.map((item) => {
-                const isActive = item.anchor === activeSection
+                const isActive = isActivePage(item.anchor)
                 return (
                   <li key={item.anchor}>
-                    <SectionLink
+                    <PageLink
                       anchor={item.anchor}
                       onClick={closeMenu}
-                      ariaCurrent={isActive ? 'location' : undefined}
+                      ariaCurrent={isActive ? 'page' : undefined}
                     >
                       {isActive && (
                         <m.span
@@ -105,7 +107,7 @@ export function Header({ onOpenPalette }: HeaderProps) {
                         />
                       )}
                       <span className="site-header__nav-label">{item.label}</span>
-                    </SectionLink>
+                    </PageLink>
                   </li>
                 )
               })}

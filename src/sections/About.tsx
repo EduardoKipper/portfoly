@@ -1,14 +1,17 @@
+import type { SectionProps } from './SectionProps'
 import { useContent } from '../i18n/LocaleContext'
 import { assetUrl } from '../lib/assetUrl'
 
-export function About() {
+export function About({ titleAs: Title = 'h2' }: SectionProps) {
   const { about } = useContent().home
+
+  const Sub = Title === 'h1' ? 'h2' : 'h3'
 
   return (
     <section id="sobre" className="section" aria-labelledby="sobre-titulo">
       <div className="container split">
         <div className="stack-3">
-          <h2 id="sobre-titulo">{about.title}</h2>
+          <Title id="sobre-titulo">{about.title}</Title>
           <p className="lead">{about.bio}</p>
           <p className="meta">
             {about.fullName} · {about.location}
@@ -26,7 +29,7 @@ export function About() {
             />
           )}
           <div className="stack-2">
-            <h3>{about.approachTitle}</h3>
+            <Sub className="heading-3">{about.approachTitle}</Sub>
             <ol className="steps">
               {about.workingApproach.map((item, index) => (
                 <li key={item} className="steps__item">
@@ -39,7 +42,7 @@ export function About() {
             </ol>
           </div>
           <div className="stack-2">
-            <h3>{about.languagesTitle}</h3>
+            <Sub className="heading-3">{about.languagesTitle}</Sub>
             <ul className="marker-list">
               {about.languages.map((item) => (
                 <li key={item}>{item}</li>

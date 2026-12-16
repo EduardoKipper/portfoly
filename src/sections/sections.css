@@ -671,7 +671,7 @@
 }
 
 /* Contato */
-.contact h2 {
+.contact :is(h1, h2) {
   font-size: clamp(2rem, 1.4rem + 3vw, 4rem);
   font-stretch: var(--width-display);
   font-weight: var(--font-weight-display);
@@ -815,6 +815,7 @@
 #competencias-titulo,
 #formacao-titulo {
   font-size: clamp(1.875rem, 1.4rem + 2.2vw, 3.25rem);
+  font-stretch: var(--width-heading);
   line-height: var(--leading-tight);
   letter-spacing: -0.03em;
 }

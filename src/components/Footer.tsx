@@ -2,7 +2,7 @@ import { FaArrowUp } from 'react-icons/fa6'
 import { LinkIcon } from './icons'
 import { iconProps } from '../lib/iconProps'
 import { useContent } from '../i18n/LocaleContext'
-import { SectionLink } from './SectionLink'
+import { PageLink } from './PageLink'
 import './Footer.css'
 
 const currentYear = new Date().getFullYear()
@@ -30,10 +30,10 @@ export function Footer() {
               </li>
             ))}
             <li>
-              <SectionLink anchor="inicio">
+              <PageLink anchor="inicio">
                 <FaArrowUp {...iconProps} />
                 {site.footer.backToTop}
-              </SectionLink>
+              </PageLink>
             </li>
           </ul>
         </nav>

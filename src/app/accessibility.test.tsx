@@ -8,6 +8,10 @@ const options: axe.RunOptions = { rules: { 'color-contrast': { enabled: false } 
 const paths = [
   '/',
   '/en',
+  '/projetos',
+  '/sobre',
+  '/experiencia',
+  '/en/contact',
   '/projetos/sistema-interno-arquivos-comunicacao',
   '/en/projects/automacao-hotelbeds',
   '/nao-existe',

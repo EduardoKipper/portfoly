@@ -24,7 +24,7 @@ describe('rotas', () => {
     expect(h1()).toHaveTextContent('Automação Hotelbeds')
     expect(screen.getByRole('link', { name: 'Voltar aos projetos' })).toHaveAttribute(
       'href',
-      '/#projetos',
+      '/projetos',
     )
     expect(screen.getByText('16 h/semana')).toBeInTheDocument()
   })
@@ -34,7 +34,7 @@ describe('rotas', () => {
     expect(h1()).toHaveTextContent('Hotelbeds automation')
     expect(screen.getByRole('link', { name: 'Back to projects' })).toHaveAttribute(
       'href',
-      '/en#projetos',
+      '/en/projects',
     )
   })
 
@@ -64,36 +64,79 @@ describe('rotas', () => {
 })
 
 describe('página principal', () => {
-  it('mostra todas as seções da especificação', () => {
+  it('abre só com a apresentação e os resultados, sem as demais seções', () => {
     renderRoute('/')
-    for (const name of [
-      'Soluções que fazem parte da operação.',
-      'Tecnologia com contexto de negócio.',
-      'Experiência',
-      'Ferramentas e conhecimentos.',
-      'Formação e desenvolvimento',
-      'Vamos conversar?',
-    ]) {
-      expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument()
-    }
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Resultados em destaque' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Vamos conversar?' })).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('heading', { name: 'Soluções que fazem parte da operação.' }),
+    ).not.toBeInTheDocument()
   })
 
-  it('lista os sete projetos com link para o detalhe', () => {
+  it('leva a cada página pelo menu', () => {
     renderRoute('/')
+    const nav = screen.getByRole('navigation', { name: 'Navegação principal' })
+    const hrefs = Object.fromEntries(
+      ['Projetos', 'Sobre', 'Experiência', 'Contato'].map((name) => [
+        name,
+        within(nav).getByRole('link', { name }).getAttribute('href'),
+      ]),
+    )
+    expect(hrefs).toEqual({
+      Projetos: '/projetos',
+      Sobre: '/sobre',
+      Experiência: '/experiencia',
+      Contato: '/contato',
+    })
+  })
+})
+
+describe('páginas', () => {
+  it('lista os sete projetos com link para o detalhe', () => {
+    renderRoute('/projetos')
+    expect(h1()).toHaveTextContent('Soluções que fazem parte da operação.')
     const section = screen.getByRole('region', { name: 'Soluções que fazem parte da operação.' })
     const links = within(section).getAllByRole('link')
     expect(links).toHaveLength(7)
     expect(links[0]).toHaveAttribute('href', '/projetos/sistema-interno-arquivos-comunicacao')
   })
 
-  it('navega pelas âncoras do menu', () => {
-    renderRoute('/')
+  it('reúne Sobre e Competências na página Sobre', () => {
+    renderRoute('/sobre')
+    expect(h1()).toHaveTextContent('Tecnologia com contexto de negócio.')
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Ferramentas e conhecimentos.' }),
+    ).toBeInTheDocument()
+  })
+
+  it('reúne Experiência e Formação na página Experiência', () => {
+    renderRoute('/experiencia')
+    expect(h1()).toHaveTextContent('Experiência')
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Formação e desenvolvimento' }),
+    ).toBeInTheDocument()
+  })
+
+  it('usa os caminhos em inglês nas páginas em inglês', () => {
+    renderRoute('/en/about')
+    expect(h1()).toHaveTextContent('Technology with business context.')
+    const nav = screen.getByRole('navigation', { name: 'Main navigation' })
+    expect(within(nav).getByRole('link', { name: 'Projects' })).toHaveAttribute(
+      'href',
+      '/en/projects',
+    )
+  })
+
+  it('marca no menu a página aberta, inclusive o detalhe de um projeto', () => {
+    renderRoute('/projetos/automacao-caixa')
     const nav = screen.getByRole('navigation', { name: 'Navegação principal' })
     expect(within(nav).getByRole('link', { name: 'Projetos' })).toHaveAttribute(
-      'href',
-      '/#projetos',
+      'aria-current',
+      'page',
     )
-    expect(within(nav).getByRole('link', { name: 'Contato' })).toHaveAttribute('href', '/#contato')
+    expect(within(nav).getByRole('link', { name: 'Sobre' })).not.toHaveAttribute('aria-current')
   })
 
   it('troca de idioma pelo switch mantendo a página', async () => {
@@ -129,7 +172,7 @@ describe('página principal', () => {
 
   it('expande a lista de cursos', async () => {
     const user = userEvent.setup()
-    renderRoute('/')
+    renderRoute('/experiencia')
     expect(screen.queryByText('CSS: Flexbox e layouts responsivos')).not.toBeInTheDocument()
 
     const button = screen.getByRole('button', { name: 'Ver todos os cursos' })
@@ -141,7 +184,7 @@ describe('página principal', () => {
   })
 
   it('oferece contato por e-mail', () => {
-    renderRoute('/')
+    renderRoute('/contato')
     expect(screen.getByRole('link', { name: 'Enviar e-mail' })).toHaveAttribute(
       'href',
       'mailto:eduardo.k.rubio@gmail.com',
@@ -149,7 +192,7 @@ describe('página principal', () => {
   })
 
   it('omite o botão de currículo enquanto não houver arquivo', () => {
-    renderRoute('/')
+    renderRoute('/contato')
     expect(screen.queryByRole('link', { name: 'Baixar currículo' })).not.toBeInTheDocument()
   })
 })

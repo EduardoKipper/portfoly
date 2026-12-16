@@ -1,17 +1,18 @@
+import type { SectionProps } from './SectionProps'
 import { FaDownload, FaEnvelope } from 'react-icons/fa6'
 import { LinkIcon, WhatsappIcon } from '../components/icons'
 import { iconProps } from '../lib/iconProps'
 import { useContent } from '../i18n/LocaleContext'
 import { assetUrl } from '../lib/assetUrl'
 
-export function Contact() {
+export function Contact({ titleAs: Title = 'h2' }: SectionProps) {
   const { site, home } = useContent()
   const { contact } = home
 
   return (
     <section id="contato" className="section contact" aria-labelledby="contato-titulo">
       <div className="container stack-4">
-        <h2 id="contato-titulo">{contact.title}</h2>
+        <Title id="contato-titulo">{contact.title}</Title>
         <p className="lead">{contact.text}</p>
         <div className="contact__actions">
           <a href={contact.whatsapp.url} className="button button--primary button--large">

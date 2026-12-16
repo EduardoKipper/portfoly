@@ -12,9 +12,9 @@
 ```
 src/
   app/          Rotas e layouts (LocaleLayout define o idioma da árvore)
-  pages/        Uma página por rota: HomePage, ProjectPage, NotFoundPage
-  sections/     Seções da página principal (Hero, Projects, About...) e seus estilos
-  components/   Peças reutilizáveis: Header, Footer, ProjectRow, CommandPalette, SectionLink
+  pages/        Uma página por rota: HomePage, ProjectsPage, AboutPage, ExperiencePage, ContactPage, ProjectPage, NotFoundPage
+  sections/     Seções reutilizadas pelas páginas (Hero, Projects, About...) e seus estilos
+  components/   Peças reutilizáveis: Header, Footer, ProjectRow, CommandPalette, PageLink
   lib/          Utilitários sem React (assetUrl)
   i18n/         Idiomas, caminhos por idioma e acesso ao conteúdo
   content/      Textos do site, um diretório por idioma (pt/, en/)
@@ -26,18 +26,24 @@ docs/           Esta documentação
 
 ## Rotas
 
-| Português         | Inglês               | Página                                      |
-| ----------------- | -------------------- | ------------------------------------------- |
-| `/`               | `/en`                | Página principal                            |
-| `/projetos/:slug` | `/en/projects/:slug` | Detalhe de projeto                          |
-| qualquer outra    | `/en/*`              | Página não encontrada, no idioma do prefixo |
+| Português         | Inglês               | Página                                        |
+| ----------------- | -------------------- | --------------------------------------------- |
+| `/`               | `/en`                | Início: apresentação e resultados em destaque |
+| `/projetos`       | `/en/projects`       | Lista de projetos                             |
+| `/projetos/:slug` | `/en/projects/:slug` | Detalhe de projeto                            |
+| `/sobre`          | `/en/about`          | Sobre, método de trabalho e competências      |
+| `/experiencia`    | `/en/experience`     | Experiência e formação (`#formacao`)          |
+| `/contato`        | `/en/contact`        | Contato                                       |
+| qualquer outra    | `/en/*`              | Página não encontrada, no idioma do prefixo   |
 
 - O português é o idioma padrão e fica na raiz; o inglês usa o prefixo `/en`.
 - Cada grupo de rotas é envolvido por um `LocaleLayout`, que fornece o idioma via contexto, ajusta `<html lang>` e renderiza o link "pular para o conteúdo".
 - Um slug que não existe no conteúdo mostra a página não encontrada.
-- Os caminhos são montados por `homePath` e `projectPath` em `src/i18n/locales.ts`; não escreva URLs fixas nos componentes.
-- As âncoras da página principal (`#inicio`, `#projetos`, `#sobre`, `#experiencia`, `#competencias`, `#formacao`, `#contato`) usam os mesmos ids nos dois idiomas. Links para elas usam `SectionLink`, que funciona a partir de qualquer página.
-- O `ScrollRestoration` do React Router rola até a âncora da URL e restaura a posição ao voltar.
+- Os caminhos são montados por `homePath`, `pagePath`, `projectPath` e `anchorTarget` em `src/i18n/locales.ts`; não escreva URLs fixas nos componentes. Os segmentos de cada página por idioma ficam em `pageSegments`, e `alternatePath` os traduz ao trocar de idioma.
+- O conteúdo continua indexado pelos mesmos identificadores (`inicio`, `projetos`, `sobre`, `experiencia`, `competencias`, `formacao`, `contato`). `anchorTarget` diz em que página cada um mora: competências ficam em `/sobre#competencias` e formação em `/experiencia#formacao`. Links usam `PageLink`, que funciona a partir de qualquer página.
+- O item ativo do menu é a página aberta (`aria-current="page"`); o detalhe de um projeto marca "Projetos".
+- A seção que abre cada página recebe `titleAs="h1"`, e os subtítulos dela descem um nível (classes `heading-3` e `heading-4` mantêm o tamanho visual).
+- O `ScrollRestoration` do React Router leva ao topo ao abrir uma página, rola até a âncora da URL (`#formacao`) e restaura a posição ao voltar.
 - Arquivos de `public/` (fotos, currículo) são referenciados com `assetUrl`, que respeita o `base` do Vite.
 - Títulos da aba usam o suporte nativo do React 19 a `<title>` dentro dos componentes.
 

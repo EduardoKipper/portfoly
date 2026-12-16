@@ -1,8 +1,11 @@
+import type { SectionProps } from './SectionProps'
 import { useContent } from '../i18n/LocaleContext'
 import { techIcon } from '../lib/techIcons'
 
-export function Experience() {
+export function Experience({ titleAs: Title = 'h2' }: SectionProps) {
   const { experience } = useContent().home
+
+  const [Role, Detail] = Title === 'h1' ? (['h2', 'h3'] as const) : (['h3', 'h4'] as const)
 
   return (
     <section
@@ -11,14 +14,14 @@ export function Experience() {
       aria-labelledby="experiencia-titulo"
     >
       <div className="container stack-6">
-        <h2 id="experiencia-titulo">{experience.title}</h2>
+        <Title id="experiencia-titulo">{experience.title}</Title>
         <ol className="timeline">
           {experience.items.map((item) => (
             <li key={`${item.company}-${item.role}`} className="timeline__item">
               <article className="experience">
                 <header className="experience__header">
                   <div>
-                    <h3>{item.role}</h3>
+                    <Role className="heading-3">{item.role}</Role>
                     <p className="experience__company">{item.company}</p>
                   </div>
                   <p className="meta">{item.period}</p>
@@ -26,7 +29,7 @@ export function Experience() {
                 <p className="muted">{item.summary}</p>
                 <div className="split split--tight">
                   <div className="stack-2">
-                    <h4>{item.highlightsTitle}</h4>
+                    <Detail className="heading-4">{item.highlightsTitle}</Detail>
                     <ul className="marker-list">
                       {item.highlights.map((highlight) => (
                         <li key={highlight}>{highlight}</li>
@@ -35,7 +38,7 @@ export function Experience() {
                   </div>
                   {item.tools.length > 0 && (
                     <div className="stack-2">
-                      <h4>{item.toolsTitle}</h4>
+                      <Detail className="heading-4">{item.toolsTitle}</Detail>
                       <ul className="tag-list">
                         {item.tools.map((tool) => {
                           const Icon = techIcon(tool)

@@ -9,7 +9,7 @@ import './ProjectRow.css'
 
 interface ProjectRowProps {
   project: Project
-  headingLevel?: 'h3' | 'h4'
+  headingLevel?: 'h2' | 'h3' | 'h4'
   compact?: boolean
 }
 
