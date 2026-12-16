@@ -5,13 +5,7 @@
     "summary": "Desenvolvo aplicações web e móveis, automações e soluções de dados que conectam necessidades de negócio à operação. Minha experiência reúne desenvolvimento full stack, liderança técnica e análise financeira.",
     "location": "Florianópolis, SC",
     "stackLabel": "Principais tecnologias",
-    "stack": [
-      "Python",
-      "React",
-      "React Native",
-      "TypeScript",
-      "Node.js"
-    ],
+    "stack": ["Python", "React", "React Native", "TypeScript", "Node.js"],
     "primaryAction": {
       "label": "Ver projetos",
       "anchor": "projetos"
@@ -74,10 +68,7 @@
       "Organização técnica e acompanhamento de entregas"
     ],
     "languagesTitle": "Idiomas",
-    "languages": [
-      "Inglês avançado",
-      "Espanhol básico"
-    ]
+    "languages": ["Inglês avançado", "Espanhol básico"]
   },
   "experience": {
     "title": "Experiência",
@@ -96,12 +87,7 @@
           "Dashboards em Power BI"
         ],
         "toolsTitle": "Organização e entregas",
-        "tools": [
-          "Obsidian",
-          "Notion",
-          "ClickUp",
-          "Trello"
-        ]
+        "tools": ["Obsidian", "Notion", "ClickUp", "Trello"]
       }
     ]
   },
@@ -111,9 +97,7 @@
       {
         "title": "Dados",
         "level": "Avançado",
-        "items": [
-          "Power BI"
-        ]
+        "items": ["Power BI"]
       },
       {
         "title": "Desenvolvimento",
@@ -135,22 +119,11 @@
       {
         "title": "Em desenvolvimento",
         "level": "Básico",
-        "items": [
-          "PostgreSQL",
-          "Redis",
-          "Docker",
-          "Vue/Vuetify",
-          "Next.js"
-        ]
+        "items": ["PostgreSQL", "Redis", "Docker", "Vue/Vuetify", "Next.js"]
       },
       {
         "title": "Mobile",
-        "items": [
-          "React Native",
-          "Expo",
-          "TypeScript",
-          "JavaScript"
-        ]
+        "items": ["React Native", "Expo", "TypeScript", "JavaScript"]
       },
       {
         "title": "Fundamentos web",
