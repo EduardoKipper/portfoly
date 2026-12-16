@@ -94,12 +94,12 @@ describe('página principal', () => {
 })
 
 describe('páginas', () => {
-  it('lista os sete projetos com link para o detalhe', () => {
+  it('lista os seis projetos com link para o detalhe', () => {
     renderRoute('/projetos')
     expect(h1()).toHaveTextContent('Soluções que fazem parte da operação.')
     const section = screen.getByRole('region', { name: 'Soluções que fazem parte da operação.' })
     const links = within(section).getAllByRole('link')
-    expect(links).toHaveLength(7)
+    expect(links).toHaveLength(6)
     expect(links[0]).toHaveAttribute('href', '/projetos/sistema-interno-arquivos-comunicacao')
   })
 

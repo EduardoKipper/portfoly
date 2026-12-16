@@ -3,23 +3,25 @@
     {
       "slug": "sistema-interno-arquivos-comunicacao",
       "title": "Sistema interno de arquivos e comunicação",
-      "category": "Full Stack",
+      "category": "Full Stack e Mobile",
       "featured": true,
-      "summary": "Plataforma interna com autenticação própria, gestão de arquivos e comunicação.",
-      "role": "Liderança técnica de uma equipe de 6 pessoas no desenvolvimento da plataforma.",
+      "summary": "Plataforma interna com autenticação própria, gestão de arquivos e comunicação, com versão web e aplicativo móvel.",
+      "role": "Liderança técnica de uma equipe de 6 pessoas no desenvolvimento da plataforma e desenvolvimento das telas, componentes reutilizáveis e fluxos de navegação do aplicativo móvel.",
       "teamSize": 6,
-      "solution": "Plataforma interna que reúne autenticação própria, gestão de arquivos e comunicação em um só sistema.",
+      "solution": "Plataforma interna que reúne autenticação própria, gestão de arquivos e comunicação em um só sistema, com versão web e aplicativo móvel integrado às APIs REST.",
       "technologies": [
         "Python",
         "React",
         "TypeScript",
         "Node.js",
+        "React Native",
+        "Expo",
         "PostgreSQL",
         "Redis",
         "JWT",
         "Docker"
       ],
-      "result": "Plataforma com autenticação, gestão de arquivos e comunicação.",
+      "result": "Plataforma com autenticação, gestão de arquivos e comunicação, disponível na web e no celular.",
       "results": [
         {
           "value": "6 pessoas",
@@ -43,18 +45,6 @@
           "label": "Economia de tempo da equipe"
         }
       ]
-    },
-    {
-      "slug": "aplicativo-gestao-interna",
-      "title": "Aplicativo móvel de gestão interna",
-      "category": "Mobile",
-      "featured": true,
-      "summary": "Aplicativo corporativo com foco em centralizar processos internos.",
-      "role": "Desenvolvimento de telas, componentes reutilizáveis e fluxos de navegação.",
-      "solution": "Interface e fluxos de navegação do aplicativo, preparados para integração com as APIs REST do sistema interno.",
-      "technologies": ["React Native", "Expo", "TypeScript", "JavaScript", "APIs REST"],
-      "result": "Telas, componentes e fluxos de navegação do aplicativo.",
-      "results": []
     },
     {
       "slug": "conciliacao-cartoes-virtuais",

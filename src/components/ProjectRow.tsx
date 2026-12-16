@@ -19,10 +19,12 @@ export function ProjectRow({ project, headingLevel = 'h3', compact = false }: Pr
   const { site } = useContent()
   const Heading = headingLevel
   const result = project.results[0]
+  // A capa só aparece quando há imagem e a linha não é compacta.
+  const hasCover = Boolean(project.cover) && !compact
 
   return (
-    <article className="project-row" data-compact={compact}>
-      {!compact && (
+    <article className="project-row" data-compact={compact} data-cover={hasCover}>
+      {hasCover && (
         <div className="project-row__cover">
           <ProjectCover project={project} variant="thumb" />
         </div>

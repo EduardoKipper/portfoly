@@ -3,23 +3,25 @@
     {
       "slug": "sistema-interno-arquivos-comunicacao",
       "title": "Internal file and communication system",
-      "category": "Full Stack",
+      "category": "Full Stack and Mobile",
       "featured": true,
-      "summary": "Internal platform with its own authentication, file management and communication.",
-      "role": "Technical leadership of a 6-person team developing the platform.",
+      "summary": "Internal platform with its own authentication, file management and communication, with a web version and a mobile app.",
+      "role": "Technical leadership of a 6-person team developing the platform, plus development of the mobile app's screens, reusable components and navigation flows.",
       "teamSize": 6,
-      "solution": "Internal platform that brings its own authentication, file management and communication together in a single system.",
+      "solution": "Internal platform that brings its own authentication, file management and communication together in a single system, with a web version and a mobile app integrated with the REST APIs.",
       "technologies": [
         "Python",
         "React",
         "TypeScript",
         "Node.js",
+        "React Native",
+        "Expo",
         "PostgreSQL",
         "Redis",
         "JWT",
         "Docker"
       ],
-      "result": "Platform with authentication, file management and communication.",
+      "result": "Platform with authentication, file management and communication, available on the web and on mobile.",
       "results": [
         {
           "value": "6 people",
@@ -43,18 +45,6 @@
           "label": "Team time saved"
         }
       ]
-    },
-    {
-      "slug": "aplicativo-gestao-interna",
-      "title": "Internal management mobile app",
-      "category": "Mobile",
-      "featured": true,
-      "summary": "Corporate app focused on centralizing internal processes.",
-      "role": "Development of screens, reusable components and navigation flows.",
-      "solution": "App interface and navigation flows, prepared for integration with the internal system's REST APIs.",
-      "technologies": ["React Native", "Expo", "TypeScript", "JavaScript", "REST APIs"],
-      "result": "App screens, components and navigation flows.",
-      "results": []
     },
     {
       "slug": "conciliacao-cartoes-virtuais",

@@ -29,7 +29,7 @@ describe('metadados por rota', () => {
 
   it('lista todas as páginas para pré-renderizar', () => {
     const paths = sitePaths()
-    expect(paths).toHaveLength(24)
+    expect(paths).toHaveLength(22)
     expect(paths).toContain('/en/projects/formulario-notas-fiscais')
     expect(paths.every((path) => getRouteHead(path).found)).toBe(true)
   })

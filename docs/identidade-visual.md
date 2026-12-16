@@ -67,7 +67,7 @@ Regras:
 ## Elementos visuais
 
 - **Resultados** (`Highlights.tsx`): números grandes em Verde fósforo com contador ao entrar na tela e um medidor de células (uma por hora economizada ou por pessoa). O tipo do medidor vem do texto do valor ("h", "pessoas", "people").
-- **Capas de projeto** (`projectCovers.tsx`): diagramas SVG por `slug`, só caixas, setas e linhas. Uma imagem em `project.cover` tem prioridade; projeto sem diagrama usa o fundo de linhas de varredura. Na lista, a miniatura esconde os textos.
+- **Capas de projeto** (`ProjectCover.tsx`): a imagem enviada pelo painel em `project.cover`. Sem imagem, o projeto aparece só com texto; na lista, a capa vira uma miniatura à esquerda da linha. Os diagramas gerados da Fase 2 foram removidos (16/12/2026).
 - **Ícones de tecnologia** (`lib/techIcons.ts`): nome da tecnologia → ícone; sem entrada, a tag fica só com texto.
 - **Linhas do tempo** (`.timeline`) em Experiência e Formação, passos numerados (`.steps`) em "Como trabalho" e barra de carga horária nos cursos.
 - **Entrada ao rolar**: seções sobem e aparecem com animação ligada à rolagem do CSS (`view()`), sem JavaScript; some com movimento reduzido ou sem suporte.

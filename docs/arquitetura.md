@@ -53,7 +53,7 @@ O `npm run build` gera o app e, em seguida, um HTML estático para cada página:
 
 1. `vite build` gera o app do navegador em `dist/`.
 2. `vite build --ssr src/entry-server.tsx` gera uma versão do app para Node em `dist-ssr/`.
-3. `scripts/prerender.mjs` renderiza cada caminho de `sitePaths()` (página principal e os sete projetos, nos dois idiomas) e grava `dist/<caminho>/index.html` com o conteúdo, `<html lang>`, título, descrição, canonical, `hreflang` e Open Graph. Também gera `404.html`, `sitemap.xml` e `robots.txt`.
+3. `scripts/prerender.mjs` renderiza cada caminho de `sitePaths()` (páginas do site e os seis projetos, nos dois idiomas) e grava `dist/<caminho>/index.html` com o conteúdo, `<html lang>`, título, descrição, canonical, `hreflang` e Open Graph. Também gera `404.html`, `sitemap.xml` e `robots.txt`.
 
 No navegador, `src/main.tsx` hidrata a página quando o HTML corresponde ao caminho atual (atributo `data-path` do `#root`); caso contrário, renderiza do zero. Ao navegar, `DocumentHead` atualiza título e descrição.
 
