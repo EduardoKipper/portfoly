@@ -16,10 +16,10 @@
   },
   "dependencies": {
     "@fontsource-variable/martian-mono": "^5.3.1",
-    "@phosphor-icons/react": "^2.1.10",
     "motion": "^15.0.3",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
+    "react-icons": "^5.7.0",
     "react-router": "^8.4.0"
   },
   "devDependencies": {

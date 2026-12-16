@@ -1,4 +1,4 @@
-import { CaretDown } from '@phosphor-icons/react/ssr'
+import { FaChevronDown } from 'react-icons/fa6'
 import { useId, useState } from 'react'
 import { iconProps } from '../lib/iconProps'
 import { format } from '../i18n/content'
@@ -52,7 +52,7 @@ export function Education() {
               onClick={() => setShowAll((value) => !value)}
             >
               {showAll ? education.showFewerCourses : education.showAllCourses}
-              <CaretDown {...iconProps} className="icon course-list__caret" />
+              <FaChevronDown {...iconProps} className="icon course-list__caret" />
             </button>
           )}
         </div>

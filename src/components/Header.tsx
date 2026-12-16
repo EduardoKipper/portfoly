@@ -1,13 +1,13 @@
-import { DownloadSimple, MagnifyingGlass } from '@phosphor-icons/react/ssr'
+import { FaMagnifyingGlass } from 'react-icons/fa6'
 import * as m from 'motion/react-m'
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { useContent, useLocale } from '../i18n/LocaleContext'
 import { homePath } from '../i18n/locales'
-import { assetUrl } from '../lib/assetUrl'
 import { useShortcutLabel } from '../lib/shortcut'
 import { useActiveSection } from '../lib/useActiveSection'
 import { iconProps } from '../lib/iconProps'
+import { WhatsappIcon } from './icons'
 import { LanguageSwitch } from './LanguageSwitch'
 import { ScrollProgress } from './ScrollProgress'
 import { SectionLink } from './SectionLink'
@@ -19,7 +19,7 @@ interface HeaderProps {
 
 export function Header({ onOpenPalette }: HeaderProps) {
   const locale = useLocale()
-  const { site } = useContent()
+  const { site, home } = useContent()
   const { pathname } = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
   const menuId = useId()
@@ -65,7 +65,7 @@ export function Header({ onOpenPalette }: HeaderProps) {
             onOpenPalette()
           }}
         >
-          <MagnifyingGlass {...iconProps} />
+          <FaMagnifyingGlass {...iconProps} />
           <span>{site.palette.button}</span>
           <kbd className="site-header__kbd" aria-hidden="true">
             {shortcut}
@@ -113,12 +113,10 @@ export function Header({ onOpenPalette }: HeaderProps) {
           </nav>
           <div className="site-header__actions">
             <LanguageSwitch onChange={closeMenu} />
-            {site.resume.file && (
-              <a href={assetUrl(site.resume.file)} className="button button--secondary" download>
-                <DownloadSimple {...iconProps} />
-                {site.resume.label}
-              </a>
-            )}
+            <a href={home.contact.whatsapp.url} className="button button--primary">
+              <WhatsappIcon />
+              {home.contact.whatsapp.label}
+            </a>
           </div>
         </div>
       </div>

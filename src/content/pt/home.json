@@ -10,10 +10,6 @@
       "label": "Ver projetos",
       "anchor": "projetos"
     },
-    "secondaryAction": {
-      "label": "Vamos conversar",
-      "anchor": "contato"
-    },
     "terminal": {
       "prompt": "eduardo@floripa:~$ whoami",
       "roleKey": "cargo",
@@ -215,6 +211,10 @@
     "text": "Entre em contato para conversar sobre desenvolvimento, automação e oportunidades em tecnologia.",
     "emailLabel": "Enviar e-mail",
     "email": "eduardo.k.rubio@gmail.com",
+    "whatsapp": {
+      "label": "Chamar no WhatsApp",
+      "url": "https://wa.me/5548996994413?text=Ol%C3%A1%2C%20Eduardo%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar."
+    },
     "links": [
       {
         "label": "LinkedIn",
@@ -223,10 +223,6 @@
       {
         "label": "GitHub",
         "url": "https://github.com/EduardoKipper"
-      },
-      {
-        "label": "WhatsApp",
-        "url": "https://wa.me/5548996994413?text=Ol%C3%A1%2C%20Eduardo%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar."
       }
     ],
     "location": "Florianópolis, SC",

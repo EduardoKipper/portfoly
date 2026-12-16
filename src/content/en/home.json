@@ -10,10 +10,6 @@
       "label": "See projects",
       "anchor": "projetos"
     },
-    "secondaryAction": {
-      "label": "Let's talk",
-      "anchor": "contato"
-    },
     "terminal": {
       "prompt": "eduardo@floripa:~$ whoami",
       "roleKey": "role",
@@ -215,6 +211,10 @@
     "text": "Get in touch to talk about development, automation and opportunities in technology.",
     "emailLabel": "Send an email",
     "email": "eduardo.k.rubio@gmail.com",
+    "whatsapp": {
+      "label": "Message me on WhatsApp",
+      "url": "https://wa.me/5548996994413?text=Hi%20Eduardo%21%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk."
+    },
     "links": [
       {
         "label": "LinkedIn",
@@ -223,10 +223,6 @@
       {
         "label": "GitHub",
         "url": "https://github.com/EduardoKipper"
-      },
-      {
-        "label": "WhatsApp",
-        "url": "https://wa.me/5548996994413?text=Hi%20Eduardo%21%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk."
       }
     ],
     "location": "Florianópolis, Brazil",

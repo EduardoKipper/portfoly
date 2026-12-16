@@ -88,7 +88,6 @@ export const homeSchema = z.object({
     stackLabel: text,
     stack: z.array(text).min(1),
     primaryAction: action,
-    secondaryAction: action,
     terminal: z.object({
       prompt: text,
       roleKey: text,
@@ -163,6 +162,7 @@ export const homeSchema = z.object({
     text: text,
     emailLabel: text,
     email: z.email(),
+    whatsapp: z.object({ label: text, url }),
     links: z.array(z.object({ label: text, url })),
     location: text,
     workModes: text,

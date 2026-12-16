@@ -98,6 +98,15 @@ export function buildCommands(locale: Locale, content: LocaleContent, pathname: 
       action: { type: 'navigate', to: { pathname: alternate } },
     },
     {
+      id: 'whatsapp',
+      kind: 'link',
+      label: home.contact.whatsapp.label,
+      group: palette.actionsGroup,
+      hint: hostOf(home.contact.whatsapp.url),
+      keywords: 'whatsapp zap conversar contato chat',
+      action: { type: 'open', href: home.contact.whatsapp.url },
+    },
+    {
       id: 'email',
       kind: 'email',
       label: home.contact.emailLabel,

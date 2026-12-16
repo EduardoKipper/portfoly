@@ -1,5 +1,5 @@
-import { DownloadSimple, EnvelopeSimple } from '@phosphor-icons/react/ssr'
-import { LinkIcon } from '../components/icons'
+import { FaDownload, FaEnvelope } from 'react-icons/fa6'
+import { LinkIcon, WhatsappIcon } from '../components/icons'
 import { iconProps } from '../lib/iconProps'
 import { useContent } from '../i18n/LocaleContext'
 import { assetUrl } from '../lib/assetUrl'
@@ -14,19 +14,25 @@ export function Contact() {
         <h2 id="contato-titulo">{contact.title}</h2>
         <p className="lead">{contact.text}</p>
         <div className="contact__actions">
-          <a href={`mailto:${contact.email}`} className="button button--primary">
-            <EnvelopeSimple {...iconProps} />
+          <a href={contact.whatsapp.url} className="button button--primary button--large">
+            <WhatsappIcon />
+            {contact.whatsapp.label}
+          </a>
+          <a href={`mailto:${contact.email}`} className="button button--secondary button--large">
+            <FaEnvelope {...iconProps} />
             {contact.emailLabel}
           </a>
+        </div>
+        <div className="contact__actions contact__actions--minor">
           {contact.links.map((link) => (
-            <a key={link.url} href={link.url} className="button button--secondary">
+            <a key={link.url} href={link.url} className="button button--ghost">
               <LinkIcon url={link.url} />
               {link.label}
             </a>
           ))}
           {site.resume.file && (
-            <a href={assetUrl(site.resume.file)} className="button button--secondary" download>
-              <DownloadSimple {...iconProps} />
+            <a href={assetUrl(site.resume.file)} className="button button--ghost" download>
+              <FaDownload {...iconProps} />
               {site.resume.label}
             </a>
           )}

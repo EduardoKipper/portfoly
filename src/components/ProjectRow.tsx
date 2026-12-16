@@ -1,4 +1,4 @@
-import { ArrowRight } from '@phosphor-icons/react/ssr'
+import { FaArrowRight } from 'react-icons/fa6'
 import { Link } from 'react-router'
 import type { Project } from '../content/schema'
 import { iconProps } from '../lib/iconProps'
@@ -42,7 +42,7 @@ export function ProjectRow({ project, headingLevel = 'h3', compact = false }: Pr
       </div>
       <span className="project-row__cta" aria-hidden="true">
         {site.project.viewDetails}
-        <ArrowRight {...iconProps} />
+        <FaArrowRight {...iconProps} />
       </span>
     </article>
   )
