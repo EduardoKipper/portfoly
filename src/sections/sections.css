@@ -571,7 +571,8 @@
   width: 100%;
   height: 4px;
   margin-top: var(--space-1);
-  background: linear-gradient(var(--accent), var(--accent)) left / var(--w) 100% no-repeat,
+  background:
+    linear-gradient(var(--accent), var(--accent)) left / var(--w) 100% no-repeat,
     var(--border-subtle);
 }
 
