@@ -9,7 +9,7 @@ import { Link, useParams } from 'react-router'
 import { iconProps } from '../lib/iconProps'
 import { WhatsappIcon } from '../components/icons'
 import { ProjectCover } from '../components/ProjectCover'
-import { SectionLink } from '../components/SectionLink'
+import { PageLink } from '../components/PageLink'
 import { findProject, format } from '../i18n/content'
 import { useContent, useLocale } from '../i18n/LocaleContext'
 import { projectPath } from '../i18n/locales'
@@ -33,10 +33,10 @@ export function ProjectPage() {
   return (
     <article className="section">
       <div className="container project-detail">
-        <SectionLink anchor="projetos" className="project-detail__back">
+        <PageLink anchor="projetos" className="project-detail__back">
           <FaArrowLeft {...iconProps} />
           {labels.backToProjects}
-        </SectionLink>
+        </PageLink>
 
         <header className="project-detail__header">
           <p className="eyebrow">{project.category}</p>
@@ -44,7 +44,7 @@ export function ProjectPage() {
           <p className="lead">{project.summary}</p>
         </header>
 
-        <ProjectCover project={project} />
+        {project.cover && <ProjectCover project={project} />}
 
         <div className="split project-detail__body">
           <div className="stack-6">

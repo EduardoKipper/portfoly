@@ -50,12 +50,15 @@ h2 {
   font-size: var(--text-h2);
 }
 
-h3 {
+/* Classes para manter o tamanho de h3/h4 quando o nível do título é deslocado por acessibilidade. */
+h3,
+.heading-3 {
   font-size: var(--text-h3);
   font-weight: var(--font-weight-semibold);
 }
 
-h4 {
+h4,
+.heading-4 {
   font-size: 1rem;
   font-weight: var(--font-weight-semibold);
 }

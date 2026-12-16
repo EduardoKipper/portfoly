@@ -2,7 +2,7 @@ import { FaFolderOpen } from 'react-icons/fa6'
 import { useEffect, useState } from 'react'
 import { iconProps } from '../lib/iconProps'
 import { WhatsappIcon } from '../components/icons'
-import { SectionLink } from '../components/SectionLink'
+import { PageLink } from '../components/PageLink'
 import { useContent } from '../i18n/LocaleContext'
 import { assetUrl } from '../lib/assetUrl'
 import { buildNameTypingScript } from './typingScript'
@@ -116,13 +116,13 @@ export function Hero() {
                 <WhatsappIcon />
                 {whatsapp.label}
               </a>
-              <SectionLink
+              <PageLink
                 anchor={hero.primaryAction.anchor}
                 className="button button--secondary button--large"
               >
                 <FaFolderOpen {...iconProps} />
                 {hero.primaryAction.label}
-              </SectionLink>
+              </PageLink>
             </div>
           </div>
 

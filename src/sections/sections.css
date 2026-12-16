@@ -571,7 +571,8 @@
   width: 100%;
   height: 4px;
   margin-top: var(--space-1);
-  background: linear-gradient(var(--accent), var(--accent)) left / var(--w) 100% no-repeat,
+  background:
+    linear-gradient(var(--accent), var(--accent)) left / var(--w) 100% no-repeat,
     var(--border-subtle);
 }
 
@@ -671,7 +672,7 @@
 }
 
 /* Contato */
-.contact h2 {
+.contact :is(h1, h2) {
   font-size: clamp(2rem, 1.4rem + 3vw, 4rem);
   font-stretch: var(--width-display);
   font-weight: var(--font-weight-display);
@@ -815,6 +816,7 @@
 #competencias-titulo,
 #formacao-titulo {
   font-size: clamp(1.875rem, 1.4rem + 2.2vw, 3.25rem);
+  font-stretch: var(--width-heading);
   line-height: var(--leading-tight);
   letter-spacing: -0.03em;
 }

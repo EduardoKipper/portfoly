@@ -1,6 +1,6 @@
 import type { HomeContent } from '../content/schema'
 import type { LocaleContent } from '../i18n/content'
-import { alternatePath, homePath, projectPath, type Locale } from '../i18n/locales'
+import { alternatePath, anchorTarget, projectPath, type Locale } from '../i18n/locales'
 import { assetUrl } from '../lib/assetUrl'
 
 type Anchor = HomeContent['hero']['primaryAction']['anchor']
@@ -58,19 +58,21 @@ function hostOf(url: string): string {
 export function buildCommands(locale: Locale, content: LocaleContent, pathname: string): Command[] {
   const { site, home, projects } = content
   const { palette } = site
-  const home_ = homePath(locale)
   const navLabels = new Map(site.navigation.items.map((item) => [item.anchor, item.label]))
   const titles = sectionTitles(home)
 
-  const sections: Command[] = sectionOrder.map((anchor) => ({
-    id: `secao-${anchor}`,
-    kind: 'section',
-    label: navLabels.get(anchor) ?? (titles[anchor] ?? anchor).replace(/[.?]$/, ''),
-    group: palette.sectionsGroup,
-    hint: `${home_ === '/' ? '' : home_}/#${anchor}`,
-    keywords: titles[anchor],
-    action: { type: 'navigate', to: { pathname: home_, hash: `#${anchor}` } },
-  }))
+  const sections: Command[] = sectionOrder.map((anchor) => {
+    const to = anchorTarget(locale, anchor)
+    return {
+      id: `secao-${anchor}`,
+      kind: 'section',
+      label: navLabels.get(anchor) ?? (titles[anchor] ?? anchor).replace(/[.?]$/, ''),
+      group: palette.sectionsGroup,
+      hint: `${to.pathname}${to.hash ?? ''}`,
+      keywords: titles[anchor],
+      action: { type: 'navigate', to },
+    }
+  })
 
   const projectCommands: Command[] = projects.items.map((project) => {
     const path = projectPath(locale, project.slug)

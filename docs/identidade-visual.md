@@ -59,7 +59,7 @@ Regras:
 - Foco visível em todo elemento interativo: contorno Âmbar de 2 px com afastamento de 3 px. A especificação sugeria Rosa seco; o usuário pediu Âmbar em 02/10/2026. O teste de contraste garante pelo menos 3:1 sobre os fundos.
 - Transições de 150 a 220 ms. Com `prefers-reduced-motion: reduce`, as durações vão a zero e a rolagem suave é desligada.
 - Abertura da página (`sections.css`, `Hero.tsx`): a linha de comando aparece digitada, o retrato desce com uma linha de varredura, o nome é digitado com um erro proposital no sobrenome, apagado e corrigido (`typingScript.ts`); ao fim, o resto entra em sequência. Roda uma vez por visita, só depois da hidratação e só com movimento permitido. O HTML pré-renderizado e os leitores de tela recebem o nome completo.
-- Movimentos com Motion, sempre em resposta ao visitante: bloco do menu que desliza até a seção em leitura e destaque da busca rápida.
+- Movimentos com Motion, sempre em resposta ao visitante: bloco do menu que desliza até a página aberta e destaque da busca rápida.
 - Na lista de projetos, a linha sob o ponteiro ou com foco ganha fundo de superfície e uma barra Âmbar à esquerda, com transição curta de cor.
 - O menu completo aparece a partir de 1024 px; abaixo disso vira o menu recolhido. O retrato fica ao lado do texto também só a partir de 1024 px.
 - Barra de progresso de leitura sob o cabeçalho, feita com animação ligada à rolagem do CSS. Decorativa; navegadores sem suporte não a mostram.
@@ -67,7 +67,7 @@ Regras:
 ## Elementos visuais
 
 - **Resultados** (`Highlights.tsx`): números grandes em Verde fósforo com contador ao entrar na tela e um medidor de células (uma por hora economizada ou por pessoa). O tipo do medidor vem do texto do valor ("h", "pessoas", "people").
-- **Capas de projeto** (`projectCovers.tsx`): diagramas SVG por `slug`, só caixas, setas e linhas. Uma imagem em `project.cover` tem prioridade; projeto sem diagrama usa o fundo de linhas de varredura. Na lista, a miniatura esconde os textos.
+- **Capas de projeto** (`ProjectCover.tsx`): a imagem enviada pelo painel em `project.cover`. Sem imagem, o projeto aparece só com texto; na lista, a capa vira uma miniatura à esquerda da linha. Os diagramas gerados da Fase 2 foram removidos (16/12/2026).
 - **Ícones de tecnologia** (`lib/techIcons.ts`): nome da tecnologia → ícone; sem entrada, a tag fica só com texto.
 - **Linhas do tempo** (`.timeline`) em Experiência e Formação, passos numerados (`.steps`) em "Como trabalho" e barra de carga horária nos cursos.
 - **Entrada ao rolar**: seções sobem e aparecem com animação ligada à rolagem do CSS (`view()`), sem JavaScript; some com movimento reduzido ou sem suporte.

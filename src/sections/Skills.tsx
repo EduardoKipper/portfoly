@@ -1,3 +1,4 @@
+import type { SectionProps } from './SectionProps'
 import type { HomeContent } from '../content/schema'
 import { useContent } from '../i18n/LocaleContext'
 import { techIcon } from '../lib/techIcons'
@@ -7,13 +8,13 @@ type SkillLevel = NonNullable<HomeContent['skills']['groups'][number]['level']>
 const levelValue: Record<SkillLevel, number> = { basic: 1, intermediate: 2, advanced: 3 }
 const meterCells = [1, 2, 3] as const
 
-export function Skills() {
+export function Skills({ titleAs: Title = 'h2' }: SectionProps) {
   const { skills } = useContent().home
 
   return (
     <section id="competencias" className="section" aria-labelledby="competencias-titulo">
       <div className="container stack-6">
-        <h2 id="competencias-titulo">{skills.title}</h2>
+        <Title id="competencias-titulo">{skills.title}</Title>
         <ul className="card-grid card-grid--compact">
           {skills.groups.map((group) => (
             <li key={group.title}>

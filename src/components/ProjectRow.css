@@ -2,7 +2,6 @@
   position: relative;
   display: grid;
   grid-template-areas:
-    'cover'
     'category'
     'main'
     'side'
@@ -101,30 +100,31 @@
   white-space: nowrap;
 }
 
-/* Linhas compactas não têm capa. */
-.project-row[data-compact='true'] {
+/* Com capa, ela vem primeiro. */
+.project-row[data-cover='true'] {
   grid-template-areas:
+    'cover'
     'category'
     'main'
     'side'
     'cta';
 }
 
-/* Tablet: capa à esquerda; categoria e "Ver detalhes" na primeira linha; título e tecnologias. */
+/* Tablet: categoria e "Ver detalhes" na primeira linha; título e tecnologias lado a lado. */
 @media (min-width: 48rem) {
   .project-row {
-    grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 16rem);
-    grid-template-areas:
-      'cover category cta'
-      'cover main side';
-    gap: var(--space-2) var(--space-4);
-  }
-
-  .project-row[data-compact='true'] {
     grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
     grid-template-areas:
       'category cta'
       'main side';
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .project-row[data-cover='true'] {
+    grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 16rem);
+    grid-template-areas:
+      'cover category cta'
+      'cover main side';
   }
 
   .project-row__cover {
@@ -136,20 +136,20 @@
   }
 }
 
-/* Desktop largo: capa, texto, resultado e tecnologias numa linha só. */
+/* Desktop largo: uma linha só, com a categoria como coluna própria. */
 @media (min-width: 75rem) {
   .project-row {
+    grid-template-columns: 9.5rem minmax(0, 1fr) minmax(0, 19rem) 9rem;
+    grid-template-areas: 'category main side cta';
+    align-items: baseline;
+  }
+
+  .project-row[data-cover='true'] {
     grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 17rem) 8rem;
     grid-template-areas:
       'cover category side cta'
       'cover main side cta';
     align-items: start;
-  }
-
-  .project-row[data-compact='true'] {
-    grid-template-columns: 9.5rem minmax(0, 1fr) minmax(0, 19rem) 9rem;
-    grid-template-areas: 'category main side cta';
-    align-items: baseline;
   }
 
   .project-row__cta {

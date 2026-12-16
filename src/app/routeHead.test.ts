@@ -15,6 +15,13 @@ describe('metadados por rota', () => {
     expect(head.alternates.pt).toBe('/projetos/automacao-caixa')
   })
 
+  it('dá título e alternativa de idioma a cada página', () => {
+    const head = getRouteHead('/sobre')
+    expect(head.title).toBe('Sobre — Eduardo Kipper')
+    expect(head.alternates).toEqual({ pt: '/sobre', en: '/en/about' })
+    expect(getRouteHead('/en/projects').title).toBe('Projects — Eduardo Kipper')
+  })
+
   it('marca páginas inexistentes', () => {
     expect(getRouteHead('/projetos/nao-existe').found).toBe(false)
     expect(getRouteHead('/en/x').title).toBe("I couldn't find this page.")
@@ -22,7 +29,7 @@ describe('metadados por rota', () => {
 
   it('lista todas as páginas para pré-renderizar', () => {
     const paths = sitePaths()
-    expect(paths).toHaveLength(16)
+    expect(paths).toHaveLength(22)
     expect(paths).toContain('/en/projects/formulario-notas-fiscais')
     expect(paths.every((path) => getRouteHead(path).found)).toBe(true)
   })

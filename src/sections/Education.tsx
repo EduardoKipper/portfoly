@@ -1,10 +1,11 @@
+import type { SectionProps } from './SectionProps'
 import { FaChevronDown } from 'react-icons/fa6'
 import { useId, useState } from 'react'
 import { iconProps } from '../lib/iconProps'
 import { format } from '../i18n/content'
 import { useContent } from '../i18n/LocaleContext'
 
-export function Education() {
+export function Education({ titleAs: Title = 'h2' }: SectionProps) {
   const { education } = useContent().home
   const [showAll, setShowAll] = useState(false)
   const listId = useId()
@@ -16,7 +17,7 @@ export function Education() {
     <section id="formacao" className="section section--surface" aria-labelledby="formacao-titulo">
       <div className="container split">
         <div className="stack-3">
-          <h2 id="formacao-titulo">{education.title}</h2>
+          <Title id="formacao-titulo">{education.title}</Title>
           <ol className="timeline">
             {education.degrees.map((degree) => (
               <li key={degree.degree} className="timeline__item">

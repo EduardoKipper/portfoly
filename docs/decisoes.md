@@ -64,3 +64,12 @@ Pedido do usuário. O pacote `react-icons` (conjunto Font Awesome 6, `react-icon
 - Sempre decorativos (`aria-hidden`); o texto ao lado dá o nome acessível. Props comuns em `src/lib/iconProps.ts`.
 - Tamanhos em pixels inteiros (20 px, ou 16 px em texto pequeno), para o traço não ficar borrado.
 - O logo de um link de contato vem do endereço (`LinkIcon`): LinkedIn, GitHub, WhatsApp ou um ícone de link genérico. O WhatsApp também é a ação principal do site (`WhatsappIcon`).
+
+## 011 · Site em páginas separadas (16/12/2026)
+
+Pedido do usuário: em vez de uma única página com rolagem, cada seção principal vira uma página com URL própria.
+
+- Páginas: início (apresentação e resultados), `/projetos`, `/sobre` (com competências), `/experiencia` (com formação) e `/contato`, mais o detalhe de projeto que já existia. No inglês: `/en/projects`, `/en/about`, `/en/experience` e `/en/contact`. Rotas e tabela em [arquitetura](arquitetura.md).
+- Cada página tem título, descrição, `h1`, alternativa de idioma e entrada no sitemap próprios (24 páginas pré-renderizadas). O menu marca a página aberta no lugar da seção em leitura; o rastreio de rolagem (`useActiveSection`) foi removido.
+- Competências e formação continuam seções com âncora (`#competencias` em `/sobre`, `#formacao` em `/experiencia`); os textos do conteúdo não mudaram.
+- Links antigos com âncora (`/#projetos`) deixam de levar à seção; como o site ainda não estava em uso com esses endereços, não há redirecionamento.
