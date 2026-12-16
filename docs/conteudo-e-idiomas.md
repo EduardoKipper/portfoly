@@ -31,7 +31,7 @@ const locale = useLocale() // 'pt' | 'en'
 
 - `featured: true` coloca o projeto entre os destaques com capa; os demais aparecem em "Outros projetos".
 - `results` lista métricas (valor e rótulo); `result` é a frase de resultado sempre exibida no detalhe.
-- Sem `cover`, o card mostra um bloco gráfico abstrato.
+- A capa (`cover`) aparece só no detalhe do projeto; a lista da página principal é feita de linhas, sem imagens.
 
 ## Adicionando um texto
 

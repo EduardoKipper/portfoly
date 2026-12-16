@@ -24,8 +24,10 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   font-size: var(--text-body);
+  font-stretch: var(--width-body);
   line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
 }
 
 h1,
@@ -33,8 +35,10 @@ h2,
 h3,
 h4 {
   margin: 0;
-  line-height: var(--leading-tight);
+  font-stretch: var(--width-heading);
   font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+  line-height: var(--leading-tight);
   text-wrap: balance;
 }
 
@@ -51,10 +55,16 @@ h3 {
   font-weight: var(--font-weight-semibold);
 }
 
+h4 {
+  font-size: 1rem;
+  font-weight: var(--font-weight-semibold);
+}
+
 p,
 ul,
 ol,
 dl,
+dd,
 figure {
   margin: 0;
 }
@@ -82,6 +92,11 @@ a:hover {
   color: var(--text);
 }
 
+a,
+button {
+  touch-action: manipulation;
+}
+
 :focus-visible {
   outline: var(--focus-width) solid var(--focus-color);
   outline-offset: var(--focus-offset);
@@ -92,9 +107,14 @@ a:hover {
   color: var(--on-accent);
 }
 
-button {
+button,
+input {
   font: inherit;
   color: inherit;
+}
+
+kbd {
+  font-family: inherit;
 }
 
 main:focus {

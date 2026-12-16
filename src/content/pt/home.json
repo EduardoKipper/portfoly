@@ -13,6 +13,19 @@
     "secondaryAction": {
       "label": "Vamos conversar",
       "anchor": "contato"
+    },
+    "terminal": {
+      "prompt": "eduardo@floripa:~$ whoami",
+      "roleKey": "cargo",
+      "locationKey": "local",
+      "summaryKey": "resumo",
+      "stackKey": "stack"
+    },
+    "photo": {
+      "src": "/images/hero-eduardo-kipper.webp",
+      "alt": "Eduardo Kipper sorrindo, de moletom laranja",
+      "width": 1400,
+      "height": 788
     }
   },
   "highlights": {
@@ -80,15 +93,20 @@
   },
   "skills": {
     "title": "Ferramentas e conhecimentos.",
+    "levelLabels": {
+      "basic": "Básico",
+      "intermediate": "Intermediário",
+      "advanced": "Avançado"
+    },
     "groups": [
       {
         "title": "Dados",
-        "level": "Avançado",
+        "level": "advanced",
         "items": ["Power BI"]
       },
       {
         "title": "Desenvolvimento",
-        "level": "Intermediário",
+        "level": "intermediate",
         "items": [
           "Python",
           "React",
@@ -105,7 +123,7 @@
       },
       {
         "title": "Em desenvolvimento",
-        "level": "Básico",
+        "level": "basic",
         "items": ["PostgreSQL", "Redis", "Docker", "Vue/Vuetify", "Next.js"]
       },
       {
@@ -205,6 +223,10 @@
       {
         "label": "GitHub",
         "url": "https://github.com/EduardoKipper"
+      },
+      {
+        "label": "WhatsApp",
+        "url": "https://wa.me/5548996994413?text=Ol%C3%A1%2C%20Eduardo%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar."
       }
     ],
     "location": "Florianópolis, SC",

@@ -36,6 +36,18 @@
     "languageLabel": "Idioma",
     "englishVersion": "Versão em inglês"
   },
+  "palette": {
+    "button": "Buscar",
+    "title": "Ir para",
+    "searchLabel": "Buscar seção, projeto ou link",
+    "placeholder": "Para onde você quer ir?",
+    "noResults": "Nada encontrado. Tente “projetos”, “contato” ou um caminho como /en.",
+    "instructions": "↑ ↓ para escolher, Enter para abrir, Esc para fechar",
+    "sectionsGroup": "Seções",
+    "projectsGroup": "Projetos",
+    "actionsGroup": "Ações",
+    "switchLanguage": "Ver em inglês"
+  },
   "resume": {
     "label": "Baixar currículo"
   },

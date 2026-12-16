@@ -1,4 +1,6 @@
+import { CaretDown } from '@phosphor-icons/react/ssr'
 import { useId, useState } from 'react'
+import { iconProps } from '../lib/iconProps'
 import { format } from '../i18n/content'
 import { useContent } from '../i18n/LocaleContext'
 
@@ -50,6 +52,7 @@ export function Education() {
               onClick={() => setShowAll((value) => !value)}
             >
               {showAll ? education.showFewerCourses : education.showAllCourses}
+              <CaretDown {...iconProps} className="icon course-list__caret" />
             </button>
           )}
         </div>

@@ -69,6 +69,16 @@ collections:
                         [inicio, projetos, sobre, experiencia, competencias, formacao, contato],
                       i18n: duplicate,
                     }
+              - name: terminal
+                label: Linhas de terminal
+                widget: object
+                i18n: true
+                fields:
+                  - { name: prompt, label: Linha de comando, widget: string, i18n: true }
+                  - { name: roleKey, label: Rótulo da função, widget: string, i18n: true }
+                  - { name: locationKey, label: Rótulo da localização, widget: string, i18n: true }
+                  - { name: summaryKey, label: Rótulo do resumo, widget: string, i18n: true }
+                  - { name: stackKey, label: Rótulo das tecnologias, widget: string, i18n: true }
               - {
                   name: photo,
                   label: Foto,
@@ -195,13 +205,29 @@ collections:
             i18n: true
             fields:
               - { name: title, label: Título, widget: string, i18n: true }
+              - name: levelLabels
+                label: Nomes dos níveis
+                widget: object
+                i18n: true
+                fields:
+                  - { name: basic, label: Básico, widget: string, i18n: true }
+                  - { name: intermediate, label: Intermediário, widget: string, i18n: true }
+                  - { name: advanced, label: Avançado, widget: string, i18n: true }
               - name: groups
                 label: Grupos
                 widget: list
                 i18n: true
                 fields:
                   - { name: title, label: Nome do grupo, widget: string, i18n: true }
-                  - { name: level, label: Nível, widget: string, required: false, i18n: true }
+                  - name: level
+                    label: Nível
+                    widget: select
+                    required: false
+                    options:
+                      - { label: Básico, value: basic }
+                      - { label: Intermediário, value: intermediate }
+                      - { label: Avançado, value: advanced }
+                    i18n: duplicate
                   - name: items
                     label: Itens
                     widget: list
@@ -419,6 +445,21 @@ collections:
                   widget: string,
                   i18n: true,
                 }
+          - name: palette
+            label: Busca rápida (Ctrl K)
+            widget: object
+            i18n: true
+            fields:
+              - { name: button, label: Texto do botão, widget: string, i18n: true }
+              - { name: title, label: Título (leitores de tela), widget: string, i18n: true }
+              - { name: searchLabel, label: Rótulo do campo, widget: string, i18n: true }
+              - { name: placeholder, label: Texto de exemplo do campo, widget: string, i18n: true }
+              - { name: noResults, label: Sem resultados, widget: string, i18n: true }
+              - { name: instructions, label: Instruções de teclado, widget: string, i18n: true }
+              - { name: sectionsGroup, label: Grupo das seções, widget: string, i18n: true }
+              - { name: projectsGroup, label: Grupo dos projetos, widget: string, i18n: true }
+              - { name: actionsGroup, label: Grupo das ações, widget: string, i18n: true }
+              - { name: switchLanguage, label: Trocar de idioma, widget: string, i18n: true }
           - name: resume
             label: Currículo
             widget: object

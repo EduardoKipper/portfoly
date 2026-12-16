@@ -1,3 +1,6 @@
+import { ArrowUp } from '@phosphor-icons/react/ssr'
+import { LinkIcon } from './icons'
+import { iconProps } from '../lib/iconProps'
 import { useContent } from '../i18n/LocaleContext'
 import { SectionLink } from './SectionLink'
 import './Footer.css'
@@ -10,7 +13,7 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="container site-footer__inner">
-        <div>
+        <div className="site-footer__status">
           <p className="site-footer__name">
             © {currentYear} {site.brand.name}
           </p>
@@ -20,11 +23,17 @@ export function Footer() {
           <ul className="site-footer__links">
             {home.contact.links.map((link) => (
               <li key={link.url}>
-                <a href={link.url}>{link.label}</a>
+                <a href={link.url}>
+                  <LinkIcon url={link.url} />
+                  {link.label}
+                </a>
               </li>
             ))}
             <li>
-              <SectionLink anchor="inicio">{site.footer.backToTop}</SectionLink>
+              <SectionLink anchor="inicio">
+                <ArrowUp {...iconProps} />
+                {site.footer.backToTop}
+              </SectionLink>
             </li>
           </ul>
         </nav>

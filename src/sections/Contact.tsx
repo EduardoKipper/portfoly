@@ -1,3 +1,6 @@
+import { DownloadSimple, EnvelopeSimple } from '@phosphor-icons/react/ssr'
+import { LinkIcon } from '../components/icons'
+import { iconProps } from '../lib/iconProps'
 import { useContent } from '../i18n/LocaleContext'
 import { assetUrl } from '../lib/assetUrl'
 
@@ -12,15 +15,18 @@ export function Contact() {
         <p className="lead">{contact.text}</p>
         <div className="contact__actions">
           <a href={`mailto:${contact.email}`} className="button button--primary">
+            <EnvelopeSimple {...iconProps} />
             {contact.emailLabel}
           </a>
           {contact.links.map((link) => (
             <a key={link.url} href={link.url} className="button button--secondary">
+              <LinkIcon url={link.url} />
               {link.label}
             </a>
           ))}
           {site.resume.file && (
             <a href={assetUrl(site.resume.file)} className="button button--secondary" download>
+              <DownloadSimple {...iconProps} />
               {site.resume.label}
             </a>
           )}

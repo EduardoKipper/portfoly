@@ -17,6 +17,7 @@ const anchor = z.enum([
   'formacao',
   'contato',
 ])
+const skillLevel = z.enum(['basic', 'intermediate', 'advanced'])
 const url = z.url()
 const optionalUrl = url.optional()
 const sitePath = z.string().regex(/^\/[^\s]*$/, 'caminho deve começar com /')
@@ -47,6 +48,18 @@ export const siteSchema = z.object({
     closeMenu: text,
     englishVersion: text,
   }),
+  palette: z.object({
+    button: text,
+    title: text,
+    searchLabel: text,
+    placeholder: text,
+    noResults: text,
+    instructions: text,
+    sectionsGroup: text,
+    projectsGroup: text,
+    actionsGroup: text,
+    switchLanguage: text,
+  }),
   resume: z.object({ label: text, file: sitePath.optional() }),
   project: z.object({
     backToProjects: text,
@@ -76,6 +89,13 @@ export const homeSchema = z.object({
     stack: z.array(text).min(1),
     primaryAction: action,
     secondaryAction: action,
+    terminal: z.object({
+      prompt: text,
+      roleKey: text,
+      locationKey: text,
+      summaryKey: text,
+      stackKey: text,
+    }),
     photo: image.optional(),
   }),
   highlights: z.object({
@@ -115,7 +135,10 @@ export const homeSchema = z.object({
   }),
   skills: z.object({
     title: text,
-    groups: z.array(z.object({ title: text, level: optionalText, items: z.array(text).min(1) })),
+    levelLabels: z.object({ basic: text, intermediate: text, advanced: text }),
+    groups: z.array(
+      z.object({ title: text, level: skillLevel.optional(), items: z.array(text).min(1) }),
+    ),
   }),
   education: z.object({
     title: text,

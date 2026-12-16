@@ -1,4 +1,4 @@
-import { ProjectCard } from '../components/ProjectCard'
+import { ProjectRow } from '../components/ProjectRow'
 import { useContent } from '../i18n/LocaleContext'
 
 export function Projects() {
@@ -13,20 +13,20 @@ export function Projects() {
           <h2 id="projetos-titulo">{home.projects.title}</h2>
           <p className="muted">{home.projects.intro}</p>
         </header>
-        <ul className="card-grid">
+        <ul className="row-list">
           {featured.map((project) => (
             <li key={project.slug}>
-              <ProjectCard project={project} />
+              <ProjectRow project={project} />
             </li>
           ))}
         </ul>
         {others.length > 0 && (
-          <div className="stack-3">
+          <div className="stack-2">
             <h3>{home.projects.moreTitle}</h3>
-            <ul className="card-grid card-grid--compact">
+            <ul className="row-list">
               {others.map((project) => (
                 <li key={project.slug}>
-                  <ProjectCard project={project} headingLevel="h4" showCover={false} />
+                  <ProjectRow project={project} headingLevel="h4" compact />
                 </li>
               ))}
             </ul>
