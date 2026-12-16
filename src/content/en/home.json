@@ -93,15 +93,20 @@
   },
   "skills": {
     "title": "Tools and knowledge.",
+    "levelLabels": {
+      "basic": "Basic",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
     "groups": [
       {
         "title": "Data",
-        "level": "Advanced",
+        "level": "advanced",
         "items": ["Power BI"]
       },
       {
         "title": "Development",
-        "level": "Intermediate",
+        "level": "intermediate",
         "items": [
           "Python",
           "React",
@@ -118,7 +123,7 @@
       },
       {
         "title": "Currently learning",
-        "level": "Basic",
+        "level": "basic",
         "items": ["PostgreSQL", "Redis", "Docker", "Vue/Vuetify", "Next.js"]
       },
       {

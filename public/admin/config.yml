@@ -205,13 +205,29 @@ collections:
             i18n: true
             fields:
               - { name: title, label: Título, widget: string, i18n: true }
+              - name: levelLabels
+                label: Nomes dos níveis
+                widget: object
+                i18n: true
+                fields:
+                  - { name: basic, label: Básico, widget: string, i18n: true }
+                  - { name: intermediate, label: Intermediário, widget: string, i18n: true }
+                  - { name: advanced, label: Avançado, widget: string, i18n: true }
               - name: groups
                 label: Grupos
                 widget: list
                 i18n: true
                 fields:
                   - { name: title, label: Nome do grupo, widget: string, i18n: true }
-                  - { name: level, label: Nível, widget: string, required: false, i18n: true }
+                  - name: level
+                    label: Nível
+                    widget: select
+                    required: false
+                    options:
+                      - { label: Básico, value: basic }
+                      - { label: Intermediário, value: intermediate }
+                      - { label: Avançado, value: advanced }
+                    i18n: duplicate
                   - name: items
                     label: Itens
                     widget: list

@@ -30,7 +30,7 @@
   width: 0.5em;
   height: 0.5em;
   margin-right: 0.6em;
-  background: var(--sage);
+  background: var(--success);
   content: '';
 }
 

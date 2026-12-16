@@ -1,4 +1,10 @@
+import type { HomeContent } from '../content/schema'
 import { useContent } from '../i18n/LocaleContext'
+
+type SkillLevel = NonNullable<HomeContent['skills']['groups'][number]['level']>
+
+const levelValue: Record<SkillLevel, number> = { basic: 1, intermediate: 2, advanced: 3 }
+const meterCells = [1, 2, 3] as const
 
 export function Skills() {
   const { skills } = useContent().home
@@ -12,10 +18,24 @@ export function Skills() {
             <li key={group.title}>
               <div className="card skill-group">
                 <h3 className="skill-group__title">{group.title}</h3>
-                {group.level && <p className="skill-group__level">{group.level}</p>}
+                {group.level && (
+                  <p className="skill-group__level">
+                    {/* Medidor de três células; o nível em texto vem logo ao lado. */}
+                    <span className="skill-meter" aria-hidden="true">
+                      {meterCells.map((cell) => (
+                        <span
+                          key={cell}
+                          className="skill-meter__cell"
+                          data-filled={cell <= levelValue[group.level!]}
+                        />
+                      ))}
+                    </span>
+                    {skills.levelLabels[group.level]}
+                  </p>
+                )}
                 <ul className="tag-list">
                   {group.items.map((item) => (
-                    <li key={item} className="tag">
+                    <li key={item} className="tag" translate="no">
                       {item}
                     </li>
                   ))}

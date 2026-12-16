@@ -11,7 +11,7 @@
   --text: #f4e9da; /* Marfim */
   --accent: #ff8a1f; /* Âmbar */
   --accent-hover: #ffa552; /* Âmbar claro, hover do botão principal */
-  --sage: #9db28c; /* Sálvia: resultados, como a saída de um comando bem-sucedido */
+  --success: #50fa7b; /* Verde fósforo: resultados, como a saída de um comando bem-sucedido */
   --rose: #d18b9f; /* Rosa seco */
 
   --border-subtle: #33261a;

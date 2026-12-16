@@ -25,12 +25,12 @@ Estilos específicos de um componente ficam em um arquivo `.css` ao lado dele e 
 | `--text-muted`     | Névoa           | `#A8957F` | Legendas, datas e texto secundário   |
 | `--text`           | Marfim          | `#F4E9DA` | Títulos e texto principal            |
 | `--accent`         | Âmbar           | `#FF8A1F` | CTA principal, links e assinatura    |
-| `--sage`           | Sálvia          | `#9DB28C` | Destaques de resultados              |
+| `--success`        | Verde fósforo   | `#50FA7B` | Resultados (saída bem-sucedida)      |
 | `--rose`           | Rosa seco       | `#D18B9F` | Detalhes editoriais                  |
 
 Regras:
 
-- Texto Marfim ou Névoa sobre Noite ou Ardósia. Nunca Marfim sobre Âmbar, Sálvia ou Rosa seco.
+- Texto Marfim ou Névoa sobre Noite ou Ardósia. Nunca Marfim sobre Âmbar, Verde fósforo ou Rosa seco.
 - Botão principal: fundo Âmbar com texto Noite (`--on-accent`). No hover o fundo clareia para `--accent-hover`; pressionado desloca 1 px.
 - Links não usam sublinhado (pedido do usuário em 02/10/2026). São identificados pela cor Âmbar e pelo contexto (menu, botões, setas); no hover passam para Marfim.
 - Um acento dominante por bloco.
@@ -51,7 +51,7 @@ Regras:
 - Seções com 48 a 112 px de espaço vertical (`.section`).
 - Cantos retos em tudo (`--radius-card` e `--radius-button` valem 0). Blocos se separam por linhas de 1 px (`--rule`), não por sombras.
 - Em telas a partir de 1024 px, o conteúdo corre entre duas linhas verticais (a borda do `main`), deixando a grade visível.
-- Projetos, cursos, formação e resultados são listas em linhas; competências formam uma grade de células encostadas.
+- Projetos, cursos, formação e resultados são listas em linhas; competências formam uma grade de células encostadas, com o nível em um medidor de três quadradinhos Âmbar (`skills.groups[].level`: basic, intermediate ou advanced; os nomes ficam em `skills.levelLabels`).
 - Área de toque mínima de 44 px.
 
 ## Foco e movimento

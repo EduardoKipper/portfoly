@@ -417,7 +417,7 @@
   object-fit: cover;
 }
 
-/* Resultados no detalhe do projeto: linhas de um registro, valor em Sálvia */
+/* Resultados no detalhe do projeto: linhas de um registro, valor em Verde fósforo */
 .highlight {
   display: flex;
   flex-direction: column;
@@ -427,7 +427,7 @@
 }
 
 .highlight__value {
-  color: var(--sage);
+  color: var(--success);
   font-size: var(--text-h3);
   font-stretch: var(--width-heading);
   font-weight: var(--font-weight-bold);
@@ -470,9 +470,28 @@
 }
 
 .skill-group__level {
-  color: var(--sage);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
   font-size: var(--text-meta);
-  font-weight: var(--font-weight-semibold);
+}
+
+/* Nível em três células: preenchidas em Âmbar, vazias só com a borda. */
+.skill-meter {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.skill-meter__cell {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: var(--rule-strong);
+}
+
+.skill-meter__cell[data-filled='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
 /* Formação */

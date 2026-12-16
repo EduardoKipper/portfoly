@@ -17,6 +17,7 @@ const anchor = z.enum([
   'formacao',
   'contato',
 ])
+const skillLevel = z.enum(['basic', 'intermediate', 'advanced'])
 const url = z.url()
 const optionalUrl = url.optional()
 const sitePath = z.string().regex(/^\/[^\s]*$/, 'caminho deve começar com /')
@@ -134,7 +135,10 @@ export const homeSchema = z.object({
   }),
   skills: z.object({
     title: text,
-    groups: z.array(z.object({ title: text, level: optionalText, items: z.array(text).min(1) })),
+    levelLabels: z.object({ basic: text, intermediate: text, advanced: text }),
+    groups: z.array(
+      z.object({ title: text, level: skillLevel.optional(), items: z.array(text).min(1) }),
+    ),
   }),
   education: z.object({
     title: text,
