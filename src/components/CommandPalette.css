@@ -47,6 +47,12 @@
 
 .palette__enter {
   flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* Com o destino à direita, o ícone vem logo depois dele. */
+.palette__hint + .palette__enter {
+  margin-left: 0;
 }
 
 .palette__input {

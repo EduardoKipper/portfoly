@@ -1,4 +1,12 @@
-import { FaArrowTurnDown, FaDownload, FaEnvelope, FaFolder, FaHashtag, FaLanguage, FaMagnifyingGlass } from 'react-icons/fa6'
+import {
+  FaArrowTurnDown,
+  FaDownload,
+  FaEnvelope,
+  FaFolder,
+  FaHashtag,
+  FaLanguage,
+  FaMagnifyingGlass,
+} from 'react-icons/fa6'
 import * as m from 'motion/react-m'
 import {
   useEffect,
@@ -177,9 +185,12 @@ function PaletteContent({ onClose }: { onClose: () => void }) {
                   )}
                   <CommandIcon command={command} />
                   <span className="palette__label">{command.label}</span>
-                  <span className="palette__hint" translate="no">
-                    {command.hint}
-                  </span>
+                  {/* Caminhos internos (/#projetos) não ajudam; só links externos mostram o destino. */}
+                  {command.action.type === 'open' && (
+                    <span className="palette__hint" translate="no">
+                      {command.hint}
+                    </span>
+                  )}
                   {isActive && <FaArrowTurnDown {...iconProps} className="icon palette__enter" />}
                 </div>
               )
