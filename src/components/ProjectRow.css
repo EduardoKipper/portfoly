@@ -75,7 +75,10 @@
 
 .project-row__result {
   color: var(--success);
-  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-h3);
+  font-stretch: var(--width-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
 }
 
 .project-row__cta {
