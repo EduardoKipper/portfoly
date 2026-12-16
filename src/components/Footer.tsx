@@ -1,4 +1,4 @@
-import { ArrowUp } from '@phosphor-icons/react/ssr'
+import { FaArrowUp } from 'react-icons/fa6'
 import { LinkIcon } from './icons'
 import { iconProps } from '../lib/iconProps'
 import { useContent } from '../i18n/LocaleContext'
@@ -21,7 +21,7 @@ export function Footer() {
         </div>
         <nav aria-label={site.footer.socialLabel}>
           <ul className="site-footer__links">
-            {home.contact.links.map((link) => (
+            {[home.contact.whatsapp, ...home.contact.links].map((link) => (
               <li key={link.url}>
                 <a href={link.url}>
                   <LinkIcon url={link.url} />
@@ -31,7 +31,7 @@ export function Footer() {
             ))}
             <li>
               <SectionLink anchor="inicio">
-                <ArrowUp {...iconProps} />
+                <FaArrowUp {...iconProps} />
                 {site.footer.backToTop}
               </SectionLink>
             </li>

@@ -1,6 +1,13 @@
-import { ArrowLeft, ArrowRight, ArrowSquareOut, GithubLogo } from '@phosphor-icons/react/ssr'
+import {
+  FaArrowLeft,
+  FaArrowRight,
+  FaArrowUpRightFromSquare,
+  FaEnvelope,
+  FaGithub,
+} from 'react-icons/fa6'
 import { Link, useParams } from 'react-router'
 import { iconProps } from '../lib/iconProps'
+import { WhatsappIcon } from '../components/icons'
 import { ProjectCover } from '../components/ProjectCover'
 import { SectionLink } from '../components/SectionLink'
 import { findProject, format } from '../i18n/content'
@@ -11,7 +18,7 @@ import { NotFoundPage } from './NotFoundPage'
 export function ProjectPage() {
   const { slug } = useParams()
   const locale = useLocale()
-  const { site, projects } = useContent()
+  const { site, home, projects } = useContent()
   const project = findProject(locale, slug)
 
   if (!project) {
@@ -27,7 +34,7 @@ export function ProjectPage() {
     <article className="section">
       <div className="container project-detail">
         <SectionLink anchor="projetos" className="project-detail__back">
-          <ArrowLeft {...iconProps} />
+          <FaArrowLeft {...iconProps} />
           {labels.backToProjects}
         </SectionLink>
 
@@ -39,7 +46,7 @@ export function ProjectPage() {
 
         {project.cover && <ProjectCover project={project} />}
 
-        <div className="split">
+        <div className="split project-detail__body">
           <div className="stack-6">
             {project.context && (
               <section className="stack-2" aria-labelledby="contexto">
@@ -60,7 +67,7 @@ export function ProjectPage() {
             </section>
           </div>
 
-          <div className="stack-6">
+          <div className="stack-6 project-detail__aside">
             <section className="stack-2" aria-labelledby="tecnologias">
               <h2 id="tecnologias">{labels.technologiesTitle}</h2>
               <ul className="tag-list">
@@ -91,13 +98,13 @@ export function ProjectPage() {
                 <div className="contact__actions">
                   {project.repositoryUrl && (
                     <a href={project.repositoryUrl} className="button button--secondary">
-                      <GithubLogo {...iconProps} />
+                      <FaGithub {...iconProps} />
                       {labels.repository}
                     </a>
                   )}
                   {project.demoUrl && (
                     <a href={project.demoUrl} className="button button--primary">
-                      <ArrowSquareOut {...iconProps} />
+                      <FaArrowUpRightFromSquare {...iconProps} />
                       {labels.demo}
                     </a>
                   )}
@@ -107,12 +114,30 @@ export function ProjectPage() {
           </div>
         </div>
 
+        <section className="project-detail__cta" aria-labelledby="projeto-conversa">
+          <h2 id="projeto-conversa">{home.contact.title}</h2>
+          <p>{home.contact.text}</p>
+          <div className="contact__actions">
+            <a href={home.contact.whatsapp.url} className="button button--primary button--large">
+              <WhatsappIcon />
+              {home.contact.whatsapp.label}
+            </a>
+            <a
+              href={`mailto:${home.contact.email}`}
+              className="button button--secondary button--large"
+            >
+              <FaEnvelope {...iconProps} />
+              {home.contact.emailLabel}
+            </a>
+          </div>
+        </section>
+
         {next && next !== project && (
           <nav className="project-detail__next" aria-label={labels.nextProject}>
             <p className="meta">{labels.nextProject}</p>
             <Link to={projectPath(locale, next.slug)}>
               {next.title}
-              <ArrowRight {...iconProps} />
+              <FaArrowRight {...iconProps} />
             </Link>
           </nav>
         )}

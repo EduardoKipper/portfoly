@@ -1,12 +1,4 @@
-import {
-  DownloadSimple,
-  EnvelopeSimple,
-  Folder,
-  Hash,
-  KeyReturn,
-  MagnifyingGlass,
-  Translate,
-} from '@phosphor-icons/react/ssr'
+import { FaArrowTurnDown, FaDownload, FaEnvelope, FaFolder, FaHashtag, FaLanguage, FaMagnifyingGlass } from 'react-icons/fa6'
 import * as m from 'motion/react-m'
 import {
   useEffect,
@@ -134,7 +126,7 @@ function PaletteContent({ onClose }: { onClose: () => void }) {
       transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
     >
       <div className="palette__search">
-        <MagnifyingGlass {...iconProps} className="icon palette__prompt" />
+        <FaMagnifyingGlass {...iconProps} className="icon palette__prompt" />
         <input
           className="palette__input"
           type="text"
@@ -188,7 +180,7 @@ function PaletteContent({ onClose }: { onClose: () => void }) {
                   <span className="palette__hint" translate="no">
                     {command.hint}
                   </span>
-                  {isActive && <KeyReturn {...iconProps} className="icon palette__enter" />}
+                  {isActive && <FaArrowTurnDown {...iconProps} className="icon palette__enter" />}
                 </div>
               )
             })}
@@ -207,15 +199,15 @@ function CommandIcon({ command }: { command: Command }) {
   const { action } = command
   switch (command.kind) {
     case 'section':
-      return <Hash {...iconProps} />
+      return <FaHashtag {...iconProps} />
     case 'project':
-      return <Folder {...iconProps} />
+      return <FaFolder {...iconProps} />
     case 'language':
-      return <Translate {...iconProps} />
+      return <FaLanguage {...iconProps} />
     case 'email':
-      return <EnvelopeSimple {...iconProps} />
+      return <FaEnvelope {...iconProps} />
     case 'resume':
-      return <DownloadSimple {...iconProps} />
+      return <FaDownload {...iconProps} />
     case 'link':
       return <LinkIcon url={action.type === 'open' ? action.href : ''} />
   }

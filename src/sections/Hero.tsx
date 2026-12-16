@@ -1,6 +1,7 @@
-import { ChatCircleText, FolderOpen } from '@phosphor-icons/react/ssr'
+import { FaFolderOpen } from 'react-icons/fa6'
 import { useEffect, useState } from 'react'
 import { iconProps } from '../lib/iconProps'
+import { WhatsappIcon } from '../components/icons'
 import { SectionLink } from '../components/SectionLink'
 import { useContent } from '../i18n/LocaleContext'
 import { assetUrl } from '../lib/assetUrl'
@@ -61,6 +62,7 @@ function NameWords({ text, caret = false }: { text: string; caret?: boolean }) {
 export function Hero() {
   const { site, home } = useContent()
   const { hero } = home
+  const { whatsapp } = home.contact
   const { terminal } = hero
   const name = site.brand.name
   const typing = useNameTyping(name)
@@ -110,13 +112,16 @@ export function Hero() {
               ))}
             </dl>
             <div className="hero__actions hero__reveal">
-              <SectionLink anchor={hero.primaryAction.anchor} className="button button--primary">
-                <FolderOpen {...iconProps} />
+              <a href={whatsapp.url} className="button button--primary button--large">
+                <WhatsappIcon />
+                {whatsapp.label}
+              </a>
+              <SectionLink
+                anchor={hero.primaryAction.anchor}
+                className="button button--secondary button--large"
+              >
+                <FaFolderOpen {...iconProps} />
                 {hero.primaryAction.label}
-              </SectionLink>
-              <SectionLink anchor={hero.secondaryAction.anchor} className="button button--ghost">
-                <ChatCircleText {...iconProps} />
-                {hero.secondaryAction.label}
               </SectionLink>
             </div>
           </div>

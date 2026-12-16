@@ -56,12 +56,11 @@ Pedido do usuário, que achou o visual anterior genérico e quis uma página com
 - Busca rápida com Ctrl K / ⌘K: leva a seções, projetos, links de contato e à troca de idioma. Os textos dela ficam em `site.palette`, editáveis no painel.
 - O switch de idioma com as bandeiras continua no cabeçalho, com o mesmo comportamento.
 
-## 010 · Ícones do Phosphor (16/12/2026)
+## 010 · Ícones do react-icons (16/12/2026)
 
-Pedido do usuário. O pacote `@phosphor-icons/react` entra para os ícones de botões, links de contato, rodapé, detalhe de projeto e busca rápida.
+Pedido do usuário. O pacote `react-icons` (conjunto Font Awesome 6, `react-icons/fa6`) cobre todos os ícones: botões, logos de redes, rodapé, detalhe de projeto e busca rápida. Substitui o Phosphor, que deixava os logos das redes feios.
 
-- Importados de `@phosphor-icons/react/ssr`, a versão sem contexto do React, que funciona na pré-renderização.
+- Importados de `react-icons/fa6`, com tree-shaking: só os ícones usados entram no build. Funcionam na pré-renderização.
 - Sempre decorativos (`aria-hidden`); o texto ao lado dá o nome acessível. Props comuns em `src/lib/iconProps.ts`.
-- Peso bold e tamanhos em pixels inteiros (20 px, ou 16 px em texto pequeno): com o peso regular e tamanho em `em` o traço ficava borrado.
-- Custo: cada ícone carrega os desenhos dos seis pesos, cerca de 0,6 kB comprimido por ícone (uns 11 kB no total hoje).
-- O logo de um link de contato vem do endereço (`LinkIcon`): LinkedIn, GitHub, WhatsApp ou um ícone de link genérico.
+- Tamanhos em pixels inteiros (20 px, ou 16 px em texto pequeno), para o traço não ficar borrado.
+- O logo de um link de contato vem do endereço (`LinkIcon`): LinkedIn, GitHub, WhatsApp ou um ícone de link genérico. O WhatsApp também é a ação principal do site (`WhatsappIcon`).

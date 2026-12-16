@@ -119,6 +119,13 @@ main .container {
   color: var(--on-accent);
 }
 
+/* CTAs de destaque (hero e contato). */
+.button--large {
+  min-height: 3.25rem;
+  padding: 0.875rem var(--space-3);
+  font-size: var(--text-lead);
+}
+
 .button--secondary {
   border-color: var(--border-strong);
   background: transparent;
@@ -144,9 +151,11 @@ main .container {
   color: var(--accent);
 }
 
-/* Ícones do Phosphor: alinhados ao texto, sem encolher em linhas apertadas. */
+/* Ícones (react-icons): alinhados ao texto, sem encolher em linhas apertadas. */
 .icon {
   flex-shrink: 0;
+  /* Traço suave em qualquer zoom ou densidade de tela, sem serrilhado. */
+  shape-rendering: geometricPrecision;
 }
 
 /* Em texto pequeno (14 px) o ícone desce para 16 px, ainda em pixels inteiros. */

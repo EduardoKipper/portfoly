@@ -93,6 +93,35 @@
   }
 }
 
+/*
+ * Competências: seis colunas virtuais, para que a última linha nunca fique com buraco.
+ * Três por linha; se sobrarem duas, elas dividem a linha ao meio; se sobrar uma, ocupa a linha.
+ */
+@media (min-width: 1024px) {
+  .card-grid--compact {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .card-grid--compact > li {
+    grid-column: span 2;
+  }
+
+  .card-grid--compact > li:nth-last-child(2):nth-child(3n + 1),
+  .card-grid--compact > li:last-child:nth-child(3n + 2) {
+    grid-column: span 3;
+  }
+
+  .card-grid--compact > li:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .card-grid--compact > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
 .marker-list {
   display: flex;
   flex-direction: column;
@@ -214,8 +243,14 @@
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-  align-items: center;
+  gap: var(--space-2);
+  align-items: stretch;
+}
+
+/* Os dois botões dividem a linha; se não couberem juntos, cada um ocupa a largura toda. */
+.hero__actions .button {
+  flex: 1 1 auto;
+  max-width: 20rem;
 }
 
 /* Retrato em fósforo Âmbar: monocromático sobre o acento, com linhas de varredura. */
@@ -548,6 +583,10 @@
   gap: var(--space-2);
 }
 
+.contact__actions--minor {
+  gap: var(--space-1) var(--space-4);
+}
+
 .contact__details {
   display: flex;
   flex-wrap: wrap;
@@ -605,6 +644,49 @@
 
 .project-detail h2 {
   font-size: var(--text-h3);
+}
+
+/* Corpo em duas colunas: o texto ganha mais espaço e os dados ficam num painel lateral. */
+@media (min-width: 64rem) {
+  .project-detail__body {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-8);
+  }
+
+  .project-detail__aside {
+    padding-left: var(--space-6);
+    border-left: var(--rule);
+  }
+}
+
+/* Convite final para conversar: o WhatsApp é a ação principal. */
+.project-detail__cta {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: var(--rule-strong);
+  border-left: 2px solid var(--accent);
+  background: var(--surface);
+}
+
+.project-detail .project-detail__cta h2 {
+  font-size: var(--text-h2);
+}
+
+.project-detail__cta .contact__actions {
+  padding-top: var(--space-1);
+}
+
+/* Os botões dividem a linha; no celular cada um ocupa a largura toda. */
+.project-detail__cta .button {
+  flex: 1 1 14rem;
+  max-width: 22rem;
+}
+
+@media (max-width: 29.99rem) {
+  .project-detail__cta {
+    padding: var(--space-3);
+  }
 }
 
 /* Página não encontrada */

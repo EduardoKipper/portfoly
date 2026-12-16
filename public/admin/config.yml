@@ -55,20 +55,6 @@ collections:
                         [inicio, projetos, sobre, experiencia, competencias, formacao, contato],
                       i18n: duplicate,
                     }
-              - name: secondaryAction
-                label: Ação secundária
-                widget: object
-                i18n: true
-                fields:
-                  - { name: label, label: Texto, widget: string, i18n: true }
-                  - {
-                      name: anchor,
-                      label: Seção,
-                      widget: select,
-                      options:
-                        [inicio, projetos, sobre, experiencia, competencias, formacao, contato],
-                      i18n: duplicate,
-                    }
               - name: terminal
                 label: Linhas de terminal
                 widget: object
@@ -290,8 +276,15 @@ collections:
               - { name: text, label: Texto, widget: text, i18n: true }
               - { name: emailLabel, label: Texto do botão de e-mail, widget: string, i18n: true }
               - { name: email, label: E-mail, widget: string, i18n: duplicate }
+              - name: whatsapp
+                label: WhatsApp (ação principal)
+                widget: object
+                i18n: true
+                fields:
+                  - { name: label, label: Texto do botão, widget: string, i18n: true }
+                  - { name: url, label: URL (wa.me), widget: string, i18n: duplicate }
               - name: links
-                label: Links
+                label: Outros links
                 widget: list
                 i18n: true
                 fields:
