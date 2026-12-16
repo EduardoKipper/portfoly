@@ -21,7 +21,7 @@ Escolhido pelo usuário entre Decap CMS, Supabase com admin próprio e adiar o a
 
 O modelo atual do Vite já vem com oxlint, que é mais rápido e cobre as regras de React e TypeScript necessárias.
 
-## 005 · Hospedagem no GitHub Pages via Actions (02/10/2026)
+## 005 · Hospedagem no GitHub Pages via Actions (02/10/2026) · substituída pela 008
 
 Pedido do usuário. Publicação gratuita a partir do próprio repositório, com deploy a cada push no `main`.
 
@@ -34,4 +34,12 @@ O Sveltia CMS é o sucessor compatível do Decap: usa o mesmo formato de `config
 
 ## 007 · Pré-renderização das páginas (02/10/2026)
 
-Cada página é gerada como HTML estático no build e hidratada no navegador, sem framework adicional: um build SSR do Vite e um script (`scripts/prerender.mjs`). Assim cada endereço responde 200 no GitHub Pages, com título, descrição, canonical e `hreflang` próprios, o que melhora indexação e prévias de links nas duas línguas.
+Cada página é gerada como HTML estático no build e hidratada no navegador, sem framework adicional: um build SSR do Vite e um script (`scripts/prerender.mjs`). Assim cada endereço responde 200, com título, descrição, canonical e `hreflang` próprios, o que melhora indexação e prévias de links nas duas línguas.
+
+## 008 · Hospedagem no Cloudflare Workers com domínio próprio (16/12/2026)
+
+Pedido do usuário, que registrou o domínio `edukipper.dev` no Cloudflare. Substitui a decisão 005.
+
+- O Cloudflare Workers Builds gera e publica o site a cada push no `main`; o `wrangler.jsonc` serve `dist/` como assets estáticos.
+- O GitHub Pages foi desligado para não haver uma cópia do site em outro endereço competindo na indexação.
+- O GitHub Actions continua rodando as checagens em pushes e pull requests, mas não publica mais.

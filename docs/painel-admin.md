@@ -4,15 +4,15 @@ O conteúdo do site é editado pelo **Sveltia CMS**, um CMS baseado em Git e com
 
 ## Como usar
 
-1. Abra `https://eduardokipper.github.io/portfoly/admin/`.
+1. Abra `https://edukipper.dev/admin/`.
 2. Na primeira vez, crie um token no GitHub: Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token.
    - Repository access: _Only select repositories_ → `EduardoKipper/portfoly`.
    - Permissions → Repository permissions → **Contents: Read and write**.
 3. No painel, escolha **Sign In Using Access Token** e cole o token. O navegador guarda a sessão.
 4. Edite o conteúdo. Cada campo traduzível mostra as versões em português e inglês lado a lado.
-5. Ao salvar, o painel cria um commit no branch `main`. O GitHub Actions valida o conteúdo, gera o site e publica em cerca de um minuto.
+5. Ao salvar, o painel cria um commit no branch `main`. O Cloudflare valida o conteúdo, gera o site e publica em cerca de um minuto.
 
-Se a validação falhar (por exemplo, um campo obrigatório vazio), o deploy não acontece e o site continua na versão anterior. O erro aparece na aba Actions do repositório.
+Se a validação falhar (por exemplo, um campo obrigatório vazio), o deploy não acontece e o site continua na versão anterior. O erro aparece no build do Worker `portfoly`, no painel do Cloudflare, e na aba Actions do repositório.
 
 ## O que dá para editar
 

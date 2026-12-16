@@ -7,7 +7,7 @@
 5. **Painel admin** ✓: Sveltia CMS em `/admin` editando PT e EN.
 6. **Qualidade e publicação** ✓: testes de acessibilidade, metadados por idioma, sitemap e pré-renderização das rotas.
 
-Publicação contínua no GitHub Pages ✓: CI e deploy pelo GitHub Actions, adiantados antes da etapa 2.
+Publicação contínua ✓: CI pelo GitHub Actions; deploy em `https://edukipper.dev` pelo Cloudflare Workers (antes, GitHub Pages).
 
 ## Pendências que dependem de material
 
@@ -15,5 +15,4 @@ Publicação contínua no GitHub Pages ✓: CI e deploy pelo GitHub Actions, adi
 - PDF do currículo (enviar pelo painel em Textos gerais → Currículo); o botão "Baixar currículo" aparece quando houver arquivo.
 - Capturas de tela e links de repositório ou demonstração dos projetos, quando puderem ser publicados.
 - Imagem de compartilhamento (`og:image`, 1200 × 630 px).
-- Domínio próprio, se houver.
 - Confirmar que vínculo atual, disponibilidade e links de contato continuam válidos.
