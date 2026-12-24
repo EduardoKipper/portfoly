@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { getContent } from '../i18n/content'
 import { getRouteHead, sitePaths } from './routeHead'
 
 describe('metadados por rota', () => {
@@ -29,7 +30,8 @@ describe('metadados por rota', () => {
 
   it('lista todas as páginas para pré-renderizar', () => {
     const paths = sitePaths()
-    expect(paths).toHaveLength(22)
+    // Cinco páginas e um detalhe por projeto, nos dois idiomas.
+    expect(paths).toHaveLength(2 * (5 + getContent('pt').projects.items.length))
     expect(paths).toContain('/en/projects/formulario-notas-fiscais')
     expect(paths.every((path) => getRouteHead(path).found)).toBe(true)
   })

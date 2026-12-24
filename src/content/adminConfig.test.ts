@@ -45,7 +45,7 @@ function schemaPaths(schema: z.ZodType, prefix = ''): string[] {
     element?: z.ZodType
     innerType?: z.ZodType
   }
-  if (def.type === 'optional') return schemaPaths(def.innerType!, prefix)
+  if (def.type === 'optional' || def.type === 'nullable') return schemaPaths(def.innerType!, prefix)
   if (def.type === 'object') {
     return Object.entries(def.shape!).flatMap(([key, child]) => {
       const path = prefix ? `${prefix}.${key}` : key

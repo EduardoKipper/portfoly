@@ -46,7 +46,7 @@ export function projectPath(locale: Locale, slug: string): string {
 }
 
 /** Identificador de destino do conteúdo: uma página, a inicial ou uma seção dentro de uma página. */
-export type Anchor = 'inicio' | Page | 'competencias' | 'formacao'
+export type Anchor = 'inicio' | Page | 'competencias' | 'formacao' | 'alem'
 
 /** Página e âncora (opcional) onde cada destino vive. Competências e formação são seções de páginas. */
 const anchorTargets: Record<Anchor, { page: Page | null; hash?: string }> = {
@@ -56,6 +56,7 @@ const anchorTargets: Record<Anchor, { page: Page | null; hash?: string }> = {
   experiencia: { page: 'experiencia' },
   contato: { page: 'contato' },
   competencias: { page: 'sobre', hash: '#competencias' },
+  alem: { page: 'sobre', hash: '#alem' },
   formacao: { page: 'experiencia', hash: '#formacao' },
 }
 

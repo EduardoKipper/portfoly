@@ -1,0 +1,136 @@
+.projects {
+  --projects-padding: clamp(var(--space-5), 1.5rem + 2.5vw, var(--space-8));
+
+  isolation: isolate;
+  min-height: calc(100svh - var(--header-height) - var(--panel-inset));
+  margin-bottom: var(--panel-inset);
+  padding-block: var(--projects-padding);
+}
+
+/* O overflow: hidden do painel impediria a coluna fixa de acompanhar a rolagem. */
+.panel.projects {
+  overflow: clip;
+}
+
+.projects__layout {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.projects__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.projects__title {
+  font-size: var(--text-h2);
+}
+
+.projects__intro {
+  color: var(--text-muted);
+}
+
+.projects__list {
+  padding: 0;
+  list-style: none;
+}
+
+.projects__subtitle {
+  margin-top: var(--space-5);
+  margin-bottom: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-body);
+  font-stretch: var(--width-body);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0;
+}
+
+.projects .project-preview {
+  display: none;
+}
+
+/* Luz laranja suave, como um farol no escuro, na altura do projeto ativo. */
+.projects__light {
+  --light-size: clamp(30rem, 72vw, 68rem);
+
+  position: absolute;
+  top: calc(var(--light-size) / -2);
+  right: calc(var(--light-size) * -0.36);
+  z-index: -1;
+  width: var(--light-size);
+  height: var(--light-size);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--orange) 24%, transparent),
+    color-mix(in srgb, var(--orange) 13%, transparent) 42%,
+    color-mix(in srgb, var(--orange) 4%, transparent) 74%,
+    transparent
+  );
+  pointer-events: none;
+  transform: translateY(var(--light-y, 9rem));
+}
+
+/* Em janela baixa a prévia não caberia fixa ao lado: vale a lista de uma coluna, com resumos. */
+@media (max-width: 63.99rem), (max-height: 41.99rem) {
+  .projects__list li {
+    /* --rule guarda a cor da cena clara; aqui a linha usa a cor da cena atual. */
+    border-top: 1px solid var(--border-subtle);
+  }
+}
+
+@media (min-width: 64rem) and (min-height: 42rem) {
+  .projects__layout {
+    grid-template-columns: clamp(18rem, 28vw, 25rem) minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .projects__identity {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .projects .project-preview {
+    display: block;
+  }
+
+  .projects__index {
+    /* Compensa o respiro da primeira linha para alinhar o nome ao topo do título. */
+    margin-top: -1.125rem;
+  }
+
+  .projects__subtitle {
+    margin-top: var(--space-4);
+    margin-bottom: var(--space-1);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-strong);
+    text-align: right;
+  }
+
+  /* Com um nome em foco os outros recuam, ainda acima de 3:1 sobre o preto e sobre a luz. */
+  .projects__index:has(.project-row__link:is(:hover, :focus-visible))
+    .project-row[data-active='false']
+    .project-row__link {
+    color: color-mix(in srgb, var(--text-muted) 72%, var(--bg));
+  }
+}
+
+/* A coluna só fica fixa quando cabe inteira na altura da janela. */
+@media (min-width: 64rem) and (min-height: 42rem) {
+  .projects__identity {
+    position: sticky;
+    top: calc(var(--header-height) + var(--projects-padding));
+    align-self: start;
+    min-height: calc(
+      100svh - var(--header-height) - var(--panel-inset) - 2 * var(--projects-padding)
+    );
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .projects__light {
+    transition: transform 700ms var(--ease-out);
+  }
+}

@@ -1,0 +1,77 @@
+/* Painel alto, como uma tela de encerramento: título em cima, ficha de dados no pé. */
+.contact {
+  display: flex;
+  min-height: min(calc(100svh - var(--header-height) - var(--panel-inset)), 56rem);
+  padding-block: clamp(var(--space-6), 1.5rem + 5vw, var(--space-14)) var(--space-5);
+}
+
+.contact__inner {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact__title {
+  margin-left: -0.02em;
+  font-size: clamp(2.75rem, 1rem + 8.8vw, 8rem);
+  font-stretch: var(--width-display);
+  font-weight: var(--font-weight-display);
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.contact__text {
+  max-width: 44ch;
+  margin-top: var(--space-4);
+  color: var(--text-muted);
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin-block: var(--space-2) var(--space-6);
+}
+
+/* Fica no pé do painel mesmo quando sobra altura. */
+.contact__details {
+  display: grid;
+  gap: var(--space-1) var(--space-4);
+  margin-top: auto;
+  padding: var(--space-3) 0 0;
+  border-top: 1px solid var(--border-strong);
+  font-size: 1rem;
+  line-height: 1.45;
+  list-style: none;
+}
+
+.contact__details li {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 39.99rem) {
+  .contact__actions {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+@media (min-width: 40rem) {
+  .contact__details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .contact__details {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+  }
+}

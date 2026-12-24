@@ -11,6 +11,8 @@ const paths = [
   '/projetos',
   '/sobre',
   '/experiencia',
+  '/contato',
+  '/en/about',
   '/en/contact',
   '/projetos/sistema-interno-arquivos-comunicacao',
   '/en/projects/automacao-hotelbeds',

@@ -1,0 +1,314 @@
+/* Topo: título à esquerda e resultado em número de ficha técnica à direita */
+.project-hero {
+  padding-block: var(--space-3) clamp(var(--space-6), 2rem + 4vw, var(--space-10));
+}
+
+.project-hero__layout {
+  display: grid;
+  gap: var(--space-5) var(--space-8);
+}
+
+.project-hero__back {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.625rem;
+  min-height: var(--target-min);
+  color: var(--text-muted);
+}
+
+.project-hero__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.project-hero__summary {
+  color: var(--text-muted);
+}
+
+.project-hero__results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.project-hero__label {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-strong);
+}
+
+@media (min-width: 64rem) {
+  .project-hero__layout {
+    row-gap: clamp(var(--space-6), 10vh, var(--space-14));
+  }
+
+  .project-hero[data-results='true'] .project-hero__layout {
+    grid-template-columns: minmax(0, 3fr) minmax(20rem, 2fr);
+    align-items: end;
+  }
+
+  .project-hero[data-results='true'] .project-hero__back {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Corpo: ficha técnica fixa e texto */
+.project-page__content {
+  padding-block: var(--section-padding) var(--space-8);
+}
+
+.project-page__content > .project-cover {
+  margin-bottom: var(--space-8);
+}
+
+.project-page__body {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.project-spec__title {
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+}
+
+.project-spec__list {
+  margin-top: var(--space-3);
+  border-bottom: var(--rule);
+}
+
+.project-spec__list > div {
+  display: grid;
+  gap: var(--space-1) var(--space-2);
+  padding-block: var(--space-2);
+  border-top: var(--rule);
+}
+
+@media (min-width: 30rem) {
+  .project-spec__list > div {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+  }
+}
+
+/* Nomes longos quebram em vez de alargar a página. */
+.project-page .tag {
+  white-space: normal;
+}
+
+.project-spec dt {
+  color: var(--text-muted);
+}
+
+.project-spec dd {
+  font-weight: var(--font-weight-semibold);
+}
+
+.project-spec .tag {
+  font-weight: var(--font-weight-regular);
+}
+
+.project-spec__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.project-story {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(var(--space-5), 1.5rem + 2vw, var(--space-8));
+}
+
+.project-story > section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.project-story h2 {
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+}
+
+.project-story > section > p {
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+
+@media (min-width: 64rem) {
+  .project-page__body {
+    grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+    gap: clamp(var(--space-8), 8vw, 8rem);
+  }
+
+  .project-spec {
+    align-self: start;
+  }
+}
+
+/* A ficha só acompanha a rolagem quando cabe inteira na janela. */
+@media (min-width: 64rem) and (min-height: 48rem) {
+  .project-spec {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+  }
+}
+
+/* Processo: linha do tempo numerada */
+.process {
+  --step-column: 2.75rem;
+
+  margin-top: var(--space-2);
+  padding: 0;
+  list-style: none;
+  counter-reset: etapa;
+}
+
+.process__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-bottom: var(--space-6);
+  padding-left: calc(var(--step-column) + var(--space-3));
+  counter-increment: etapa;
+}
+
+.process__step:last-child {
+  padding-bottom: 0;
+}
+
+.process__step::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--step-column);
+  height: var(--step-column);
+  border-radius: var(--radius) var(--radius) 0.75rem var(--radius);
+  corner-shape: round round bevel round;
+  background: var(--text);
+  color: var(--bg);
+  content: counter(etapa);
+  font-stretch: var(--width-display);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Trilho entre um número e o próximo; a última etapa não tem continuação. */
+.process__step:not(:last-child)::after {
+  position: absolute;
+  top: calc(var(--step-column) + var(--space-1));
+  bottom: var(--space-1);
+  left: calc(var(--step-column) / 2);
+  width: 1px;
+  background: var(--border-strong);
+  content: '';
+}
+
+.process__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem var(--space-3);
+  max-width: var(--measure);
+  min-height: var(--step-column);
+  padding-top: 0.5rem;
+}
+
+.process__learned {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius) var(--radius) var(--notch) var(--radius);
+  corner-shape: round round bevel round;
+  background: var(--surface);
+}
+
+.process__learned strong {
+  display: block;
+  font-weight: var(--font-weight-semibold);
+}
+
+.process .tag {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+
+/* Convite de contato */
+.project-contact {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--section-padding);
+  padding-block: var(--space-6);
+  border-top: var(--rule-strong);
+}
+
+.project-contact__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.project-contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Próximo projeto: um link que ocupa a largura toda */
+.project-next {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-2);
+  padding-block: var(--space-6) 0;
+  border-top: var(--rule-strong);
+}
+
+.project-next__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-1);
+  color: var(--text);
+  font-size: clamp(2.25rem, 1rem + 5vw, 5.5rem);
+  font-stretch: var(--width-heading);
+  font-weight: var(--font-weight-light);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.project-next__link:hover {
+  color: var(--accent);
+}
+
+.project-next__arrow {
+  width: 0.6em;
+  height: 0.6em;
+  color: var(--accent);
+}
+
+@media (max-width: 47.99rem) {
+  .project-contact__actions .button {
+    flex: 1 1 100%;
+  }
+}
+
+@media (min-width: 64rem) {
+  .project-contact {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-next__arrow {
+    transition: transform 400ms var(--ease-out);
+  }
+
+  .project-next__link:hover .project-next__arrow {
+    transform: translateX(0.15em);
+  }
+}

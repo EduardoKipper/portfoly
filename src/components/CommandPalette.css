@@ -1,5 +1,20 @@
+/*
+ * Busca rápida: o único lugar que continua com cara de terminal (fundo preto, mono, destaque
+ * laranja cheio), porque é a parte de que o dono do site mais gosta.
+ */
 .palette {
-  width: min(40rem, calc(100vw - 2 * var(--gutter)));
+  /* Mesmos valores da cena escura, independentes da página por trás. */
+  --bg: #0b0b0d;
+  --text: #ffffff;
+  --text-muted: #a9a9b2;
+  --accent: #ff8a47;
+  --border-subtle: #2c2c32;
+  --border-strong: #5b5b64;
+  --rule: 1px solid var(--border-subtle);
+  --rule-strong: 1px solid var(--border-strong);
+  --focus-color: var(--accent);
+
+  width: min(42rem, calc(100vw - 2 * var(--gutter)));
   max-width: none;
   max-height: none;
   padding: 0;
@@ -7,11 +22,15 @@
   border: 0;
   background: transparent;
   color: var(--text);
+  color-scheme: dark;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-stretch: 87.5%;
   overflow: visible;
 }
 
 .palette::backdrop {
-  background: rgb(0 0 0 / 72%);
+  background: rgb(11 11 13 / 60%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -28,7 +47,10 @@
 
 .palette__panel {
   display: grid;
-  border: 1px solid var(--accent);
+  overflow: hidden;
+  border: 1px solid var(--orange);
+  border-radius: var(--radius) var(--radius) 1.25rem var(--radius);
+  corner-shape: round round bevel round;
   background: var(--bg);
 }
 
@@ -57,18 +79,18 @@
 
 .palette__input {
   width: 100%;
-  min-height: 3.5rem;
+  min-height: 3.75rem;
   padding: 0;
   border: 0;
   background: transparent;
-  font-size: var(--text-lead);
+  font-size: 1.0625rem;
 }
 
 .palette__input::placeholder {
   color: var(--text-muted);
 }
 
-/* O contorno Âmbar da própria caixa já mostra onde está o foco. */
+/* O contorno laranja da própria caixa já mostra onde está o foco. */
 .palette__input:focus-visible {
   outline: none;
 }
@@ -76,12 +98,13 @@
 .palette__key {
   padding: 0.0625rem var(--space-1);
   border: var(--rule-strong);
+  border-radius: var(--radius);
   color: var(--text-muted);
   font-size: var(--text-meta);
 }
 
 .palette__list {
-  max-height: min(24rem, 55vh);
+  max-height: min(26rem, 55vh);
   padding-block: var(--space-1);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -112,11 +135,11 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: var(--accent);
+  background: var(--orange);
 }
 
 .palette__option[aria-selected='true'] {
-  color: var(--on-accent);
+  color: var(--ink);
 }
 
 .palette__label,
@@ -135,7 +158,7 @@
 }
 
 .palette__option[aria-selected='true'] .palette__hint {
-  color: var(--on-accent);
+  color: var(--ink);
 }
 
 .palette__empty {

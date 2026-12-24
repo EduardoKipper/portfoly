@@ -1,19 +1,22 @@
 import type { SectionProps } from './SectionProps'
-import { FaDownload, FaEnvelope } from 'react-icons/fa6'
+import { FaEnvelope, FaFileArrowDown } from 'react-icons/fa6'
 import { LinkIcon, WhatsappIcon } from '../components/icons'
 import { iconProps } from '../lib/iconProps'
+import { resumeUrl } from '../lib/resumeUrl'
 import { useContent } from '../i18n/LocaleContext'
-import { assetUrl } from '../lib/assetUrl'
+import './Contact.css'
 
 export function Contact({ titleAs: Title = 'h2' }: SectionProps) {
   const { site, home } = useContent()
   const { contact } = home
 
   return (
-    <section id="contato" className="section contact" aria-labelledby="contato-titulo">
-      <div className="container stack-4">
-        <Title id="contato-titulo">{contact.title}</Title>
-        <p className="lead">{contact.text}</p>
+    <section id="contato" className="panel scene-dark contact" aria-labelledby="contato-titulo">
+      <div className="container contact__inner">
+        <Title id="contato-titulo" className="contact__title">
+          {contact.title}
+        </Title>
+        <p className="lead contact__text">{contact.text}</p>
         <div className="contact__actions">
           <a href={contact.whatsapp.url} className="button button--primary button--large">
             <WhatsappIcon />
@@ -23,22 +26,20 @@ export function Contact({ titleAs: Title = 'h2' }: SectionProps) {
             <FaEnvelope {...iconProps} />
             {contact.emailLabel}
           </a>
+          <a href={resumeUrl(site)} download className="button button--secondary button--large">
+            <FaFileArrowDown {...iconProps} />
+            {site.resume.label}
+          </a>
         </div>
-        <div className="contact__actions contact__actions--minor">
+        <div className="contact__links">
           {contact.links.map((link) => (
             <a key={link.url} href={link.url} className="button button--ghost">
               <LinkIcon url={link.url} />
               {link.label}
             </a>
           ))}
-          {site.resume.file && (
-            <a href={assetUrl(site.resume.file)} className="button button--ghost" download>
-              <FaDownload {...iconProps} />
-              {site.resume.label}
-            </a>
-          )}
         </div>
-        <ul className="contact__details meta">
+        <ul className="contact__details">
           <li>{contact.email}</li>
           <li>{contact.location}</li>
           <li>{contact.workModes}</li>

@@ -1,61 +1,30 @@
 .project-row {
   position: relative;
-  display: grid;
-  grid-template-areas:
-    'category'
-    'main'
-    'side'
-    'cta';
-  gap: var(--space-1) var(--space-4);
-  padding: var(--space-3) var(--space-2);
-  border-top: var(--rule);
-  transition:
-    background-color var(--duration-fast) var(--ease),
-    box-shadow var(--duration-fast) var(--ease);
-}
-
-/* Linha sob o ponteiro ou com foco: fundo de superfície e barra Âmbar à esquerda. */
-.project-row:hover,
-.project-row:focus-within {
-  background: var(--surface);
-  box-shadow: inset 2px 0 0 var(--accent);
-}
-
-.project-row__cover {
-  grid-area: cover;
-  margin-bottom: var(--space-1);
-}
-
-.project-row__category {
-  grid-area: category;
-  color: var(--text-muted);
-  font-size: var(--text-meta);
-}
-
-.project-row__main {
-  grid-area: main;
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
+  padding-block: var(--space-3);
 }
 
 .project-row__title {
-  font-size: var(--text-h3);
-}
-
-.project-row[data-compact='true'] .project-row__title {
-  font-size: 1.0625rem;
+  font-size: clamp(1.75rem, 1rem + 3vw, 3.75rem);
+  font-stretch: var(--width-heading);
+  font-weight: var(--font-weight-light);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
 }
 
 .project-row__link {
   color: var(--text);
+  transition: color var(--duration-base) var(--ease);
 }
 
-.project-row__link:hover {
-  color: var(--text);
+.project-row__link:hover,
+.project-row__link:active {
+  color: var(--accent);
 }
 
-/* O link do título cobre a linha inteira, mantendo um único destino acessível. */
+/* O link do nome cobre a linha inteira, mantendo um único destino acessível. */
 .project-row__link::after {
   position: absolute;
   inset: 0;
@@ -71,98 +40,115 @@
   outline-offset: -2px;
 }
 
-.project-row__side {
-  grid-area: side;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+.project-row__meta {
+  color: var(--text-muted);
+  font-size: var(--text-meta);
 }
 
-.project-row[data-compact='true'] .project-row__result {
-  font-size: 1.0625rem;
+.project-row__slash {
+  color: var(--accent);
+  white-space: pre;
 }
 
-.project-row__result {
-  color: var(--success);
-  font-size: var(--text-h3);
+.project-row__summary {
+  color: var(--text-muted);
+}
+
+@media (min-width: 64rem) and (min-height: 42rem) {
+  .project-row {
+    align-items: flex-end;
+    gap: 0.625rem;
+    padding-block: 1.125rem;
+    text-align: right;
+  }
+
+  .project-row[data-active='true'] .project-row__link {
+    color: var(--accent);
+  }
+
+  /* O resumo aparece na prévia; aqui continua só para leitores de tela. */
+  .project-row__summary {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* Resultado em número de ficha técnica. Quem usa define --result-size. */
+.project-result {
+  max-width: none;
+  line-height: 1;
+}
+
+.project-result--text {
+  font-size: var(--text-h2);
   font-stretch: var(--width-heading);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
   line-height: var(--leading-tight);
 }
 
-.project-row__cta {
-  grid-area: cta;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-  color: var(--accent);
-  font-size: var(--text-meta);
+.project-result__prefix {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--text-muted);
+  font-size: var(--text-lead);
+}
+
+.project-result__amount {
+  font-size: var(--result-size, var(--text-number));
+  font-stretch: var(--width-display);
+  font-weight: var(--font-weight-display);
+  letter-spacing: -0.05em;
+  line-height: 0.8;
+}
+
+.project-result__unit {
+  margin-left: 0.75rem;
+  color: var(--text-muted);
+  font-size: var(--text-lead);
   white-space: nowrap;
 }
 
-/* Com capa, ela vem primeiro. */
-.project-row[data-cover='true'] {
-  grid-template-areas:
-    'cover'
-    'category'
-    'main'
-    'side'
-    'cta';
+/* Prévia do projeto em foco (só em telas largas) */
+.project-preview {
+  --result-size: 5rem;
+
+  /* Altura reservada: a linha do topo não pula quando o projeto muda. */
+  min-height: 19rem;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-strong);
 }
 
-/* Tablet: categoria e "Ver detalhes" na primeira linha; título e tecnologias lado a lado. */
-@media (min-width: 48rem) {
-  .project-row {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
-    grid-template-areas:
-      'category cta'
-      'main side';
-    gap: var(--space-2) var(--space-4);
-  }
+.project-preview__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
 
-  .project-row[data-cover='true'] {
-    grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 16rem);
-    grid-template-areas:
-      'cover category cta'
-      'cover main side';
-  }
+.project-preview__category {
+  color: var(--accent);
+  font-weight: var(--font-weight-semibold);
+}
 
-  .project-row__cover {
-    margin-bottom: 0;
-  }
+.project-preview__icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) 1.25rem;
+  color: var(--text-muted);
+}
 
-  .project-row__cta {
-    justify-self: end;
+@media (prefers-reduced-motion: no-preference) {
+  .project-preview__content {
+    animation: project-preview-in 360ms var(--ease-out);
   }
 }
 
-/* Desktop largo: uma linha só, com a categoria como coluna própria. */
-@media (min-width: 75rem) {
-  .project-row {
-    grid-template-columns: 9.5rem minmax(0, 1fr) minmax(0, 19rem) 9rem;
-    grid-template-areas: 'category main side cta';
-    align-items: baseline;
-  }
-
-  .project-row[data-cover='true'] {
-    grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 17rem) 8rem;
-    grid-template-areas:
-      'cover category side cta'
-      'cover main side cta';
-    align-items: start;
-  }
-
-  .project-row__cta {
+@keyframes project-preview-in {
+  from {
     opacity: 0;
-    transform: translateX(-4px);
-    transition:
-      opacity var(--duration-fast) var(--ease),
-      transform var(--duration-fast) var(--ease);
-  }
-
-  .project-row:hover .project-row__cta,
-  .project-row:focus-within .project-row__cta {
-    opacity: 1;
-    transform: none;
+    transform: translateY(0.75rem);
   }
 }

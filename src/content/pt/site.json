@@ -11,6 +11,7 @@
   "skipToContent": "Pular para o conteúdo",
   "navigation": {
     "label": "Navegação principal",
+    "next": "A seguir",
     "items": [
       {
         "label": "Projetos",
@@ -49,10 +50,25 @@
     "switchLanguage": "Ver em inglês"
   },
   "resume": {
-    "label": "Baixar currículo"
+    "label": "Baixar currículo",
+    "fileName": "curriculo-eduardo-kipper.pdf",
+    "portfolioLabel": "Portfólio",
+    "sections": {
+      "summary": "Resumo profissional",
+      "objective": "Objetivo",
+      "results": "Principais resultados",
+      "experience": "Experiência profissional",
+      "projects": "Projetos",
+      "skills": "Habilidades",
+      "education": "Formação acadêmica",
+      "courses": "Cursos",
+      "languages": "Idiomas"
+    }
   },
   "project": {
     "backToProjects": "Voltar aos projetos",
+    "specTitle": "Ficha técnica",
+    "areaTitle": "Área",
     "contextTitle": "Contexto",
     "roleTitle": "Contribuição",
     "solutionTitle": "Solução",
@@ -64,8 +80,7 @@
     "linksTitle": "Links",
     "repository": "Repositório",
     "demo": "Demonstração",
-    "nextProject": "Próximo projeto",
-    "viewDetails": "Ver detalhes"
+    "nextProject": "Próximo projeto"
   },
   "footer": {
     "tagline": "Desenvolvimento conectado ao negócio.",

@@ -7,7 +7,13 @@ import { z } from 'zod'
  */
 
 const text = z.string().trim().min(1)
-const optionalText = text.optional()
+/**
+ * Campo opcional de texto: em branco, o painel grava "". Números e objetos viram null, por isso
+ * eles usam nullish().
+ */
+const orEmpty = <Schema extends z.ZodType>(schema: Schema) =>
+  z.union([schema, z.literal('')]).optional()
+const optionalText = orEmpty(text)
 const anchor = z.enum([
   'inicio',
   'projetos',
@@ -15,11 +21,11 @@ const anchor = z.enum([
   'experiencia',
   'competencias',
   'formacao',
+  'alem',
   'contato',
 ])
-const skillLevel = z.enum(['basic', 'intermediate', 'advanced'])
 const url = z.url()
-const optionalUrl = url.optional()
+const optionalUrl = orEmpty(url)
 const sitePath = z.string().regex(/^\/[^\s]*$/, 'caminho deve começar com /')
 
 const image = z.object({
@@ -41,6 +47,7 @@ export const siteSchema = z.object({
   skipToContent: text,
   navigation: z.object({
     label: text,
+    next: text,
     items: z.array(z.object({ label: text, anchor })).min(1),
   }),
   header: z.object({
@@ -60,9 +67,28 @@ export const siteSchema = z.object({
     actionsGroup: text,
     switchLanguage: text,
   }),
-  resume: z.object({ label: text, file: sitePath.optional() }),
+  /* O PDF é gerado no build a partir do conteúdo (src/resume). `file` é opcional e o substitui. */
+  resume: z.object({
+    label: text,
+    fileName: text.regex(/^[a-z0-9-]+\.pdf$/, 'nome em minúsculas terminado em .pdf'),
+    portfolioLabel: text,
+    sections: z.object({
+      summary: text,
+      objective: text,
+      results: text,
+      experience: text,
+      projects: text,
+      skills: text,
+      education: text,
+      courses: text,
+      languages: text,
+    }),
+    file: orEmpty(sitePath),
+  }),
   project: z.object({
     backToProjects: text,
+    specTitle: text,
+    areaTitle: text,
     contextTitle: text,
     roleTitle: text,
     solutionTitle: text,
@@ -75,7 +101,6 @@ export const siteSchema = z.object({
     repository: text,
     demo: text,
     nextProject: text,
-    viewDetails: text,
   }),
   footer: z.object({ tagline: optionalText, backToTop: text, socialLabel: text }),
   notFound: z.object({ title: text, backHome: text }),
@@ -92,17 +117,15 @@ export const homeSchema = z.object({
     primaryAction: action,
     terminal: z.object({
       prompt: text,
-      roleKey: text,
       locationKey: text,
-      summaryKey: text,
       stackKey: text,
     }),
-    photo: image.optional(),
+    photo: image.nullish(),
   }),
   highlights: z.object({
     title: text,
     items: z.array(
-      z.object({ value: text, label: text, context: text, projectSlug: text.optional() }),
+      z.object({ value: text, label: text, context: text, projectSlug: optionalText }),
     ),
   }),
   projects: z.object({ title: text, intro: text, moreTitle: text }),
@@ -115,7 +138,7 @@ export const homeSchema = z.object({
     workingApproach: z.array(text).min(1),
     languagesTitle: text,
     languages: z.array(text).min(1),
-    photo: image.optional(),
+    photo: image.nullish(),
   }),
   experience: z.object({
     title: text,
@@ -136,10 +159,9 @@ export const homeSchema = z.object({
   }),
   skills: z.object({
     title: text,
-    levelLabels: z.object({ basic: text, intermediate: text, advanced: text }),
-    groups: z.array(
-      z.object({ title: text, level: skillLevel.optional(), items: z.array(text).min(1) }),
-    ),
+    usedIn: text,
+    hint: text,
+    groups: z.array(z.object({ title: text, items: z.array(text).min(1) })),
   }),
   education: z.object({
     title: text,
@@ -158,6 +180,20 @@ export const homeSchema = z.object({
     initialCourses: z.number().int().positive(),
     showAllCourses: text,
     showFewerCourses: text,
+  }),
+  /* Interesses pessoais. O tópico escolhe o desenho de cada bloco. */
+  beyond: z.object({
+    title: text,
+    items: z
+      .array(
+        z.object({
+          topic: z.enum(['music', 'games', 'logic', 'racing']),
+          title: text,
+          text: text,
+        }),
+      )
+      .min(1),
+    piano: z.object({ label: text, hint: text }),
   }),
   contact: z.object({
     title: text,
@@ -180,7 +216,7 @@ export const projectSchema = z.object({
   summary: text,
   context: optionalText,
   role: text,
-  teamSize: z.number().int().positive().optional(),
+  teamSize: z.number().int().positive().nullish(),
   solution: text,
   technologies: z.array(text).min(1),
   result: text,
@@ -198,7 +234,7 @@ export const projectSchema = z.object({
       }),
     )
     .optional(),
-  cover: image.optional(),
+  cover: image.nullish(),
   repositoryUrl: optionalUrl,
   demoUrl: optionalUrl,
 })

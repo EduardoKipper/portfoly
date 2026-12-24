@@ -52,7 +52,16 @@ collections:
                       label: Seção,
                       widget: select,
                       options:
-                        [inicio, projetos, sobre, experiencia, competencias, formacao, contato],
+                        [
+                          inicio,
+                          projetos,
+                          sobre,
+                          experiencia,
+                          competencias,
+                          formacao,
+                          alem,
+                          contato,
+                        ],
                       i18n: duplicate,
                     }
               - name: terminal
@@ -61,9 +70,7 @@ collections:
                 i18n: true
                 fields:
                   - { name: prompt, label: Linha de comando, widget: string, i18n: true }
-                  - { name: roleKey, label: Rótulo da função, widget: string, i18n: true }
                   - { name: locationKey, label: Rótulo da localização, widget: string, i18n: true }
-                  - { name: summaryKey, label: Rótulo do resumo, widget: string, i18n: true }
                   - { name: stackKey, label: Rótulo das tecnologias, widget: string, i18n: true }
               - {
                   name: photo,
@@ -90,7 +97,7 @@ collections:
             widget: object
             i18n: true
             fields:
-              - { name: title, label: Título (leitores de tela), widget: string, i18n: true }
+              - { name: title, label: Título, widget: string, i18n: true }
               - name: items
                 label: Resultados
                 widget: list
@@ -191,29 +198,19 @@ collections:
             i18n: true
             fields:
               - { name: title, label: Título, widget: string, i18n: true }
-              - name: levelLabels
-                label: Nomes dos níveis
-                widget: object
-                i18n: true
-                fields:
-                  - { name: basic, label: Básico, widget: string, i18n: true }
-                  - { name: intermediate, label: Intermediário, widget: string, i18n: true }
-                  - { name: advanced, label: Avançado, widget: string, i18n: true }
+              - {
+                  name: usedIn,
+                  label: Rótulo dos projetos que usam o item,
+                  widget: string,
+                  i18n: true,
+                }
+              - { name: hint, label: Dica de uso do inventário, widget: string, i18n: true }
               - name: groups
                 label: Grupos
                 widget: list
                 i18n: true
                 fields:
-                  - { name: title, label: Nome do grupo, widget: string, i18n: true }
-                  - name: level
-                    label: Nível
-                    widget: select
-                    required: false
-                    options:
-                      - { label: Básico, value: basic }
-                      - { label: Intermediário, value: intermediate }
-                      - { label: Avançado, value: advanced }
-                    i18n: duplicate
+                  - { name: title, label: Categoria, widget: string, i18n: true }
                   - name: items
                     label: Itens
                     widget: list
@@ -267,6 +264,35 @@ collections:
                 i18n: duplicate
               - { name: showAllCourses, label: Botão ver todos, widget: string, i18n: true }
               - { name: showFewerCourses, label: Botão ver menos, widget: string, i18n: true }
+          - name: beyond
+            label: Fora do código
+            widget: object
+            i18n: true
+            fields:
+              - { name: title, label: Título, widget: string, i18n: true }
+              - name: items
+                label: Interesses
+                widget: list
+                i18n: true
+                fields:
+                  - name: topic
+                    label: Tema (escolhe o desenho)
+                    widget: select
+                    options:
+                      - { label: Música, value: music }
+                      - { label: Jogos, value: games }
+                      - { label: Lógica, value: logic }
+                      - { label: Corrida, value: racing }
+                    i18n: duplicate
+                  - { name: title, label: Título, widget: string, i18n: true }
+                  - { name: text, label: Texto, widget: text, i18n: true }
+              - name: piano
+                label: Piano
+                widget: object
+                i18n: true
+                fields:
+                  - { name: label, label: Nome (leitores de tela), widget: string, i18n: true }
+                  - { name: hint, label: Como tocar, widget: text, i18n: true }
           - name: contact
             label: Contato
             widget: object
@@ -439,6 +465,7 @@ collections:
             i18n: true
             fields:
               - { name: label, label: Nome do menu (leitores de tela), widget: string, i18n: true }
+              - { name: next, label: Rótulo da próxima página, widget: string, i18n: true }
               - name: items
                 label: Itens
                 widget: list
@@ -450,7 +477,16 @@ collections:
                       label: Seção,
                       widget: select,
                       options:
-                        [inicio, projetos, sobre, experiencia, competencias, formacao, contato],
+                        [
+                          inicio,
+                          projetos,
+                          sobre,
+                          experiencia,
+                          competencias,
+                          formacao,
+                          alem,
+                          contato,
+                        ],
                       i18n: duplicate,
                     }
           - name: header
@@ -487,13 +523,43 @@ collections:
             i18n: true
             fields:
               - { name: label, label: Texto do botão, widget: string, i18n: true }
-              - { name: file, label: Arquivo PDF, widget: file, required: false, i18n: true }
+              - {
+                  name: fileName,
+                  label: Nome do arquivo gerado,
+                  widget: string,
+                  pattern: ['^[a-z0-9-]+\.pdf$', 'Use minúsculas e hífens, terminando em .pdf'],
+                  i18n: true,
+                }
+              - { name: portfolioLabel, label: Rótulo do link do site, widget: string, i18n: true }
+              - name: sections
+                label: Títulos das seções do PDF
+                widget: object
+                i18n: true
+                fields:
+                  - { name: summary, label: Resumo, widget: string, i18n: true }
+                  - { name: objective, label: Objetivo, widget: string, i18n: true }
+                  - { name: results, label: Resultados, widget: string, i18n: true }
+                  - { name: experience, label: Experiência, widget: string, i18n: true }
+                  - { name: projects, label: Projetos, widget: string, i18n: true }
+                  - { name: skills, label: Habilidades, widget: string, i18n: true }
+                  - { name: education, label: Formação, widget: string, i18n: true }
+                  - { name: courses, label: Cursos, widget: string, i18n: true }
+                  - { name: languages, label: Idiomas, widget: string, i18n: true }
+              - {
+                  name: file,
+                  label: PDF próprio (opcional; substitui o gerado pelo site),
+                  widget: file,
+                  required: false,
+                  i18n: true,
+                }
           - name: project
             label: Rótulos do detalhe de projeto
             widget: object
             i18n: true
             fields:
               - { name: backToProjects, label: Voltar aos projetos, widget: string, i18n: true }
+              - { name: specTitle, label: Ficha técnica, widget: string, i18n: true }
+              - { name: areaTitle, label: Área, widget: string, i18n: true }
               - { name: contextTitle, label: Contexto, widget: string, i18n: true }
               - { name: roleTitle, label: Contribuição, widget: string, i18n: true }
               - { name: solutionTitle, label: Solução, widget: string, i18n: true }
@@ -511,7 +577,6 @@ collections:
               - { name: repository, label: Repositório, widget: string, i18n: true }
               - { name: demo, label: Demonstração, widget: string, i18n: true }
               - { name: nextProject, label: Próximo projeto, widget: string, i18n: true }
-              - { name: viewDetails, label: Ver detalhes, widget: string, i18n: true }
           - name: footer
             label: Rodapé
             widget: object

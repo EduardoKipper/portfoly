@@ -1,5 +1,28 @@
 import type { IconType } from 'react-icons'
-import { FaChartColumn, FaCode } from 'react-icons/fa6'
+import {
+  FaArrowRightArrowLeft,
+  FaBuilding,
+  FaChartColumn,
+  FaChartLine,
+  FaCircleCheck,
+  FaCloud,
+  FaCreditCard,
+  FaCubes,
+  FaDiagramProject,
+  FaDisplay,
+  FaFlaskVial,
+  FaGears,
+  FaMagnifyingGlassChart,
+  FaMobileScreen,
+  FaMoneyBillTransfer,
+  FaPlug,
+  FaScaleBalanced,
+  FaServer,
+  FaTableColumns,
+  FaUniversalAccess,
+  FaWaveSquare,
+  FaWpforms,
+} from 'react-icons/fa6'
 import {
   SiClickup,
   SiCss,
@@ -8,6 +31,7 @@ import {
   SiGit,
   SiHtml5,
   SiJavascript,
+  SiJsonwebtokens,
   SiNextdotjs,
   SiNodedotjs,
   SiNotion,
@@ -21,16 +45,15 @@ import {
   SiVuedotjs,
 } from 'react-icons/si'
 
-/** Ícone de cada tecnologia, pelo nome como aparece no conteúdo. Sem ícone, a tag fica só com texto. */
+/** Ícone de cada tecnologia ou conceito, pela chave de `techKey`. */
 const icons: Record<string, IconType> = {
-  'power bi': FaChartColumn,
+  // Marcas
   python: SiPython,
   react: SiReact,
   'react native': SiReact,
   typescript: SiTypescript,
   javascript: SiJavascript,
   'node.js': SiNodedotjs,
-  'apis rest': FaCode,
   git: SiGit,
   docker: SiDocker,
   postgresql: SiPostgresql,
@@ -40,12 +63,66 @@ const icons: Record<string, IconType> = {
   expo: SiExpo,
   html: SiHtml5,
   css: SiCss,
+  jwt: SiJsonwebtokens,
   obsidian: SiObsidian,
   notion: SiNotion,
   clickup: SiClickup,
   trello: SiTrello,
+  // Marcas sem logo na biblioteca: um símbolo do que elas fazem
+  'power bi': FaChartColumn,
+  cielo: FaCreditCard,
+  hunit: FaBuilding,
+  // Conceitos
+  'apis rest': FaPlug,
+  'testes unitários': FaFlaskVial,
+  microsserviços: FaCubes,
+  cloud: FaCloud,
+  observabilidade: FaWaveSquare,
+  flexbox: FaTableColumns,
+  'layouts responsivos': FaDisplay,
+  'mobile-first': FaMobileScreen,
+  formulários: FaWpforms,
+  seo: FaMagnifyingGlassChart,
+  acessibilidade: FaUniversalAccess,
+  'integração de dados': FaArrowRightArrowLeft,
+  'integração backend': FaServer,
+  'automação de processos': FaGears,
+  'automação financeira': FaMoneyBillTransfer,
+  'conciliação financeira': FaScaleBalanced,
+  'modelagem de dados': FaDiagramProject,
+  'indicadores financeiros': FaChartLine,
+  validação: FaCircleCheck,
 }
 
+/** Nomes em inglês e variações que são a mesma coisa que uma chave acima. */
+const aliases: Record<string, string> = {
+  'rest apis': 'apis rest',
+  'rest api': 'apis rest',
+  'api rest': 'apis rest',
+  'unit testing': 'testes unitários',
+  'unit tests': 'testes unitários',
+  microservices: 'microsserviços',
+  observability: 'observabilidade',
+  'responsive layouts': 'layouts responsivos',
+  forms: 'formulários',
+  accessibility: 'acessibilidade',
+  'data integration': 'integração de dados',
+  'backend integration': 'integração backend',
+  'process automation': 'automação de processos',
+  'financial automation': 'automação financeira',
+  'financial reconciliation': 'conciliação financeira',
+  'data modeling': 'modelagem de dados',
+  'financial indicators': 'indicadores financeiros',
+  validation: 'validação',
+}
+
+/** Chave de comparação de uma tecnologia: sem diferenciar maiúsculas nem o idioma do nome. */
+export function techKey(name: string): string {
+  const key = name.trim().toLowerCase()
+  return aliases[key] ?? key
+}
+
+/** Ícone pelo nome como aparece no conteúdo, em qualquer idioma. Sem ícone, fica só o texto. */
 export function techIcon(name: string): IconType | undefined {
-  return icons[name.trim().toLowerCase()]
+  return icons[techKey(name)]
 }

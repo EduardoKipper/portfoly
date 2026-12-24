@@ -16,11 +16,11 @@ Se a validação falhar (por exemplo, um campo obrigatório vazio), o deploy nã
 
 ## O que dá para editar
 
-| Coleção          | Arquivo                             | Conteúdo                                                                     |
-| ---------------- | ----------------------------------- | ---------------------------------------------------------------------------- |
-| Página principal | `src/content/{pt,en}/home.json`     | Apresentação, destaques, sobre, experiência, competências, formação, contato |
-| Projetos         | `src/content/{pt,en}/projects.json` | Catálogo de projetos e seus detalhes                                         |
-| Textos gerais    | `src/content/{pt,en}/site.json`     | Metadados, menu, rótulos, rodapé, currículo e página 404                     |
+| Coleção          | Arquivo                             | Conteúdo                                                                                          |
+| ---------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Página principal | `src/content/{pt,en}/home.json`     | Apresentação, destaques, sobre, experiência, competências, formação, interesses pessoais, contato |
+| Projetos         | `src/content/{pt,en}/projects.json` | Catálogo de projetos e seus detalhes                                                              |
+| Textos gerais    | `src/content/{pt,en}/site.json`     | Metadados, menu, rótulos, rodapé, currículo e página 404                                          |
 
 Imagens e o PDF do currículo enviados pelo painel vão para `public/images/`.
 

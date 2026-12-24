@@ -1,3 +1,4 @@
+import { NextPage } from '../components/NextPage'
 import { Hero } from '../sections/Hero'
 import { Highlights } from '../sections/Highlights'
 
@@ -6,6 +7,7 @@ export function HomePage() {
     <>
       <Hero />
       <Highlights />
+      <NextPage page="projetos" />
     </>
   )
 }

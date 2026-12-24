@@ -1,6 +1,12 @@
 .project-cover {
   width: 100%;
   aspect-ratio: 16 / 9;
-  border: var(--rule);
+  border-radius: var(--radius) var(--radius) var(--notch-large) var(--radius);
+  corner-shape: round round bevel round;
   object-fit: cover;
+}
+
+.project-cover[data-variant='thumb'] {
+  max-width: 16rem;
+  border-radius: var(--radius) var(--radius) var(--notch) var(--radius);
 }
