@@ -14,7 +14,8 @@ export function Footer() {
     <footer className="site-footer">
       <div className="container site-footer__inner">
         <div className="site-footer__status">
-          <p className="site-footer__name">
+          {/* O ano do HTML pré-renderizado pode ser anterior ao do navegador. */}
+          <p className="site-footer__name" suppressHydrationWarning>
             © {currentYear} {site.brand.name}
           </p>
           {site.footer.tagline && <p className="meta">{site.footer.tagline}</p>}
