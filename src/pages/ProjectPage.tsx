@@ -65,6 +65,37 @@ export function ProjectPage() {
               <h2 id="solucao">{labels.solutionTitle}</h2>
               <p>{project.solution}</p>
             </section>
+            {project.process && project.process.length > 0 && (
+              <section className="stack-2" aria-labelledby="processo">
+                <h2 id="processo">{labels.processTitle}</h2>
+                <ol className="process">
+                  {project.process.map((step) => (
+                    <li key={step.title} className="process__step">
+                      <h3 className="process__title">{step.title}</h3>
+                      {step.period && <p className="meta">{step.period}</p>}
+                      {step.description.split(/\n\s*\n/).map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                      {step.technologies && step.technologies.length > 0 && (
+                        <ul className="tag-list">
+                          {step.technologies.map((tech) => (
+                            <li key={tech} className="tag">
+                              {tech}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {step.learned && (
+                        <p className="process__learned">
+                          <strong>{labels.learnedTitle}: </strong>
+                          {step.learned}
+                        </p>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
           </div>
 
           <div className="stack-6 project-detail__aside">

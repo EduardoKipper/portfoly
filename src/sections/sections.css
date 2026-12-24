@@ -697,6 +697,41 @@
   list-style: none;
 }
 
+/* Linha do tempo do processo de um projeto */
+.process {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+  counter-reset: etapa;
+}
+
+.process__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-left: var(--space-4);
+  border-left: var(--rule);
+  counter-increment: etapa;
+}
+
+.process__step::before {
+  content: counter(etapa);
+  font-size: var(--text-small, 0.875rem);
+  font-weight: var(--font-weight-semibold);
+}
+
+.process__learned {
+  padding: var(--space-2) var(--space-3);
+  border-left: var(--rule);
+}
+
+.process__title {
+  font-size: var(--text-body, 1rem);
+}
+
 /* Detalhe de projeto */
 .project-detail {
   display: flex;

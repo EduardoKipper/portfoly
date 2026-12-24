@@ -31,6 +31,7 @@ const locale = useLocale() // 'pt' | 'en'
 
 - `featured: true` coloca o projeto entre os destaques com capa; os demais aparecem em "Outros projetos".
 - `results` lista métricas (valor e rótulo); `result` é a frase de resultado sempre exibida no detalhe.
+- `process` (opcional) é o passo a passo de como o projeto foi feito, em ordem (etapa + o que aconteceu); aparece como "Processo e evolução" no detalhe. Cada etapa aceita `period`, `description` (parágrafos separados por linha em branco), `technologies` e `learned`; só `title` e `description` são obrigatórios. Sem etapas, a seção some.
 - A capa (`cover`) aparece só no detalhe do projeto; a lista da página principal é feita de linhas, sem imagens.
 
 ## Adicionando um texto

@@ -68,6 +68,8 @@ export const siteSchema = z.object({
     solutionTitle: text,
     technologiesTitle: text,
     resultsTitle: text,
+    processTitle: text,
+    learnedTitle: text,
     teamSize: text.regex(/\{count\}/, 'precisa conter {count}'),
     linksTitle: text,
     repository: text,
@@ -183,6 +185,19 @@ export const projectSchema = z.object({
   technologies: z.array(text).min(1),
   result: text,
   results: z.array(z.object({ value: text, label: text })),
+  /* Passo a passo de como o projeto foi feito, na ordem em que aconteceu. */
+  process: z
+    .array(
+      z.object({
+        title: text,
+        period: optionalText,
+        /* Parágrafos separados por linha em branco. */
+        description: text,
+        technologies: z.array(text).optional(),
+        learned: optionalText,
+      }),
+    )
+    .optional(),
   cover: image.optional(),
   repositoryUrl: optionalUrl,
   demoUrl: optionalUrl,

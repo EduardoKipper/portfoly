@@ -347,6 +347,34 @@ collections:
                 fields:
                   - { name: value, label: Valor, widget: string, i18n: true }
                   - { name: label, label: Descrição, widget: string, i18n: true }
+              - name: process
+                label: Processo (passo a passo, em ordem)
+                widget: list
+                required: false
+                i18n: true
+                summary: '{{fields.title}}'
+                fields:
+                  - { name: title, label: Etapa, widget: string, i18n: true }
+                  - { name: period, label: Período, widget: string, required: false, i18n: true }
+                  - {
+                      name: description,
+                      label: Como foi feito (separe parágrafos com linha em branco),
+                      widget: text,
+                      i18n: true,
+                    }
+                  - name: technologies
+                    label: Tecnologias desta etapa
+                    widget: list
+                    required: false
+                    i18n: true
+                    field: { name: item, label: Tecnologia, widget: string }
+                  - {
+                      name: learned,
+                      label: O que mudou ou aprendi,
+                      widget: text,
+                      required: false,
+                      i18n: true,
+                    }
               - {
                   name: cover,
                   label: Capa,
@@ -471,6 +499,8 @@ collections:
               - { name: solutionTitle, label: Solução, widget: string, i18n: true }
               - { name: technologiesTitle, label: Tecnologias, widget: string, i18n: true }
               - { name: resultsTitle, label: Resultados, widget: string, i18n: true }
+              - { name: processTitle, label: Processo e evolução, widget: string, i18n: true }
+              - { name: learnedTitle, label: Título de aprendizados, widget: string, i18n: true }
               - {
                   name: teamSize,
                   label: 'Tamanho da equipe (use {count})',
