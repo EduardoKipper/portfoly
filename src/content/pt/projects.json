@@ -1,6 +1,54 @@
 {
   "items": [
     {
+      "slug": "hunit-control",
+      "title": "HUNIT Control",
+      "category": "Full Stack e Desktop",
+      "featured": true,
+      "summary": "Sistema que mostra quais reservas pagas com cartão virtual ainda não foram cobradas e guarda a prova de cada cobrança.",
+      "context": "O cartão virtual tem prazo para ser cobrado, e o que passa do prazo pode virar prejuízo. O Hunit não tem API, e a conferência era feita à mão, reserva por reserva, entre e-mails e planilhas.",
+      "role": "Desenvolvimento do sistema de ponta a ponta: servidor, API, banco de dados e aplicativo desktop, com especificação escrita antes do código e telas desenhadas pela UX no Figma.",
+      "solution": "O servidor lê no Hunit as reservas de cada hotel e classifica a situação de cobrança de cada uma. No aplicativo desktop, o Financeiro envia as pendências ao Comercial por uma planilha integrada e confirma o que foi cobrado, com responsável, data e comprovante. O acesso ao Hunit é só de leitura: o sistema nunca cobra nem altera nada por lá.",
+      "technologies": [
+        "TypeScript",
+        "Node.js",
+        "React",
+        "Electron",
+        "Fastify",
+        "Playwright",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "result": "R$ 400 mil já recuperados em cobranças de cartão virtual.",
+      "results": [
+        {
+          "value": "R$ 400 mil",
+          "label": "Recuperados em cobranças"
+        }
+      ],
+      "process": [
+        {
+          "title": "Leitura das reservas",
+          "description": "O caminho de navegação no Hunit foi mapeado, e o servidor passou a ler e classificar as reservas de cada hotel.",
+          "technologies": ["Node.js", "Fastify", "Playwright", "PostgreSQL"]
+        },
+        {
+          "title": "Aplicativo para as equipes",
+          "description": "O que só dava para usar chamando a API virou um aplicativo desktop para o Financeiro e a Controladoria, com busca de reservas, andamento das consultas e comprovantes em cada reserva.",
+          "technologies": ["Electron", "React", "TypeScript"]
+        },
+        {
+          "title": "Cobrança junto com o Comercial",
+          "description": "Os pedidos de cobrança saíram do e-mail: o sistema confere cada reserva antes do envio, escreve a planilha do Comercial e lê de volta o que foi cobrado.",
+          "technologies": ["Google Sheets"]
+        },
+        {
+          "title": "Relatórios e novo visual",
+          "description": "As telas receberam o design da UX, e os relatórios passaram a mostrar quanto está em aberto e quanto já foi recuperado, por período e por hotel."
+        }
+      ]
+    },
+    {
       "slug": "sistema-interno-arquivos-comunicacao",
       "title": "Sistema interno de arquivos e comunicação",
       "category": "Full Stack e Mobile",

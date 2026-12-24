@@ -26,6 +26,12 @@
     "title": "Featured results",
     "items": [
       {
+        "value": "R$ 400 thousand",
+        "label": "Recovered in virtual card payments",
+        "context": "HUNIT Control",
+        "projectSlug": "hunit-control"
+      },
+      {
         "value": "16 h/week",
         "label": "Team time saved",
         "context": "Hotelbeds automation",

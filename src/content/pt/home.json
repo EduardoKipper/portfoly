@@ -26,6 +26,12 @@
     "title": "Resultados em destaque",
     "items": [
       {
+        "value": "R$ 400 mil",
+        "label": "Recuperados em cobranças",
+        "context": "HUNIT Control",
+        "projectSlug": "hunit-control"
+      },
+      {
         "value": "16 h/semana",
         "label": "Economia de tempo da equipe",
         "context": "Automação Hotelbeds",

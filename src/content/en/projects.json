@@ -1,6 +1,54 @@
 {
   "items": [
     {
+      "slug": "hunit-control",
+      "title": "HUNIT Control",
+      "category": "Full Stack and Desktop",
+      "featured": true,
+      "summary": "System that shows which bookings paid by virtual card still need to be charged and keeps the proof of every charge.",
+      "context": "Virtual cards have a charging deadline, and whatever goes past it can turn into a loss. Hunit has no API, and checks were done by hand, booking by booking, across emails and spreadsheets.",
+      "role": "End-to-end development of the system: server, API, database and desktop app, with specifications written before the code and screens designed by UX in Figma.",
+      "solution": "The server reads each hotel's bookings from Hunit and classifies the charge status of each one. In the desktop app, the finance team sends pending bookings to the sales team through an integrated spreadsheet and confirms what was charged, with the person responsible, the date and the receipt. Access to Hunit is read-only: the system never charges or changes anything there.",
+      "technologies": [
+        "TypeScript",
+        "Node.js",
+        "React",
+        "Electron",
+        "Fastify",
+        "Playwright",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "result": "R$ 400,000 already recovered in virtual card charges.",
+      "results": [
+        {
+          "value": "R$ 400 thousand",
+          "label": "Recovered in virtual card payments"
+        }
+      ],
+      "process": [
+        {
+          "title": "Reading the bookings",
+          "description": "The navigation path in Hunit was mapped, and the server started reading and classifying each hotel's bookings.",
+          "technologies": ["Node.js", "Fastify", "Playwright", "PostgreSQL"]
+        },
+        {
+          "title": "An app for the teams",
+          "description": "What could only be used by calling the API became a desktop app for the finance and controllership teams, with booking search, progress of each run and receipts attached to each booking.",
+          "technologies": ["Electron", "React", "TypeScript"]
+        },
+        {
+          "title": "Charging together with the sales team",
+          "description": "Charge requests moved out of email: the system checks each booking before sending it, writes the sales team's spreadsheet and reads back what was charged.",
+          "technologies": ["Google Sheets"]
+        },
+        {
+          "title": "Reports and a new look",
+          "description": "The screens received the UX design, and the reports started showing how much is still open and how much has been recovered, by period and by hotel."
+        }
+      ]
+    },
+    {
       "slug": "sistema-interno-arquivos-comunicacao",
       "title": "Internal file and communication system",
       "category": "Full Stack and Mobile",
