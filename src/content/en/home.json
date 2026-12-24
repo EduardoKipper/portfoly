@@ -12,9 +12,7 @@
     },
     "terminal": {
       "prompt": "eduardo@floripa:~$ whoami",
-      "roleKey": "role",
       "locationKey": "location",
-      "summaryKey": "summary",
       "stackKey": "stack"
     },
     "photo": {
@@ -27,6 +25,12 @@
   "highlights": {
     "title": "Featured results",
     "items": [
+      {
+        "value": "R$ 400 thousand",
+        "label": "Recovered in virtual card payments",
+        "context": "HUNIT Control",
+        "projectSlug": "hunit-control"
+      },
       {
         "value": "16 h/week",
         "label": "Team time saved",
@@ -89,42 +93,28 @@
   },
   "skills": {
     "title": "Tools and knowledge.",
-    "levelLabels": {
-      "basic": "Basic",
-      "intermediate": "Intermediate",
-      "advanced": "Advanced"
-    },
+    "usedIn": "Used in",
+    "hint": "Pick an item to see the projects linked to it, if any. The arrow keys work too.",
     "groups": [
       {
-        "title": "Data",
-        "level": "advanced",
-        "items": ["Power BI"]
+        "title": "Front-end",
+        "items": ["React", "Next.js", "Vue/Vuetify", "TypeScript", "JavaScript"]
       },
       {
-        "title": "Development",
-        "level": "intermediate",
-        "items": [
-          "Python",
-          "React",
-          "TypeScript",
-          "JavaScript",
-          "Node.js",
-          "REST APIs",
-          "Unit testing",
-          "Git",
-          "Microservices",
-          "Cloud",
-          "Observability"
-        ]
-      },
-      {
-        "title": "Currently learning",
-        "level": "basic",
-        "items": ["PostgreSQL", "Redis", "Docker", "Vue/Vuetify", "Next.js"]
+        "title": "Back-end",
+        "items": ["Python", "Node.js", "REST APIs", "Microservices"]
       },
       {
         "title": "Mobile",
-        "items": ["React Native", "Expo", "TypeScript", "JavaScript"]
+        "items": ["React Native", "Expo"]
+      },
+      {
+        "title": "Data",
+        "items": ["Power BI", "PostgreSQL", "Redis"]
+      },
+      {
+        "title": "Infrastructure and quality",
+        "items": ["Docker", "Cloud", "Observability", "Unit testing", "Git"]
       },
       {
         "title": "Web foundations",
@@ -205,6 +195,35 @@
     "initialCourses": 3,
     "showAllCourses": "Show all courses",
     "showFewerCourses": "Show fewer courses"
+  },
+  "beyond": {
+    "title": "Away from the code.",
+    "items": [
+      {
+        "topic": "music",
+        "title": "Music",
+        "text": "I am a musician, and I really enjoy the piano."
+      },
+      {
+        "topic": "games",
+        "title": "Games",
+        "text": "My favorite hobby. I play a lot of RPGs and city builders; my favorites are Skyrim, GTA 6, Cities: Skylines and Manor Lords."
+      },
+      {
+        "topic": "logic",
+        "title": "Logic",
+        "text": "I like factory games, where the challenge is building a production line until it runs on its own."
+      },
+      {
+        "topic": "racing",
+        "title": "Racing",
+        "text": "I like WEC and Formula 1, mostly for the technology in the cars."
+      }
+    ],
+    "piano": {
+      "label": "Piano",
+      "hint": "Click or tap a piano key to start. Then you can also use your computer keyboard: A to K for the white ones, W, E, T, Y and U for the black ones."
+    }
   },
   "contact": {
     "title": "Let's talk?",

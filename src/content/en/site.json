@@ -11,6 +11,7 @@
   "skipToContent": "Skip to content",
   "navigation": {
     "label": "Main navigation",
+    "next": "Up next",
     "items": [
       {
         "label": "Projects",
@@ -49,21 +50,37 @@
     "switchLanguage": "View in Portuguese"
   },
   "resume": {
-    "label": "Download résumé"
+    "label": "Download résumé",
+    "fileName": "resume-eduardo-kipper.pdf",
+    "portfolioLabel": "Portfolio",
+    "sections": {
+      "summary": "Professional summary",
+      "objective": "Objective",
+      "results": "Key results",
+      "experience": "Professional experience",
+      "projects": "Projects",
+      "skills": "Skills",
+      "education": "Education",
+      "courses": "Courses (in Portuguese)",
+      "languages": "Languages"
+    }
   },
   "project": {
     "backToProjects": "Back to projects",
+    "specTitle": "Spec sheet",
+    "areaTitle": "Area",
     "contextTitle": "Context",
     "roleTitle": "Contribution",
     "solutionTitle": "Solution",
     "technologiesTitle": "Technologies",
     "resultsTitle": "Results",
+    "processTitle": "Process and progression",
+    "learnedTitle": "What changed or what I learned",
     "teamSize": "Team of {count} people",
     "linksTitle": "Links",
     "repository": "Repository",
     "demo": "Live demo",
-    "nextProject": "Next project",
-    "viewDetails": "View details"
+    "nextProject": "Next project"
   },
   "footer": {
     "tagline": "Development connected to the business.",

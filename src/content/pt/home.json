@@ -12,9 +12,7 @@
     },
     "terminal": {
       "prompt": "eduardo@floripa:~$ whoami",
-      "roleKey": "cargo",
       "locationKey": "local",
-      "summaryKey": "resumo",
       "stackKey": "stack"
     },
     "photo": {
@@ -27,6 +25,12 @@
   "highlights": {
     "title": "Resultados em destaque",
     "items": [
+      {
+        "value": "R$ 400 mil",
+        "label": "Recuperados em cobranças",
+        "context": "HUNIT Control",
+        "projectSlug": "hunit-control"
+      },
       {
         "value": "16 h/semana",
         "label": "Economia de tempo da equipe",
@@ -89,42 +93,28 @@
   },
   "skills": {
     "title": "Ferramentas e conhecimentos.",
-    "levelLabels": {
-      "basic": "Básico",
-      "intermediate": "Intermediário",
-      "advanced": "Avançado"
-    },
+    "usedIn": "Usado em",
+    "hint": "Escolha um item para ver os projetos ligados a ele, quando houver. As setas do teclado também funcionam.",
     "groups": [
       {
-        "title": "Dados",
-        "level": "advanced",
-        "items": ["Power BI"]
+        "title": "Front-end",
+        "items": ["React", "Next.js", "Vue/Vuetify", "TypeScript", "JavaScript"]
       },
       {
-        "title": "Desenvolvimento",
-        "level": "intermediate",
-        "items": [
-          "Python",
-          "React",
-          "TypeScript",
-          "JavaScript",
-          "Node.js",
-          "APIs REST",
-          "Testes unitários",
-          "Git",
-          "Microsserviços",
-          "Cloud",
-          "Observabilidade"
-        ]
-      },
-      {
-        "title": "Em desenvolvimento",
-        "level": "basic",
-        "items": ["PostgreSQL", "Redis", "Docker", "Vue/Vuetify", "Next.js"]
+        "title": "Back-end",
+        "items": ["Python", "Node.js", "APIs REST", "Microsserviços"]
       },
       {
         "title": "Mobile",
-        "items": ["React Native", "Expo", "TypeScript", "JavaScript"]
+        "items": ["React Native", "Expo"]
+      },
+      {
+        "title": "Dados",
+        "items": ["Power BI", "PostgreSQL", "Redis"]
+      },
+      {
+        "title": "Infraestrutura e qualidade",
+        "items": ["Docker", "Cloud", "Observabilidade", "Testes unitários", "Git"]
       },
       {
         "title": "Fundamentos web",
@@ -205,6 +195,35 @@
     "initialCourses": 3,
     "showAllCourses": "Ver todos os cursos",
     "showFewerCourses": "Mostrar menos cursos"
+  },
+  "beyond": {
+    "title": "Fora do código.",
+    "items": [
+      {
+        "topic": "music",
+        "title": "Música",
+        "text": "Sou músico e gosto muito de piano."
+      },
+      {
+        "topic": "games",
+        "title": "Jogos",
+        "text": "Meu hobby favorito. Jogo bastante RPG e construção de cidades; meus preferidos são Skyrim, GTA 6, Cities: Skylines e Manor Lords."
+      },
+      {
+        "topic": "logic",
+        "title": "Lógica",
+        "text": "Gosto de jogos de fábrica, em que o desafio é montar uma linha de produção até ela funcionar sozinha."
+      },
+      {
+        "topic": "racing",
+        "title": "Corrida",
+        "text": "Gosto de WEC e Fórmula 1, principalmente pela tecnologia dos carros."
+      }
+    ],
+    "piano": {
+      "label": "Piano",
+      "hint": "Toque em uma tecla do piano para começar. Depois, use também o teclado do computador: A até K nas brancas, W, E, T, Y e U nas pretas."
+    }
   },
   "contact": {
     "title": "Vamos conversar?",

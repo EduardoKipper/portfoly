@@ -1,7 +1,7 @@
 import type { HomeContent } from '../content/schema'
 import type { LocaleContent } from '../i18n/content'
 import { alternatePath, anchorTarget, projectPath, type Locale } from '../i18n/locales'
-import { assetUrl } from '../lib/assetUrl'
+import { resumeUrl } from '../lib/resumeUrl'
 
 type Anchor = HomeContent['hero']['primaryAction']['anchor']
 
@@ -33,6 +33,7 @@ function sectionTitles(home: HomeContent): Partial<Record<Anchor, string>> {
     experiencia: home.experience.title,
     competencias: home.skills.title,
     formacao: home.education.title,
+    alem: home.beyond.title,
     contato: home.contact.title,
   }
 }
@@ -43,6 +44,7 @@ const sectionOrder: Anchor[] = [
   'experiencia',
   'competencias',
   'formacao',
+  'alem',
   'contato',
 ]
 
@@ -91,6 +93,15 @@ export function buildCommands(locale: Locale, content: LocaleContent, pathname: 
   const alternate = alternatePath(pathname, target)
   const actions: Command[] = [
     {
+      id: 'curriculo',
+      kind: 'resume',
+      label: site.resume.label,
+      group: palette.actionsGroup,
+      hint: site.resume.fileName,
+      keywords: 'pdf cv curriculo resume',
+      action: { type: 'open', href: resumeUrl(site), download: true },
+    },
+    {
       id: 'idioma',
       kind: 'language',
       label: palette.switchLanguage,
@@ -126,18 +137,6 @@ export function buildCommands(locale: Locale, content: LocaleContent, pathname: 
       action: { type: 'open', href: link.url },
     })),
   ]
-
-  if (site.resume.file) {
-    actions.push({
-      id: 'curriculo',
-      kind: 'resume',
-      label: site.resume.label,
-      group: palette.actionsGroup,
-      hint: site.resume.file,
-      keywords: 'pdf cv',
-      action: { type: 'open', href: assetUrl(site.resume.file), download: true },
-    })
-  }
 
   return [...sections, ...projectCommands, ...actions]
 }

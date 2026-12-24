@@ -197,6 +197,8 @@ function PaletteContent({ onClose }: { onClose: () => void }) {
             })}
           </div>
         ))}
+      </div>
+      <div role="status">
         {results.length === 0 && <p className="palette__empty">{palette.noResults}</p>}
       </div>
 

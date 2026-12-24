@@ -13,7 +13,7 @@
   min-height: var(--target-min);
   padding: calc((var(--target-min) - var(--flag-h)) / 2) 7px;
   border: 0;
-  border-radius: var(--radius-button);
+  border-radius: var(--radius);
   background: transparent;
   cursor: pointer;
   touch-action: pan-y;
@@ -48,7 +48,7 @@
   filter: none;
 }
 
-/* Seletor: anel âmbar que envolve a bandeira ativa. */
+/* Seletor: anel que envolve a bandeira ativa. */
 .language-switch__thumb {
   position: absolute;
   top: 50%;
@@ -56,7 +56,7 @@
   width: calc(var(--flag-w) + 2 * var(--switch-pad));
   height: calc(var(--flag-h) + 2 * var(--switch-pad));
   margin-top: calc((var(--flag-h) + 2 * var(--switch-pad)) / -2);
-  border: 2px solid var(--accent);
+  border: 2px solid var(--text);
   border-radius: 0;
   transition: transform var(--duration-base) var(--ease);
   pointer-events: none;

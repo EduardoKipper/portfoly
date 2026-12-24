@@ -44,7 +44,7 @@ Pedido do usuário, que registrou o domínio `edukipper.dev` no Cloudflare. Subs
 - O GitHub Pages foi desligado para não haver uma cópia do site em outro endereço competindo na indexação.
 - O GitHub Actions continua rodando as checagens em pushes e pull requests, mas não publica mais.
 
-## 009 · Visual de terminal com Martian Mono e Motion (16/12/2026)
+## 009 · Visual de terminal com Martian Mono e Motion (16/12/2026) · visual substituído pela 012
 
 Pedido do usuário, que achou o visual anterior genérico e quis uma página com mais movimento. Escolheu a direção "terminal / brutalista", a troca de fonte e a biblioteca Motion. Detalhes em [identidade visual](identidade-visual.md).
 
@@ -73,3 +73,22 @@ Pedido do usuário: em vez de uma única página com rolagem, cada seção princ
 - Cada página tem título, descrição, `h1`, alternativa de idioma e entrada no sitemap próprios (24 páginas pré-renderizadas). O menu marca a página aberta no lugar da seção em leitura; o rastreio de rolagem (`useActiveSection`) foi removido.
 - Competências e formação continuam seções com âncora (`#competencias` em `/sobre`, `#formacao` em `/experiencia`); os textos do conteúdo não mudaram.
 - Links antigos com âncora (`/#projetos`) deixam de levar à seção; como o site ainda não estava em uso com esses endereços, não há redirecionamento.
+
+## 012 · Identidade Preto Piano, para recrutadores (24/12/2026)
+
+Pedido do usuário: um visual mais profissional e com a cara dele, fugindo de só preto e laranja, com preto, laranja e **branco**. Substitui o visual da decisão 009; Motion, busca rápida e nome digitado continuam.
+
+- Público definido: recrutadores. Cargo, resumo, currículo e projetos aparecem na primeira tela sem esperar animação.
+- Referências escolhidas por ele e o que veio de cada uma: iuricode e Roxanne Cook (página clara, respiro, uma cor de destaque), JGB Pedro (foto como capa), Ken Jimmy (seção fixa que se monta com a rolagem), Rhuan Bello (habilidades como grade de ícones) e p5aholic (lista grande de projetos com identidade fixa ao lado). São referências de estrutura; nenhum desenho, texto ou código foi copiado.
+- Gostos dele e onde aparecem: piano (nome da identidade, piano tocável, cursos em piano roll), jogos de fábrica e de cidade (linha de produção isométrica), RPG (inventário de habilidades), carros e corrida (ficha técnica com números grandes, preto laqueado). Todas as ilustrações são originais; jogos só são citados em texto.
+- **Mona Sans** entra como fonte principal, porque uma monoespaçada no site inteiro cansava a leitura. A Martian Mono fica na busca, nas teclas e no `whoami`.
+- O nome digitado e apagado e a busca Ctrl K foram mantidos a pedido dele.
+- Habilidades só por categoria, no site e no currículo, sem nível de domínio.
+
+## 013 · Currículo em PDF gerado no build (24/12/2026)
+
+Pedido do usuário: baixar no site um currículo visual, gerado com as informações do próprio site e legível por leitores automáticos (ATS). Detalhes em [currículo](curriculo.md).
+
+- Gerado no build, em português e inglês, e não no navegador: o arquivo tem endereço próprio, abre na hora, não pesa no site e nunca fica desatualizado, porque toda edição de conteúdo já dispara um build.
+- Um PDF próprio enviado pelo painel (`site.resume.file`) continua possível e substitui o gerado.
+- `pdfkit` porque gera PDF marcado (títulos, parágrafos e listas identificados), com texto real e fontes embutidas. `pdfjs-dist` entra só nos testes, que leem o PDF como um leitor de currículo leria.

@@ -5,6 +5,7 @@ import { CommandPalette } from '../components/CommandPalette'
 import { Footer } from '../components/Footer'
 import { Header } from '../components/Header'
 import { DocumentHead } from './DocumentHead'
+import type { LayoutContext } from './layoutContext'
 import { getContent } from '../i18n/content'
 import { LocaleContext } from '../i18n/LocaleContext'
 import { htmlLang, type Locale } from '../i18n/locales'
@@ -46,7 +47,7 @@ export function LocaleLayout({ locale }: LocaleLayoutProps) {
           </a>
           <Header onOpenPalette={openPalette} />
           <main id="conteudo" tabIndex={-1}>
-            <Outlet />
+            <Outlet context={{ openPalette } satisfies LayoutContext} />
           </main>
           <Footer />
           <CommandPalette open={paletteOpen} onClose={closePalette} />

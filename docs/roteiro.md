@@ -9,9 +9,10 @@
 
 Publicação contínua ✓: CI pelo GitHub Actions; deploy em `https://edukipper.dev` pelo Cloudflare Workers (antes, GitHub Pages).
 
+7. **Identidade Preto Piano e currículo** ✓: visual novo para recrutadores, currículo em PDF gerado do conteúdo, inventário de habilidades e piano.
+
 ## Pendências que dependem de material
 
 - Fotos da apresentação e do "Sobre", otimizadas em WebP/AVIF (enviar pelo painel, em `photo`).
-- PDF do currículo (enviar pelo painel em Textos gerais → Currículo); o botão "Baixar currículo" aparece quando houver arquivo.
 - Capturas de tela e links de repositório ou demonstração dos projetos, quando puderem ser publicados.
 - Confirmar que vínculo atual, disponibilidade e links de contato continuam válidos.

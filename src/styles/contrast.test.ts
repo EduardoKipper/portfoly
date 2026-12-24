@@ -3,9 +3,30 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 const tokensCss = readFileSync(new URL('./tokens.css', import.meta.url), 'utf8')
+const paletteCss = readFileSync(
+  new URL('../components/CommandPalette.css', import.meta.url),
+  'utf8',
+)
 
-function token(name: string): string {
-  const match = tokensCss.match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})`))
+/** Conteúdo do primeiro bloco com o seletor informado. */
+function block(css: string, selector: string): string {
+  const start = css.indexOf(`\n${selector} {`)
+  if (start < 0) throw new Error(`Bloco ${selector} não encontrado`)
+  return css.slice(start, css.indexOf('\n}', start))
+}
+
+const root = block(tokensCss, ':root')
+
+/** Cada cena com seus tokens; o que a cena não redefine vem de :root, como na cascata. */
+const scenes = {
+  clara: root,
+  escura: block(tokensCss, '.scene-dark'),
+  busca: block(`\n${paletteCss}`, '.palette'),
+}
+
+function token(name: string, scene: keyof typeof scenes = 'clara'): string {
+  const pattern = new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})`)
+  const match = scenes[scene].match(pattern) ?? root.match(pattern)
   if (!match) throw new Error(`Token --${name} não encontrado`)
   return match[1]
 }
@@ -21,38 +42,47 @@ function contrast(a: string, b: string): number {
   return (light + 0.05) / (dark + 0.05)
 }
 
-// Pares usados para texto na interface (portfolio-spec.md, seção 2.1, e contraste-paleta.txt).
+// Pares usados para texto na interface, em cada cena.
 const textPairs: [foreground: string, background: string][] = [
   ['text', 'bg'],
   ['text-muted', 'bg'],
   ['accent', 'bg'],
-  ['success', 'bg'],
-  ['rose', 'bg'],
   ['text', 'surface'],
   ['text-muted', 'surface'],
   ['accent', 'surface'],
-  ['success', 'surface'],
-  ['rose', 'surface'],
   ['text', 'surface-raised'],
-  ['bg', 'accent'],
-  ['bg', 'accent-hover'],
-  ['bg', 'success'],
-  ['bg', 'rose'],
 ]
 
 describe('contraste da paleta', () => {
-  it.each(textPairs)('%s sobre %s atinge 4,5:1', (foreground, background) => {
-    expect(contrast(token(foreground), token(background))).toBeGreaterThanOrEqual(4.5)
-  })
-
-  it('usa Âmbar no foco com pelo menos 3:1 sobre os fundos', () => {
-    expect(tokensCss).toMatch(/--focus-color:\s*var\(--accent\)/)
-    for (const background of ['bg', 'surface']) {
-      expect(contrast(token('accent'), token(background))).toBeGreaterThanOrEqual(3)
+  it.each(textPairs)('%s sobre %s atinge 4,5:1 nas duas cenas', (foreground, background) => {
+    for (const scene of ['clara', 'escura'] as const) {
+      const ratio = contrast(token(foreground, scene), token(background, scene))
+      expect(ratio, `cena ${scene}`).toBeGreaterThanOrEqual(4.5)
     }
   })
 
-  it('reprova Marfim sobre Âmbar, como indicado na especificação', () => {
-    expect(contrast(token('text'), token('accent'))).toBeLessThan(4.5)
+  it('mantém a busca rápida legível sobre o fundo preto', () => {
+    for (const foreground of ['text', 'text-muted', 'accent']) {
+      expect(contrast(token(foreground, 'busca'), token('bg', 'busca'))).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
+  it('usa texto preto sobre os preenchimentos laranja', () => {
+    expect(contrast(token('ink'), token('orange'))).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(token('ink'), token('orange-hover'))).toBeGreaterThanOrEqual(4.5)
+  })
+
+  it('usa o acento no foco com pelo menos 3:1 sobre os fundos', () => {
+    expect(tokensCss).toMatch(/--focus-color:\s*var\(--accent\)/)
+    for (const scene of ['clara', 'escura'] as const) {
+      for (const background of ['bg', 'surface']) {
+        const ratio = contrast(token('accent', scene), token(background, scene))
+        expect(ratio, `cena ${scene}`).toBeGreaterThanOrEqual(3)
+      }
+    }
+  })
+
+  it('reprova o laranja vivo como texto sobre branco: ali vale o laranja escuro', () => {
+    expect(contrast(token('orange'), token('paper'))).toBeLessThan(4.5)
   })
 })

@@ -1,86 +1,76 @@
-# Identidade visual: Noite Âmbar
+# Identidade visual: Preto Piano
 
-A base da identidade é a seção 2 de `portfolio-spec.md`. Desde a decisão 009 ela tem uma leitura de terminal: fundo preto, uma família monoespaçada, cantos retos, linhas de 1 px no lugar de cards e uma grade visível. No código, tudo vira tokens CSS.
+Preto piano é o instrumento e também o acabamento laqueado dos carros de luxo. O site junta os dois: página branca, blocos em preto laqueado e o laranja como sinal, uma luz acesa ou uma tecla pressionada. Substitui a Noite Âmbar (ver decisão 012 em [decisões](decisoes.md)).
 
 ## Arquivos
 
 ```
 src/styles/
-  index.css           Ponto de entrada: fonte, tokens, base e componentes
-  tokens.css          Variáveis CSS: cores, tipografia, espaço, forma, foco e movimento
+  index.css           Ponto de entrada: fontes, tokens, base e componentes
+  tokens.css          Variáveis CSS das duas cenas: cores, tipografia, espaço, forma, foco e movimento
   base.css            Estilos dos elementos HTML (body, títulos, links, foco)
-  components.css      Padrões compartilhados: .container, .section, .button, .card, .tag, .cursor
-  contrast.test.ts    Verifica o contraste dos pares de cor usados em texto
+  components.css      Padrões compartilhados: .container, .section, .panel, .button, .tag, .key
+  contrast.test.ts    Verifica o contraste dos pares de cor usados em texto, nas duas cenas
+src/sections/sections.css   Layout compartilhado: pilhas, texto de abertura e listas
 ```
 
-Estilos específicos de um componente ficam em um arquivo `.css` ao lado dele e usam somente tokens, nunca valores de cor soltos.
+O estilo de cada componente fica num `.css` ao lado dele e usa somente tokens, nunca cores soltas (as exceções são as faces da linha de produção, a paleta própria da busca rápida e as transparências do cabeçalho e da capa). O `index.css` é importado antes de tudo em `main.tsx`, para o estilo do componente valer sobre o global.
 
 ## Cores
 
-| Token              | Cor             | HEX       | Uso                                  |
-| ------------------ | --------------- | --------- | ------------------------------------ |
-| `--bg`             | Noite           | `#000000` | Fundo principal e texto sobre acento |
-| `--surface`        | Ardósia         | `#150E07` | Rodapé e linha em destaque           |
-| `--surface-raised` | Ardósia elevada | `#21160B` | Item ativo do menu                   |
-| `--text-muted`     | Névoa           | `#A8957F` | Legendas, datas e texto secundário   |
-| `--text`           | Marfim          | `#F4E9DA` | Títulos e texto principal            |
-| `--accent`         | Âmbar           | `#FF8A1F` | CTA principal, links e assinatura    |
-| `--success`        | Verde fósforo   | `#50FA7B` | Resultados (saída bem-sucedida)      |
-| `--rose`           | Rosa seco       | `#D18B9F` | Detalhes editoriais                  |
+| Token              | Cena clara | Cena escura | Uso                                          |
+| ------------------ | ---------- | ----------- | -------------------------------------------- |
+| `--bg`             | `#FFFFFF`  | `#0B0B0D`   | Fundo                                        |
+| `--surface`        | `#F3F3F4`  | `#17171A`   | Bloco discreto                               |
+| `--surface-raised` | `#E7E7EA`  | `#26262B`   | Item ativo                                   |
+| `--text`           | `#0B0B0D`  | `#FFFFFF`   | Títulos e texto                              |
+| `--text-muted`     | `#5B5B64`  | `#A9A9B2`   | Metadados e texto secundário                 |
+| `--accent`         | `#B54200`  | `#FF8A47`   | Laranja legível: links, foco e textos curtos |
+
+Valores fixos nas duas cenas: `--ink` `#0B0B0D`, `--paper` `#FFFFFF` e `--orange` `#FF6B1A`.
 
 Regras:
 
-- Texto Marfim ou Névoa sobre Noite ou Ardósia. Nunca Marfim sobre Âmbar, Verde fósforo ou Rosa seco.
-- Botão principal: fundo Âmbar com texto Noite (`--on-accent`). No hover o fundo clareia para `--accent-hover`; pressionado desloca 1 px.
-- Links não usam sublinhado (pedido do usuário em 02/10/2026). São identificados pela cor Âmbar e pelo contexto (menu, botões, setas); no hover passam para Marfim.
-- Um acento dominante por bloco.
-- Novos pares de cor para texto entram na lista de `contrast.test.ts`, que exige 4,5:1.
+- **Cenas.** `.scene-dark` só troca os valores dos tokens; os componentes de dentro se adaptam. `.panel` desenha o bloco laqueado (reflexo leve no topo e canto inferior direito chanfrado).
+- **Laranja vivo é luz.** `--orange` só em preenchimentos, sempre com texto `--ink` por cima. Como texto sobre branco ele não tem contraste: ali vale `--accent`.
+- No máximo um botão laranja por bloco. A segunda ação é `.button--solid` ou `.button--secondary`.
+- Links não usam sublinhado (pedido do usuário em 02/10/2026).
+- Novos pares de cor para texto entram em `contrast.test.ts`, que exige 4,5:1 nas duas cenas.
 
 ## Tipografia
 
-- Fonte Martian Mono variável, empacotada com o site (`@fontsource-variable/martian-mono`), sem requisição a serviços externos. Fallback: as monoespaçadas do sistema.
-- O eixo de largura dá a hierarquia: texto corrido estreito (`--width-body`, 87,5 %), títulos no normal (`--width-heading`) e o nome no topo largo (`--width-display`, 112,5 %, peso 780).
-- Números tabulares em todo o site, para datas e resultados alinharem.
-- Tamanhos fluidos com `clamp()`: H1 de 36 a 64 px, H2 de 26 a 40 px, corpo de 15 a 17 px (a mono ocupa mais espaço por letra), metadados com no mínimo 14 px.
-- Parágrafos limitados a 64 caracteres (`--measure`).
+- **Mona Sans** variável (`@fontsource-variable/mona-sans`), empacotada com o site. O eixo de largura dá a hierarquia: texto em 100 %, títulos em 112 %, nome e números em 125 %.
+- Números de resultado seguem o desenho de uma ficha técnica de carro: número enorme (`--text-number`) e unidade pequena ao lado.
+- Listas grandes (projetos, próxima página) usam peso leve.
+- **Martian Mono** ficou só no que é teclado ou terminal: a busca Ctrl K, as teclas de atalho e o `whoami` da capa.
+- Texto com no mínimo 14 px e parágrafos limitados a 62 caracteres (`--measure`).
 
-## Espaço e layout
+## Forma, foco e movimento
 
-- Escala em múltiplos de 8 px (`--space-1` = 8 px até `--space-14` = 112 px).
-- Conteúdo com largura máxima de 1200 px dentro de `.container`, com margens laterais de 20 a 48 px (`--gutter`).
-- Seções com 48 a 112 px de espaço vertical (`.section`).
-- Cantos retos em tudo (`--radius-card` e `--radius-button` valem 0). Blocos se separam por linhas de 1 px (`--rule`), não por sombras.
-- Em telas a partir de 1024 px, o conteúdo corre entre duas linhas verticais (a borda do `main`), deixando a grade visível.
-- Projetos, cursos, formação e resultados são listas em linhas; competências formam uma grade de células encostadas, com o nível em um medidor de três quadradinhos Âmbar (`skills.groups[].level`: basic, intermediate ou advanced; os nomes ficam em `skills.levelLabels`).
+- Cantos quase retos, com um chanfro no canto inferior direito dos blocos e botões (`corner-shape: bevel`). Navegadores sem suporte mostram o canto arredondado.
+- Foco visível em todo elemento interativo: contorno de 2 px em `--accent`.
 - Área de toque mínima de 44 px.
+- Todo movimento fica dentro de `prefers-reduced-motion: no-preference`. Sem movimento ou sem JavaScript, o conteúdo inteiro aparece.
 
-## Foco e movimento
+## Elementos de cada página
 
-- Foco visível em todo elemento interativo: contorno Âmbar de 2 px com afastamento de 3 px. A especificação sugeria Rosa seco; o usuário pediu Âmbar em 02/10/2026. O teste de contraste garante pelo menos 3:1 sobre os fundos.
-- Transições de 150 a 220 ms. Com `prefers-reduced-motion: reduce`, as durações vão a zero e a rolagem suave é desligada.
-- Abertura da página (`sections.css`, `Hero.tsx`): a linha de comando aparece digitada, o retrato desce com uma linha de varredura, o nome é digitado com um erro proposital no sobrenome, apagado e corrigido (`typingScript.ts`); ao fim, o resto entra em sequência. Roda uma vez por visita, só depois da hidratação e só com movimento permitido. O HTML pré-renderizado e os leitores de tela recebem o nome completo.
-- Movimentos com Motion, sempre em resposta ao visitante: bloco do menu que desliza até a página aberta e destaque da busca rápida.
-- Na lista de projetos, a linha sob o ponteiro ou com foco ganha fundo de superfície e uma barra Âmbar à esquerda, com transição curta de cor.
-- O menu completo aparece a partir de 1024 px; abaixo disso vira o menu recolhido. O retrato fica ao lado do texto também só a partir de 1024 px.
-- Barra de progresso de leitura sob o cabeçalho, feita com animação ligada à rolagem do CSS. Decorativa; navegadores sem suporte não a mostram.
-
-## Elementos visuais
-
-- **Resultados** (`Highlights.tsx`): números grandes em Verde fósforo com contador ao entrar na tela e um medidor de células (uma por hora economizada ou por pessoa). O tipo do medidor vem do texto do valor ("h", "pessoas", "people").
-- **Capas de projeto** (`ProjectCover.tsx`): a imagem enviada pelo painel em `project.cover`. Sem imagem, o projeto aparece só com texto; na lista, a capa vira uma miniatura à esquerda da linha. Os diagramas gerados da Fase 2 foram removidos (16/12/2026).
-- **Ícones de tecnologia** (`lib/techIcons.ts`): nome da tecnologia → ícone; sem entrada, a tag fica só com texto.
-- **Linhas do tempo** (`.timeline`) em Experiência e Formação, passos numerados (`.steps`) em "Como trabalho" e barra de carga horária nos cursos.
-- **Entrada ao rolar**: seções sobem e aparecem com animação ligada à rolagem do CSS (`view()`), sem JavaScript; some com movimento reduzido ou sem suporte.
-- **Imagem de compartilhamento**: `public/og-image.png` (1200 × 630), referenciada em `og:image` e `twitter:image` pelo pré-render quando `SITE_URL` está definido.
-
-## Retrato
-
-A foto do topo (`home.hero.photo`) aparece em fósforo Âmbar: monocromática sobre o acento, com linhas de varredura, e recupera as cores no hover. O arquivo é uma cópia otimizada em WebP (`public/images/hero-eduardo-kipper.webp`, cerca de 40 kB).
+- **Capa** (`Hero.tsx`): a foto ocupa o painel e o nome é digitado com um erro proposital, apagado e corrigido (`typingScript.ts`), uma vez por visita. Só o nome espera: cargo, resumo e botões aparecem de imediato, porque o recrutador precisa deles primeiro. O campo “Para onde você quer ir?” abre a busca rápida.
+- **Linha de produção** (`Highlights.tsx`, `ProductionLine.tsx`, `isometric.ts`): os resultados em destaque viram estações de uma fábrica isométrica desenhada em código. Pessoas viram consoles; os outros resultados alternam entre máquina e pilha. A quantidade de luzes, consoles ou placas é o próprio número do resultado, até 25 peças. O desenho vai de trás para a frente, por trechos: cada máquina e depois o que sai dela, para a próxima máquina cobrir os blocos que entram. A rolagem define `--s` (posição na linha) e `--cam` (câmera) e o CSS monta as peças; a seção fica fixa na tela enquanto isso, sem sequestrar a rolagem.
+- **Projetos** (`Projects.tsx`): identidade fixa de um lado e os nomes grandes do outro, com prévia do projeto em foco.
+- **Detalhe de projeto** (`ProjectPage.tsx`): resultado como número de ficha técnica, coluna fixa com os dados e, ao lado, o texto e o processo.
+- **Habilidades** (`Skills.tsx`): inventário de ícones navegável pelas setas; o painel mostra em que projetos cada item foi usado, calculado a partir de `project.technologies`. O ícone de cada nome vem de `lib/techIcons.ts`; um nome novo, ainda sem ícone próprio, usa o genérico.
+- **Fora do código** (`Beyond.tsx`, `Piano.tsx`): interesses pessoais e um piano que toca de verdade (WebAudio), por clique, toque ou teclado. O som só começa por ação do visitante.
+- **Cursos** (`Education.tsx`): cada curso é uma nota num piano roll; a largura é a carga horária e a posição é a soma das anteriores.
+- **Próxima página** (`NextPage.tsx`): convite no fim de cada página, na ordem do menu.
 
 ## Busca rápida
 
-`src/components/CommandPalette.tsx`: abre com Ctrl K (⌘K no Mac) ou pelo botão "Buscar" do cabeçalho. Lista seções, projetos, troca de idioma, e-mail e links de contato, e filtra por nome, grupo e destino (digitar `/en` ou `/projetos` funciona). Usa o `<dialog>` nativo com combobox e listbox acessíveis. Os textos ficam em `site.palette`.
+`src/components/CommandPalette.tsx`: abre com Ctrl K (⌘K no Mac), pelo botão do cabeçalho ou pela capa. Lista páginas, projetos, currículo, troca de idioma, e-mail e links, e filtra por nome, grupo e destino (digitar `/en` ou `/projetos` funciona). Usa o `<dialog>` nativo com combobox e listbox acessíveis. É a parte preferida do dono do site, por isso manteve a cara de terminal. Os textos ficam em `site.palette`.
 
 ## Seletor de idioma
 
-`src/components/LanguageSwitch.tsx`: um switch (`role="switch"`) com as bandeiras do Brasil e dos EUA. Desligado é português e ligado é inglês. Troca com clique, toque, teclado (Espaço ou Enter) ou arrastando o anel Âmbar até a outra bandeira, e mantém a página e a seção atuais. As bandeiras são SVG decorativos (`Flags.tsx`); o nome acessível vem do conteúdo (`site.header.englishVersion`).
+`src/components/LanguageSwitch.tsx`: um switch (`role="switch"`) com as bandeiras do Brasil e dos EUA. Desligado é português e ligado é inglês. Troca com clique, toque, teclado (Espaço ou Enter) ou arrastando o anel até a outra bandeira, e mantém a página e a seção atuais.
+
+## Imagem de compartilhamento
+
+`public/og-image.png` (1200 × 630), referenciada em `og:image` e `twitter:image` pelo pré-render quando `SITE_URL` está definido.

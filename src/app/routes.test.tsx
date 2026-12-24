@@ -1,6 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
+import { getContent } from '../i18n/content'
 import { renderRoute } from '../test/renderRoute'
 
 const h1 = () => screen.getByRole('heading', { level: 1 })
@@ -94,13 +95,14 @@ describe('página principal', () => {
 })
 
 describe('páginas', () => {
-  it('lista os seis projetos com link para o detalhe', () => {
+  it('lista todos os projetos com link para o detalhe', () => {
+    const { items } = getContent('pt').projects
     renderRoute('/projetos')
     expect(h1()).toHaveTextContent('Soluções que fazem parte da operação.')
     const section = screen.getByRole('region', { name: 'Soluções que fazem parte da operação.' })
     const links = within(section).getAllByRole('link')
-    expect(links).toHaveLength(6)
-    expect(links[0]).toHaveAttribute('href', '/projetos/sistema-interno-arquivos-comunicacao')
+    expect(links).toHaveLength(items.length)
+    expect(links[0]).toHaveAttribute('href', `/projetos/${items[0].slug}`)
   })
 
   it('reúne Sobre e Competências na página Sobre', () => {
@@ -191,9 +193,22 @@ describe('páginas', () => {
     )
   })
 
-  it('omite o botão de currículo enquanto não houver arquivo', () => {
-    renderRoute('/contato')
-    expect(screen.queryByRole('link', { name: 'Baixar currículo' })).not.toBeInTheDocument()
+  it.each([
+    ['/', 'Baixar currículo', '/curriculo-eduardo-kipper.pdf'],
+    ['/contato', 'Baixar currículo', '/curriculo-eduardo-kipper.pdf'],
+    ['/en', 'Download résumé', '/resume-eduardo-kipper.pdf'],
+    ['/en/contact', 'Download résumé', '/resume-eduardo-kipper.pdf'],
+  ])('oferece em %s o currículo no idioma da página', (path, name, href) => {
+    renderRoute(path)
+    const link = screen.getByRole('link', { name })
+    expect(link).toHaveAttribute('href', href)
+    expect(link).toHaveAttribute('download')
+  })
+
+  it('convida para a próxima página, na ordem do menu', () => {
+    renderRoute('/projetos')
+    const next = screen.getByRole('navigation', { name: 'A seguir' })
+    expect(within(next).getByRole('link')).toHaveAttribute('href', '/sobre')
   })
 })
 
@@ -223,6 +238,22 @@ describe('busca rápida', () => {
 
     await user.keyboard('{Enter}')
     expect(router.state.location.pathname).toBe('/en/projects/automacao-caixa')
+  })
+
+  it('abre pela capa e encontra o currículo e as seções da página Sobre', async () => {
+    const user = userEvent.setup()
+    const { router } = renderRoute('/')
+    await user.click(screen.getByRole('button', { name: /Para onde você quer ir/ }))
+
+    const input = screen.getByRole('combobox')
+    await user.type(input, 'curriculo')
+    expect(screen.getByRole('option', { name: /Baixar currículo/ })).toBeInTheDocument()
+
+    await user.clear(input)
+    await user.type(input, 'fora do codigo')
+    await user.keyboard('{Enter}')
+    expect(router.state.location.pathname).toBe('/sobre')
+    expect(router.state.location.hash).toBe('#alem')
   })
 
   it('avisa quando nada é encontrado', async () => {

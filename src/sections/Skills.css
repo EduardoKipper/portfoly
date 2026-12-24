@@ -1,0 +1,311 @@
+/* Habilidades como inventário: grade de espaços à esquerda, detalhe do item à direita. */
+
+/* Coluna flex no celular: a barra de detalhe pode grudar no rodapé ao longo da seção inteira. */
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.skills__groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.skill-group {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.skill-group__title {
+  font-size: 1.125rem;
+}
+
+.skill-group__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr));
+  gap: var(--space-1);
+}
+
+/* Espaço do inventário */
+.skill-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+  min-height: 6.5rem;
+  padding: 0.5rem 0.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius) var(--radius) 0.875rem var(--radius);
+  corner-shape: round round bevel round;
+  background: var(--surface);
+  color: var(--text);
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition:
+    transform var(--duration-fast) var(--ease),
+    background-color var(--duration-fast) var(--ease),
+    border-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+
+.skill-slot__name {
+  font-size: var(--text-meta);
+  /* Um pouco mais estreita: as palavras longas cabem inteiras no espaço. */
+  font-stretch: 88%;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.skill-slot:focus-visible {
+  border-color: var(--text);
+  transform: translateY(-2px);
+}
+
+/* Só com ponteiro: no toque o hover ficaria preso no último espaço tocado. */
+@media (hover: hover) {
+  .skill-slot:hover {
+    border-color: var(--text);
+    transform: translateY(-2px);
+  }
+}
+
+.skill-slot[aria-selected='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.skill-slot__icon {
+  transition: color var(--duration-fast) var(--ease);
+}
+
+.skill-slot[aria-selected='true'] .skill-slot__icon {
+  color: var(--orange);
+}
+
+/* Em alto contraste os fundos somem; a borda grossa marca o item escolhido. */
+@media (forced-colors: active) {
+  .skill-slot[aria-selected='true'] {
+    border: 3px solid Highlight;
+  }
+}
+
+/* Painel de detalhe: barra compacta no celular. */
+.skill-detail.panel {
+  position: sticky;
+  bottom: var(--space-1);
+  z-index: 1;
+  margin-inline: 0;
+  padding: 0.75rem var(--space-2) 0.75rem 0.75rem;
+  border-radius: var(--radius) var(--radius) var(--notch) var(--radius);
+}
+
+.skill-detail__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  column-gap: var(--space-2);
+  /* Altura fixa para dois títulos de linha: a barra não pula ao trocar de item. */
+  min-height: 4.5rem;
+}
+
+.skill-detail__frame {
+  display: grid;
+  grid-row: 1 / span 2;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: var(--radius) var(--radius) 0.75rem var(--radius);
+  corner-shape: round round bevel round;
+  background: var(--surface-raised);
+}
+
+.skill-detail__icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--orange);
+}
+
+.skill-detail__name {
+  font-size: 1.125rem;
+  font-stretch: var(--width-heading);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.skill-detail__projects {
+  padding: 0;
+  list-style: none;
+}
+
+.skill-detail__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  color: var(--text);
+  font-size: var(--text-meta);
+  line-height: 1.3;
+}
+
+.skill-detail__link .icon {
+  color: var(--accent);
+  transition: transform var(--duration-fast) var(--ease);
+}
+
+.skill-detail__link:hover {
+  color: var(--accent);
+}
+
+.skill-detail__link:hover .icon {
+  transform: translateX(3px);
+}
+
+@media (max-width: 63.99rem) {
+  .skill-slot {
+    /* O foco por teclado não para atrás da barra. */
+    scroll-margin-bottom: 8rem;
+  }
+
+  .skill-detail__group,
+  .skill-detail__used-title,
+  .skill-detail__hint,
+  .skill-detail__projects li:not(:first-child) {
+    display: none;
+  }
+
+  /* Item sem projetos: o nome fica centralizado na altura da moldura. */
+  .skill-detail__heading:last-child {
+    grid-row: 1 / span 2;
+  }
+}
+
+@media (min-width: 64rem) {
+  .skills {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  .skill-group__grid {
+    grid-template-columns: repeat(auto-fill, 6.5rem);
+  }
+
+  .skill-detail.panel {
+    top: calc(var(--header-height) + var(--space-3));
+    bottom: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-height: 34rem;
+    padding: var(--space-3);
+    border-radius: var(--radius) var(--radius) var(--notch-large) var(--radius);
+  }
+
+  .skill-detail__item {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    row-gap: var(--space-3);
+    min-height: 0;
+  }
+
+  .skill-detail__frame {
+    grid-row: auto;
+    width: 100%;
+    height: 11rem;
+    border-radius: var(--radius) var(--radius) var(--notch) var(--radius);
+  }
+
+  .skill-detail__icon {
+    width: 6.5rem;
+    height: 6.5rem;
+  }
+
+  .skill-detail__name {
+    font-size: 1.875rem;
+    letter-spacing: -0.025em;
+  }
+
+  .skill-detail__group {
+    margin-top: 0.625rem;
+    color: var(--text-muted);
+    font-size: var(--text-meta);
+  }
+
+  .skill-detail__used-title {
+    margin-bottom: 0.25rem;
+    color: var(--text-muted);
+    font-size: var(--text-meta);
+  }
+
+  .skill-detail__projects li {
+    /* --rule é resolvido na raiz, com a cor da cena clara; aqui a cor vem da cena escura. */
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .skill-detail__link {
+    padding-block: 0.5rem;
+  }
+
+  .skill-detail__hint {
+    /* O canto chanfrado corta a direita: o texto termina antes dele. */
+    padding-right: var(--space-3);
+    color: var(--text-muted);
+    font-size: var(--text-meta);
+    line-height: 1.45;
+  }
+}
+
+/* Desktop: categoria à esquerda, espaços à direita. */
+@media (min-width: 75rem) {
+  .skills {
+    column-gap: var(--space-8);
+  }
+
+  .skill-group {
+    grid-template-columns: 10rem minmax(0, 1fr);
+    padding-top: var(--space-2);
+    border-top: var(--rule);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skill-detail__icon {
+    animation: skill-equip var(--duration-base) var(--ease-out);
+  }
+
+  /* Os espaços entram em sequência curta conforme a linha aparece na tela. */
+  @supports (animation-timeline: view()) {
+    .skill-slot {
+      animation: skill-slot-in linear backwards;
+      animation-timeline: view();
+      animation-range: entry calc(var(--slot-step) * 9%) entry calc(55% + var(--slot-step) * 9%);
+    }
+  }
+}
+
+@keyframes skill-slot-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@keyframes skill-equip {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}

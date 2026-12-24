@@ -3,8 +3,12 @@
  * Assim cada endereço responde 200 com conteúdo e metadados próprios (SEO e prévias),
  * e o React apenas hidrata a página no navegador.
  *
+ * Também grava o currículo em PDF de cada idioma, gerado com os mesmos textos (src/resume),
+ * a não ser que o conteúdo aponte um arquivo próprio em `resume.file`.
+ *
  * Entrada: dist/ (build do cliente) e dist-ssr/entry-server.js (build SSR).
- * Saída: dist/<caminho>/index.html, dist/404.html, dist/sitemap.xml e dist/robots.txt.
+ * Saída: dist/<caminho>/index.html, dist/404.html, dist/sitemap.xml, dist/robots.txt
+ * e dist/<resume.fileName>.
  */
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
@@ -12,7 +16,8 @@ import { pathToFileURL } from 'node:url'
 
 const dist = 'dist'
 const ssrEntry = pathToFileURL(join('dist-ssr', 'entry-server.js')).href
-const { render, getRouteHead, sitePaths, htmlLang } = await import(ssrEntry)
+const { render, getRouteHead, sitePaths, htmlLang, locales, getContent, buildResume } =
+  await import(ssrEntry)
 
 const base = (process.env.BASE_PATH ?? '/').replace(/\/?$/, '/')
 const siteUrl = (process.env.SITE_URL ?? '').replace(/\/$/, '')
@@ -103,5 +108,15 @@ await writeFile(
   `User-agent: *\nDisallow: ${base}admin/\n${siteUrl ? `Sitemap: ${siteUrl}/sitemap.xml\n` : ''}`,
 )
 
+// O currículo sempre leva o endereço do site, mesmo em um build local sem SITE_URL.
+let resumes = 0
+for (const locale of locales) {
+  const { resume } = getContent(locale).site
+  if (resume.file) continue
+  const pdf = await buildResume(locale, { siteUrl: siteUrl || 'https://edukipper.dev' })
+  await writeFile(join(dist, resume.fileName), pdf)
+  resumes += 1
+}
+
 await rm('dist-ssr', { recursive: true, force: true })
-console.log(`Pré-renderizadas ${paths.length} páginas.`)
+console.log(`Pré-renderizadas ${paths.length} páginas e gerados ${resumes} currículos em PDF.`)

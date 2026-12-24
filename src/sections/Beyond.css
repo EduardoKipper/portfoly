@@ -1,0 +1,49 @@
+/* O painel é o corpo do piano: o teclado encosta na base, sem respiro embaixo. */
+.section.beyond {
+  padding-bottom: 0;
+}
+
+.beyond__items {
+  display: grid;
+  gap: var(--space-6) var(--space-5);
+  margin-block: var(--space-6) var(--space-8);
+  padding: 0;
+  list-style: none;
+}
+
+.beyond__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.beyond__drawing {
+  margin-bottom: var(--space-2);
+  overflow: visible;
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.beyond__drawing .is-lit {
+  stroke: var(--orange);
+}
+
+.beyond__drawing .is-filled {
+  fill: var(--orange);
+}
+
+@media (min-width: 40rem) {
+  .beyond__items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .beyond__items {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-block: var(--space-8) var(--space-10);
+  }
+}

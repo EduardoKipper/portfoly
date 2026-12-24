@@ -1,0 +1,112 @@
+.experience {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(var(--space-5), 1.5rem + 3vw, var(--space-10));
+}
+
+/* A palavra inteira precisa caber em 320 px sem quebrar. */
+h1.experience__title {
+  margin-left: -0.04em;
+  font-size: clamp(2.75rem, 1rem + 9.3vw, 8rem);
+  font-stretch: var(--width-display);
+  font-weight: var(--font-weight-display);
+  letter-spacing: -0.045em;
+}
+
+.experience__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  padding: 0;
+  list-style: none;
+}
+
+.job {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--text);
+}
+
+.job__role {
+  font-size: var(--text-h2);
+}
+
+.job__facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.job__period {
+  font-size: clamp(2rem, 1.2rem + 2.9vw, 4rem);
+  font-stretch: var(--width-display);
+  font-weight: var(--font-weight-light);
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.job__company {
+  font-size: var(--text-lead);
+  font-weight: var(--font-weight-semibold);
+}
+
+.job__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.job__highlights {
+  padding: 0;
+  border-top: var(--rule);
+  list-style: none;
+}
+
+.job__highlights li {
+  padding-block: 0.875rem;
+  border-bottom: var(--rule);
+}
+
+.job__tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.job__tools li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+@media (min-width: 40rem) {
+  .job__tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+  }
+}
+
+@media (min-width: 64rem) {
+  .job {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-3) var(--space-8);
+  }
+
+  .job__facts {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+    grid-row: 1 / span 2;
+    grid-column: 1;
+    align-self: start;
+    gap: var(--space-2);
+  }
+
+  .job__role,
+  .job__body {
+    grid-column: 2;
+  }
+}

@@ -54,7 +54,6 @@ export function Header({ onOpenPalette }: HeaderProps) {
             {site.brand.monogram}
           </span>
           <span className="site-header__name">{site.brand.name}</span>
-          <span className="cursor site-header__cursor" aria-hidden="true" />
         </Link>
 
         <button
@@ -69,7 +68,7 @@ export function Header({ onOpenPalette }: HeaderProps) {
         >
           <FaMagnifyingGlass {...iconProps} />
           <span>{site.palette.button}</span>
-          <kbd className="site-header__kbd" aria-hidden="true">
+          <kbd className="key site-header__kbd" aria-hidden="true">
             {shortcut}
           </kbd>
         </button>
@@ -115,7 +114,7 @@ export function Header({ onOpenPalette }: HeaderProps) {
           </nav>
           <div className="site-header__actions">
             <LanguageSwitch onChange={closeMenu} />
-            <a href={home.contact.whatsapp.url} className="button button--primary">
+            <a href={home.contact.whatsapp.url} className="button button--solid">
               <WhatsappIcon />
               {home.contact.whatsapp.label}
             </a>

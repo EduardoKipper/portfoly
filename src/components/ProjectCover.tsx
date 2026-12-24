@@ -4,7 +4,7 @@ import './ProjectCover.css'
 
 interface ProjectCoverProps {
   project: Project
-  /** Na lista a capa é uma miniatura; no detalhe ocupa a largura toda. */
+  /** Na prévia da lista a capa é uma miniatura; no detalhe ocupa a largura toda. */
   variant?: 'full' | 'thumb'
 }
 

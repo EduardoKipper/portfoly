@@ -4,7 +4,9 @@ import { createStaticHandler, createStaticRouter, StaticRouterProvider } from 'r
 import { routes } from './app/routes'
 
 export { getRouteHead, sitePaths } from './app/routeHead'
-export { htmlLang } from './i18n/locales'
+export { getContent } from './i18n/content'
+export { htmlLang, locales } from './i18n/locales'
+export { buildResume } from './resume/buildResume'
 
 /** Basename do router sem barra final (ex.: /portfoly), ou / na raiz. */
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'

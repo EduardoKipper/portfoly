@@ -1,7 +1,5 @@
-/* Rodapé como linha de status de terminal: fundo de superfície, texto pequeno, uma linha. */
 .site-footer {
-  border-top: var(--rule);
-  background: var(--surface);
+  padding-top: var(--space-2);
   font-size: var(--text-meta);
 }
 
@@ -10,7 +8,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-1) var(--space-3);
+  gap: var(--space-1) var(--space-4);
   padding-block: var(--space-2);
 }
 
@@ -25,15 +23,6 @@
   font-weight: var(--font-weight-semibold);
 }
 
-.site-footer__name::before {
-  display: inline-block;
-  width: 0.5em;
-  height: 0.5em;
-  margin-right: 0.6em;
-  background: var(--success);
-  content: '';
-}
-
 .site-footer__links {
   display: flex;
   flex-wrap: wrap;
@@ -45,6 +34,11 @@
 .site-footer__links a {
   display: inline-flex;
   align-items: center;
-  gap: 0.4em;
+  gap: 0.5em;
   min-height: var(--target-min);
+  color: var(--text);
+}
+
+.site-footer__links a:hover {
+  color: var(--accent);
 }

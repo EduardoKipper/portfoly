@@ -1,0 +1,62 @@
+/* Título na largura toda; o texto e a lista vêm abaixo, em duas colunas. */
+.about__title {
+  font-size: clamp(2.5rem, 1.1rem + 6.6vw, 7.25rem);
+  font-stretch: var(--width-display);
+  font-weight: var(--font-weight-display);
+  letter-spacing: -0.04em;
+}
+
+.about__body {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: var(--space-6);
+}
+
+.about__bio {
+  max-width: 34em;
+}
+
+.about__name {
+  display: block;
+  font-weight: var(--font-weight-semibold);
+}
+
+.about__photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius) var(--radius) var(--notch) var(--radius);
+  corner-shape: round round bevel round;
+}
+
+.about__steps {
+  padding: 0;
+  list-style: none;
+}
+
+.about__step {
+  display: flex;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  border-top: var(--rule);
+}
+
+.about__step:last-child {
+  border-bottom: var(--rule);
+}
+
+.about__step-number {
+  flex: none;
+  width: 1ch;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (min-width: 64rem) {
+  .about__body {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-10);
+    margin-top: var(--space-10);
+  }
+}
